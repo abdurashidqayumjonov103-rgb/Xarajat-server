@@ -89,7 +89,7 @@ body {
 .section-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; padding: 0 4px; }
 .section-title { font-size: 15px; font-weight: 700; letter-spacing: -0.2px; }
 .section-action { font-size: 13px; font-weight: 600; color: var(--primary); background: transparent; border: none; cursor: pointer; padding: 4px 8px; border-radius: 8px; font-family: inherit; }
-.quick-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-bottom: 20px; }
+.quick-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(70px, 1fr)); gap: 8px; margin-bottom: 16px; }
 .quick-btn { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px 6px; display: flex; flex-direction: column; align-items: center; gap: 6px; cursor: pointer; transition: all 150ms; box-shadow: var(--shadow-sm); color: var(--text); font-family: inherit; }
 .quick-btn:active { transform: scale(0.94); }
 .quick-btn-icon { width: 36px; height: 36px; border-radius: 10px; display: flex; align-items: center; justify-content: center; }
@@ -386,6 +386,7 @@ body:not(.dark) .card, body:not(.dark) .tx-row, body:not(.dark) .quick-btn { bac
       <button class="quick-btn" onclick="sahifa('chek')"><div class="quick-btn-icon" style="background:var(--primary-soft);color:var(--primary)"><svg viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></div><span class="quick-btn-label">Skaner</span></button>
       <button class="quick-btn" onclick="sahifa('family')"><div class="quick-btn-icon" style="background:#f3e8ff;color:#9333ea"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div><span class="quick-btn-label">Oila</span></button>
       <button class="quick-btn" onclick="sahifa('ai')"><div class="quick-btn-icon" style="background:var(--warning-soft);color:var(--warning)"><svg viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></div><span class="quick-btn-label">AI</span></button>
+      <button class="quick-btn" onclick="sahifa('debts')"><div class="quick-btn-icon" style="background:#fef3c7;color:#d97706">🤝</div><span class="quick-btn-label" id="quick-lbl-debts">Qarzlar</span></button>
       <button class="quick-btn" onclick="openConverterModal()"><div class="quick-btn-icon" style="background:#e0f2fe;color:#0284c7">💱</div><span class="quick-btn-label" id="quick-lbl-kurs">Kurslar</span></button>
     </div>
     <div id="live-currency-bar" class="card" style="margin-bottom:12px;padding:10px 14px;cursor:pointer;background:linear-gradient(135deg,rgba(16,185,129,0.08),rgba(2,132,199,0.08));border:1px solid rgba(16,185,129,0.2)" onclick="openConverterModal()">
@@ -540,6 +541,7 @@ body:not(.dark) .card, body:not(.dark) .tx-row, body:not(.dark) .quick-btn { bac
       <button class="btn btn-ghost" id="btn-settings-theme" onclick="toggleTheme()">◐ Mavzuni o‘zgartirish</button>
       <button class="btn btn-ghost" id="btn-settings-cat" onclick="manageCategories()">▦ Kategoriyalarni boshqarish</button>
       <button class="btn btn-ghost" id="btn-settings-fam" onclick="sahifa('family')">👨‍👩‍👧‍👦 Oilaviy hamyon va musobaqa</button>
+      <button class="btn btn-ghost" id="btn-settings-debts" onclick="sahifa('debts')">🤝 Qarzlar va kreditlar daftari</button>
       <button class="btn btn-ghost" id="btn-settings-notif" onclick="sahifa('notifications')">◉ Bildirishnomalar va to‘lovlar</button>
       <button class="btn btn-ghost" id="btn-settings-help" onclick="sahifa('help')">? Yordam va qo‘llab-quvvatlash</button>
       <button class="btn btn-ghost hidden" id="open-admin" onclick="sahifa('admin')">▤ Administrator paneli</button>
@@ -823,6 +825,55 @@ body:not(.dark) .card, body:not(.dark) .tx-row, body:not(.dark) .quick-btn { bac
   </div>
 </div>
 
+<!-- QARZLAR VA KREDITLAR -->
+<div id="page-debts" class="page hidden">
+  <div class="container" style="padding-top:16px">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px">
+      <h1 style="font-size:22px;font-weight:800;display:flex;align-items:center;gap:8px" id="debts-main-title">
+        <span>🤝</span> Qarzlar va kreditlar
+      </h1>
+      <button class="btn btn-ghost" style="padding:6px 14px;border-radius:12px;font-size:13px;width:auto" onclick="sahifa('home')">← Ortga</button>
+    </div>
+
+    <!-- KPI DASHBOARD -->
+    <div class="dashboard-grid" style="grid-template-columns:repeat(2,1fr);margin-bottom:12px">
+      <div class="card" style="padding:14px;border-left:4px solid var(--success)">
+        <div style="font-size:11px;font-weight:600;color:var(--text-2)" id="debts-kpi-lent-title">Menga berishlari kerak</div>
+        <div style="font-size:18px;font-weight:800;color:var(--success);margin-top:4px" id="debts-kpi-lent">0 UZS</div>
+        <div style="font-size:11px;color:var(--text-2);margin-top:2px" id="debts-kpi-lent-count">0 ta faol</div>
+      </div>
+      <div class="card" style="padding:14px;border-left:4px solid var(--danger)">
+        <div style="font-size:11px;font-weight:600;color:var(--text-2)" id="debts-kpi-borrowed-title">Men to‘lashim kerak</div>
+        <div style="font-size:18px;font-weight:800;color:var(--danger);margin-top:4px" id="debts-kpi-borrowed">0 UZS</div>
+        <div style="font-size:11px;color:var(--text-2);margin-top:2px" id="debts-kpi-borrowed-count">0 ta faol</div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-bottom:14px;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;background:var(--surface-2)">
+      <span style="font-weight:700;font-size:13px" id="debts-kpi-net-title">Sof qarz balansi:</span>
+      <b style="font-size:16px;font-weight:800" id="debts-kpi-net">0 UZS</b>
+    </div>
+
+    <!-- ACTION BUTTON -->
+    <button class="btn" style="margin-bottom:16px" onclick="openAddDebtModal()" id="btn-add-debt-main">
+      + Yangi qarz yoki kredit qo‘shish
+    </button>
+
+    <!-- FILTER TABS -->
+    <div class="filter-bar" style="margin-bottom:14px">
+      <button class="pill active" id="debt-filter-all" onclick="setDebtFilter('all', this)">Hammasi</button>
+      <button class="pill" id="debt-filter-lent" onclick="setDebtFilter('lent', this)">Menga berishadi</button>
+      <button class="pill" id="debt-filter-borrowed" onclick="setDebtFilter('borrowed', this)">Men to‘layman</button>
+      <button class="pill" id="debt-filter-paid" onclick="setDebtFilter('paid', this)">Yopilganlar</button>
+    </div>
+
+    <!-- DEBTS LIST -->
+    <div id="debts-list" style="display:flex;flex-direction:column;gap:10px">
+      <!-- Injected via renderDebts() -->
+    </div>
+  </div>
+</div>
+
 <div id="modal-lang" class="modal hidden" onclick="if(event.target===this)closeLangModal()">
   <div class="modal-card" style="max-width:360px;margin:auto">
     <div class="section-header" style="margin-bottom:12px">
@@ -887,6 +938,51 @@ body:not(.dark) .card, body:not(.dark) .tx-row, body:not(.dark) .quick-btn { bac
       </div>
       <div style="font-size:11px;color:var(--text-2);text-align:center" id="conv-lbl-disclaimer">O‘zbekiston Respublikasi Markaziy Banki rasmiy kursi asosida</div>
     </div>
+  </div>
+</div>
+
+<div id="modal-add-debt" class="modal hidden" onclick="if(event.target===this)closeAddDebtModal()">
+  <div class="modal-card" style="max-width:400px;margin:auto">
+    <div class="section-header" style="margin-bottom:14px">
+      <div class="section-title" id="modal-debt-title">🤝 Qarz / Kredit qo‘shish</div>
+      <button class="section-action" onclick="closeAddDebtModal()">✕</button>
+    </div>
+    <form onsubmit="event.preventDefault(); saveNewDebt();" style="display:flex;flex-direction:column;gap:12px">
+      <div class="form-group">
+        <label class="form-label" id="lbl-debt-type">Turi</label>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px">
+          <button type="button" class="pill active" id="debt-type-lent" onclick="selectDebtType('lent')" style="padding:10px 4px;font-size:12px;text-align:center">🟢 Berdim</button>
+          <button type="button" class="pill" id="debt-type-borrowed" onclick="selectDebtType('borrowed')" style="padding:10px 4px;font-size:12px;text-align:center">🔴 Oldim</button>
+          <button type="button" class="pill" id="debt-type-credit" onclick="selectDebtType('credit')" style="padding:10px 4px;font-size:12px;text-align:center">🏦 Kredit</button>
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label" id="lbl-debt-person">Shaxs yoki bank nomi</label>
+        <input id="debt-person" class="input" placeholder="Masalan: Sardor yoki Ipoteka Bank" required autocomplete="off" />
+      </div>
+      <div class="form-group">
+        <label class="form-label" id="lbl-debt-amount">Summa va valyuta</label>
+        <div style="display:flex;gap:8px;align-items:center">
+          <input id="debt-amount" class="input num" style="flex:1" type="number" inputmode="numeric" placeholder="0" required autocomplete="off" />
+          <select id="debt-currency" class="select" style="width:105px;font-weight:700">
+            <option value="UZS" selected>UZS</option>
+            <option value="USD">USD 💵</option>
+            <option value="RUB">RUB ₽</option>
+            <option value="EUR">EUR €</option>
+            <option value="KZT">KZT ₸</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label" id="lbl-debt-due">Qaytarish / to‘lov muddati</label>
+        <input id="debt-due-date" class="input" type="date" />
+      </div>
+      <div class="form-group">
+        <label class="form-label" id="lbl-debt-note">Izoh / maqsad (ixtiyoriy)</label>
+        <input id="debt-note" class="input" placeholder="Masalan: Avtomobil ta’miri uchun" autocomplete="off" />
+      </div>
+      <button type="submit" class="btn" id="btn-save-debt">Saqlash</button>
+    </form>
   </div>
 </div>
 
@@ -1028,6 +1124,34 @@ var I18N = {
     convDisclaimer: "O‘zbekiston Respublikasi Markaziy Banki rasmiy kursi asosida",
     convOpen: "Konvertor ➔",
     approxInUzs: "so‘m",
+    debtsQuick: "Qarzlar",
+    debtsNav: "🤝 Qarzlar va kreditlar daftari",
+    debtsTitle: "Qarzlar va kreditlar",
+    debtsLentKpi: "Menga berishlari kerak",
+    debtsBorrowedKpi: "Men to‘lashim kerak",
+    debtsNetKpi: "Sof qarz balansi:",
+    debtsAddBtn: "+ Yangi qarz yoki kredit qo‘shish",
+    debtsTabAll: "Hammasi",
+    debtsTabLent: "Menga berishadi",
+    debtsTabBorrowed: "Men to‘layman",
+    debtsTabPaid: "Yopilganlar",
+    debtsEmptyTitle: "Qarzlar mavjud emas",
+    debtsEmptyDesc: "Yangi qarz yoki kredit qo‘shish uchun yuqoridagi tugmani bosing.",
+    debtsDue: "Qaytarish muddati:",
+    debtsOverdue: "Muddati o‘tgan!",
+    debtsStatusPending: "Kutilmoqda",
+    debtsStatusPaid: "To‘langan",
+    debtsMarkPaid: "✓ To‘landi deb belgilash",
+    debtsMarkPending: "↩ Qayta ochish",
+    debtsDelete: "O‘chirish",
+    debtsModalTitle: "🤝 Qarz / Kredit qo‘shish",
+    debtsTypeLent: "🟢 Berdim",
+    debtsTypeBorrowed: "🔴 Oldim",
+    debtsTypeCredit: "🏦 Kredit",
+    debtsPersonPlaceholder: "Masalan: Sardor yoki Ipoteka Bank",
+    debtsSavedToast: "Qarz muvaffaqiyatli saqlandi",
+    debtsDeletedToast: "Qarz o‘chirildi",
+    debtsUpdatedToast: "Qarz holati yangilandi",
     langChanged: "Til o‘zbek tiliga o‘zgartirildi"
   },
   ru: {
@@ -1146,6 +1270,34 @@ var I18N = {
     convDisclaimer: "По официальному курсу Центрального Банка Республики Узбекистан",
     convOpen: "Конвертер ➔",
     approxInUzs: "сум",
+    debtsQuick: "Долги",
+    debtsNav: "🤝 Учёт долгов и кредитов",
+    debtsTitle: "Долги и кредиты",
+    debtsLentKpi: "Мне должны",
+    debtsBorrowedKpi: "Я должен (долги/кредиты)",
+    debtsNetKpi: "Чистый баланс долгов:",
+    debtsAddBtn: "+ Добавить долг или кредит",
+    debtsTabAll: "Все",
+    debtsTabLent: "Мне должны",
+    debtsTabBorrowed: "Я должен",
+    debtsTabPaid: "Закрытые",
+    debtsEmptyTitle: "Нет записей о долгах",
+    debtsEmptyDesc: "Нажмите кнопку выше, чтобы добавить долг или кредит.",
+    debtsDue: "Срок возврата:",
+    debtsOverdue: "Просрочено!",
+    debtsStatusPending: "Ожидается",
+    debtsStatusPaid: "Погашено",
+    debtsMarkPaid: "✓ Отметить как погашенный",
+    debtsMarkPending: "↩ Открыть заново",
+    debtsDelete: "Удалить",
+    debtsModalTitle: "🤝 Добавить долг / кредит",
+    debtsTypeLent: "🟢 Дал в долг",
+    debtsTypeBorrowed: "🔴 Взял в долг",
+    debtsTypeCredit: "🏦 Кредит",
+    debtsPersonPlaceholder: "Например: Сардор или Ипотека Банк",
+    debtsSavedToast: "Долг успешно сохранён",
+    debtsDeletedToast: "Запись удалена",
+    debtsUpdatedToast: "Статус обновлён",
     langChanged: "Язык успешно изменён на Русский"
   },
   en: {
@@ -1264,6 +1416,34 @@ var I18N = {
     convDisclaimer: "Based on official Central Bank of Uzbekistan exchange rates",
     convOpen: "Converter ➔",
     approxInUzs: "UZS",
+    debtsQuick: "Debts",
+    debtsNav: "🤝 Debts & Loans Ledger",
+    debtsTitle: "Debts & Loans",
+    debtsLentKpi: "Owed to me",
+    debtsBorrowedKpi: "I owe (debts/loans)",
+    debtsNetKpi: "Net debt position:",
+    debtsAddBtn: "+ Add new debt or loan",
+    debtsTabAll: "All",
+    debtsTabLent: "Owed to me",
+    debtsTabBorrowed: "I owe",
+    debtsTabPaid: "Settled",
+    debtsEmptyTitle: "No debt records",
+    debtsEmptyDesc: "Click the button above to record a debt or loan.",
+    debtsDue: "Due date:",
+    debtsOverdue: "Overdue!",
+    debtsStatusPending: "Pending",
+    debtsStatusPaid: "Paid / Settled",
+    debtsMarkPaid: "✓ Mark as paid",
+    debtsMarkPending: "↩ Reopen",
+    debtsDelete: "Delete",
+    debtsModalTitle: "🤝 Add Debt / Loan",
+    debtsTypeLent: "🟢 Lent",
+    debtsTypeBorrowed: "🔴 Borrowed",
+    debtsTypeCredit: "🏦 Loan",
+    debtsPersonPlaceholder: "E.g.: John or Mortgage Bank",
+    debtsSavedToast: "Debt record saved successfully",
+    debtsDeletedToast: "Debt record deleted",
+    debtsUpdatedToast: "Debt status updated",
     langChanged: "Language successfully changed to English"
   }
 };
@@ -1456,6 +1636,40 @@ function applyLanguage(lang) {
   if (convLblDisc) convLblDisc.textContent = t.convDisclaimer;
   if (typeof updateCurrencyPreview === "function") updateCurrencyPreview();
   if (typeof calcConverter === "function") calcConverter();
+
+  var qDebts = $("quick-lbl-debts");
+  if (qDebts) qDebts.textContent = t.debtsQuick;
+  var btnSetDebts = $("btn-settings-debts");
+  if (btnSetDebts) btnSetDebts.textContent = t.debtsNav;
+  var debtsTitle = $("debts-main-title");
+  if (debtsTitle) debtsTitle.innerHTML = '<span>🤝</span> ' + t.debtsTitle;
+  var debtsLentTitle = $("debts-kpi-lent-title");
+  if (debtsLentTitle) debtsLentTitle.textContent = t.debtsLentKpi;
+  var debtsBorrowedTitle = $("debts-kpi-borrowed-title");
+  if (debtsBorrowedTitle) debtsBorrowedTitle.textContent = t.debtsBorrowedKpi;
+  var debtsNetTitle = $("debts-kpi-net-title");
+  if (debtsNetTitle) debtsNetTitle.textContent = t.debtsNetKpi;
+  var btnAddDebtMain = $("btn-add-debt-main");
+  if (btnAddDebtMain) btnAddDebtMain.textContent = t.debtsAddBtn;
+  var dFilterAll = $("debt-filter-all");
+  if (dFilterAll) dFilterAll.textContent = t.debtsTabAll;
+  var dFilterLent = $("debt-filter-lent");
+  if (dFilterLent) dFilterLent.textContent = t.debtsTabLent;
+  var dFilterBorrowed = $("debt-filter-borrowed");
+  if (dFilterBorrowed) dFilterBorrowed.textContent = t.debtsTabBorrowed;
+  var dFilterPaid = $("debt-filter-paid");
+  if (dFilterPaid) dFilterPaid.textContent = t.debtsTabPaid;
+  var modalDebtTitle = $("modal-debt-title");
+  if (modalDebtTitle) modalDebtTitle.textContent = t.debtsModalTitle;
+  var dTypeLent = $("debt-type-lent");
+  if (dTypeLent) dTypeLent.textContent = t.debtsTypeLent;
+  var dTypeBorrowed = $("debt-type-borrowed");
+  if (dTypeBorrowed) dTypeBorrowed.textContent = t.debtsTypeBorrowed;
+  var dTypeCredit = $("debt-type-credit");
+  if (dTypeCredit) dTypeCredit.textContent = t.debtsTypeCredit;
+  var debtPersonInput = $("debt-person");
+  if (debtPersonInput) debtPersonInput.placeholder = t.debtsPersonPlaceholder;
+  if (typeof renderDebts === "function") renderDebts();
 
   setType(currentType);
   yangila();
@@ -1947,7 +2161,7 @@ function sahifa(nom) {
   if (target) target.classList.remove("hidden");
   
   var navs = document.querySelectorAll(".nav-btn");
-  var activeNav = ["admin", "notifications", "help", "family"].indexOf(nom) >= 0 ? "settings" : nom;
+  var activeNav = ["admin", "notifications", "help", "family", "debts"].indexOf(nom) >= 0 ? "settings" : nom;
   for (var j = 0; j < navs.length; j++) {
     navs[j].classList.remove("active");
     if (navs[j].getAttribute("data-page") === activeNav) navs[j].classList.add("active");
@@ -1962,6 +2176,7 @@ function sahifa(nom) {
   if (nom === "notifications") loadNotifications();
   if (nom === "help") loadHelpSettings();
   if (nom === "family") loadFamilyPage();
+  if (nom === "debts") loadDebts();
 }
 
 function toggleTheme() {
@@ -3622,6 +3837,270 @@ async function leaveFamilyWallet() {
 }
 
 // ==========================================
+// QARZLAR VA KREDITLAR LOGIKASI
+// ==========================================
+var userDebts = [];
+var currentDebtFilter = "all";
+var currentSelectedDebtType = "lent";
+
+function debtsStorageKey() {
+  var id = (currentUser && currentUser.telegram_id) || telegramUserId();
+  if (id) return "debts:telegram:" + String(id);
+  return "debts:local";
+}
+
+function loadLocalDebts() {
+  return safeStorageGet(debtsStorageKey(), []);
+}
+
+function saveLocalDebts(list) {
+  safeStorageSet(debtsStorageKey(), list);
+}
+
+async function loadDebts() {
+  userDebts = loadLocalDebts();
+  renderDebts();
+  if (telegramInitData()) {
+    try {
+      var res = await apiRequest("/api/debts", { timeoutMs: 8000 });
+      if (res && Array.isArray(res.debts)) {
+        userDebts = res.debts;
+        saveLocalDebts(userDebts);
+        renderDebts();
+      }
+    } catch (e) {
+      console.warn("Serverdan qarzlarni yuklab bo'lmadi:", e);
+    }
+  }
+}
+
+function selectDebtType(type) {
+  currentSelectedDebtType = type;
+  ["lent", "borrowed", "credit"].forEach(function(t) {
+    var btn = $("debt-type-" + t);
+    if (btn) btn.classList.toggle("active", t === type);
+  });
+}
+
+function openAddDebtModal() {
+  var m = $("modal-add-debt");
+  if (m) m.classList.remove("hidden");
+  selectDebtType("lent");
+  if ($("debt-person")) $("debt-person").value = "";
+  if ($("debt-amount")) $("debt-amount").value = "";
+  if ($("debt-due-date")) $("debt-due-date").value = "";
+  if ($("debt-note")) $("debt-note").value = "";
+  if ($("debt-currency")) $("debt-currency").value = "UZS";
+}
+
+function closeAddDebtModal() {
+  var m = $("modal-add-debt");
+  if (m) m.classList.add("hidden");
+}
+
+async function saveNewDebt() {
+  var person = $("debt-person") ? $("debt-person").value.trim() : "";
+  var amount = parseFloat($("debt-amount") ? $("debt-amount").value : 0);
+  var currency = $("debt-currency") ? $("debt-currency").value : "UZS";
+  var dueDate = $("debt-due-date") ? $("debt-due-date").value : null;
+  var note = $("debt-note") ? $("debt-note").value.trim() : "";
+  var t = (typeof I18N !== "undefined" && I18N[currentLang]) ? I18N[currentLang] : (typeof I18N !== "undefined" ? I18N.uz : null);
+
+  if (!person) return toast("Shaxs yoki bank nomini kiriting.", "error");
+  if (!amount || amount <= 0) return toast("Summani to‘g‘ri kiriting.", "error");
+
+  var rate = getRateToUzs(currency);
+  var amountUzs = Math.round(amount * rate);
+
+  var newDebt = {
+    id: "debt_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+    type: currentSelectedDebtType,
+    person: person,
+    amount: amount,
+    currency: currency,
+    amountUzs: amountUzs,
+    dueDate: dueDate || null,
+    note: note,
+    status: "pending",
+    createdAt: new Date().toISOString(),
+    paidAt: null
+  };
+
+  userDebts.unshift(newDebt);
+  saveLocalDebts(userDebts);
+  closeAddDebtModal();
+  renderDebts();
+  toast((t && t.debtsSavedToast) || "Qarz muvaffaqiyatli saqlandi", "success");
+
+  if (telegramInitData()) {
+    try {
+      var res = await apiRequest("/api/debts", {
+        method: "POST",
+        body: JSON.stringify(newDebt)
+      });
+      if (res && res.debts) {
+        userDebts = res.debts;
+        saveLocalDebts(userDebts);
+        renderDebts();
+      }
+    } catch (_) {}
+  }
+}
+
+async function toggleDebtStatus(debtId) {
+  var d = userDebts.find(function(x) { return x.id === debtId; });
+  if (!d) return;
+  var newStatus = d.status === "paid" ? "pending" : "paid";
+  d.status = newStatus;
+  d.paidAt = newStatus === "paid" ? new Date().toISOString() : null;
+  saveLocalDebts(userDebts);
+  renderDebts();
+  var t = (typeof I18N !== "undefined" && I18N[currentLang]) ? I18N[currentLang] : (typeof I18N !== "undefined" ? I18N.uz : null);
+  toast((t && t.debtsUpdatedToast) || "Qarz holati yangilandi", "success");
+
+  if (telegramInitData()) {
+    try {
+      await apiRequest("/api/debts/" + encodeURIComponent(debtId) + "/status", {
+        method: "POST",
+        body: JSON.stringify({ status: newStatus })
+      });
+    } catch (_) {}
+  }
+}
+
+async function deleteDebt(debtId) {
+  if (!confirm("Ushbu qarzni o‘chirishni xohlaysizmi?")) return;
+  userDebts = userDebts.filter(function(x) { return x.id !== debtId; });
+  saveLocalDebts(userDebts);
+  renderDebts();
+  var t = (typeof I18N !== "undefined" && I18N[currentLang]) ? I18N[currentLang] : (typeof I18N !== "undefined" ? I18N.uz : null);
+  toast((t && t.debtsDeletedToast) || "Qarz o‘chirildi", "success");
+
+  if (telegramInitData()) {
+    try {
+      await apiRequest("/api/debts/" + encodeURIComponent(debtId), {
+        method: "DELETE"
+      });
+    } catch (_) {}
+  }
+}
+
+function setDebtFilter(filter, el) {
+  currentDebtFilter = filter;
+  var pills = document.querySelectorAll("#page-debts .filter-bar .pill");
+  pills.forEach(function(p) { p.classList.remove("active"); });
+  if (el) el.classList.add("active");
+  renderDebts();
+}
+
+function renderDebts() {
+  var t = (typeof I18N !== "undefined" && I18N[currentLang]) ? I18N[currentLang] : (typeof I18N !== "undefined" ? I18N.uz : null);
+  var list = userDebts || [];
+  var totalLent = 0;
+  var countLent = 0;
+  var totalBorrowed = 0;
+  var countBorrowed = 0;
+  var now = new Date();
+
+  list.forEach(function(d) {
+    var amt = Number(d.amountUzs || d.amount) || 0;
+    if (d.status !== "paid") {
+      if (d.type === "lent") {
+        totalLent += amt;
+        countLent++;
+      } else {
+        totalBorrowed += amt;
+        countBorrowed++;
+      }
+    }
+  });
+
+  if ($("debts-kpi-lent")) $("debts-kpi-lent").textContent = fmt(totalLent) + " UZS";
+  if ($("debts-kpi-lent-count")) $("debts-kpi-lent-count").textContent = countLent + " ta faol";
+  if ($("debts-kpi-borrowed")) $("debts-kpi-borrowed").textContent = fmt(totalBorrowed) + " UZS";
+  if ($("debts-kpi-borrowed-count")) $("debts-kpi-borrowed-count").textContent = countBorrowed + " ta faol";
+  var net = totalLent - totalBorrowed;
+  if ($("debts-kpi-net")) {
+    $("debts-kpi-net").textContent = (net >= 0 ? "+" : "−") + fmt(Math.abs(net)) + " UZS";
+    $("debts-kpi-net").style.color = net >= 0 ? "var(--success)" : "var(--danger)";
+  }
+
+  var filtered = list.filter(function(d) {
+    if (currentDebtFilter === "all") return true;
+    if (currentDebtFilter === "paid") return d.status === "paid";
+    if (currentDebtFilter === "lent") return d.type === "lent" && d.status !== "paid";
+    if (currentDebtFilter === "borrowed") return (d.type === "borrowed" || d.type === "credit") && d.status !== "paid";
+    return true;
+  });
+
+  var container = $("debts-list");
+  if (!container) return;
+
+  if (filtered.length === 0) {
+    container.innerHTML = '<div class="empty" style="padding:28px 16px"><div class="empty-icon">🤝</div>' +
+      '<div class="empty-title">' + (t ? t.debtsEmptyTitle : "Qarzlar mavjud emas") + '</div>' +
+      '<div class="empty-desc">' + (t ? t.debtsEmptyDesc : "Yangi qarz yoki kredit qo‘shish uchun yuqoridagi tugmani bosing.") + '</div></div>';
+    return;
+  }
+
+  var html = "";
+  filtered.forEach(function(d) {
+    var isPaid = d.status === "paid";
+    var isLent = d.type === "lent";
+    var isCredit = d.type === "credit";
+    var typeBadge = isLent ? (t ? t.debtsTypeLent : "🟢 Berdim") : (isCredit ? (t ? t.debtsTypeCredit : "🏦 Kredit") : (t ? t.debtsTypeBorrowed : "🔴 Oldim"));
+    var badgeColor = isLent ? "var(--success)" : (isCredit ? "#0284c7" : "var(--danger)");
+    var isOverdue = false;
+    if (d.dueDate && !isPaid) {
+      var due = new Date(d.dueDate);
+      if (due < now) isOverdue = true;
+    }
+
+    html += '<div class="card" style="margin-bottom:0;position:relative;padding:14px;' + (isPaid ? 'opacity:0.65;background:var(--surface-2);' : '') + '">';
+    html += '<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px">';
+    html += '<div>';
+    html += '<div style="display:flex;align-items:center;gap:6px">';
+    html += '<b style="font-size:15px">' + escape(d.person) + '</b>';
+    html += '<span style="font-size:11px;font-weight:700;padding:2px 6px;border-radius:6px;background:var(--surface-2);color:' + badgeColor + '">' + typeBadge + '</span>';
+    html += '</div>';
+    if (d.note) {
+      html += '<div style="font-size:12px;color:var(--text-2);margin-top:2px">' + escape(d.note) + '</div>';
+    }
+    html += '</div>';
+    html += '<div style="text-align:right">';
+    html += '<div style="font-size:16px;font-weight:800;color:' + (isPaid ? 'var(--text-2)' : (isLent ? 'var(--success)' : 'var(--danger)')) + '">';
+    html += (isLent ? '+' : '−') + fmt(d.amount) + ' ' + (d.currency || 'UZS');
+    html += '</div>';
+    if (d.currency && d.currency !== 'UZS' && d.amountUzs) {
+      html += '<div style="font-size:11px;color:var(--text-2)">≈ ' + fmt(d.amountUzs) + ' UZS</div>';
+    }
+    html += '</div>';
+    html += '</div>';
+
+    html += '<div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px;padding-top:10px;border-top:1px solid var(--border);font-size:12px">';
+    html += '<div>';
+    if (d.dueDate) {
+      html += '<span style="' + (isOverdue ? 'color:var(--danger);font-weight:700' : 'color:var(--text-2)') + '">📅 ' + d.dueDate + (isOverdue ? ' ⚠️ ' + (t ? t.debtsOverdue : 'Muddati o‘tgan!') : '') + '</span>';
+    } else {
+      html += '<span style="color:var(--text-2)">📅 Muddatsiz</span>';
+    }
+    html += '</div>';
+
+    html += '<div style="display:flex;gap:6px">';
+    html += '<button class="btn btn-ghost" style="padding:4px 8px;font-size:11px;border-radius:8px;width:auto;' + (isPaid ? 'color:var(--primary)' : 'color:var(--success)') + '" onclick="toggleDebtStatus(\'' + d.id + '\')">';
+    html += isPaid ? (t ? t.debtsMarkPending : '↩ Qayta ochish') : (t ? t.debtsMarkPaid : '✓ To‘landi');
+    html += '</button>';
+    html += '<button class="btn btn-ghost" style="padding:4px 8px;font-size:11px;border-radius:8px;width:auto;color:var(--danger)" onclick="deleteDebt(\'' + d.id + '\')">✕</button>';
+    html += '</div>';
+    html += '</div>';
+
+    html += '</div>';
+  });
+
+  container.innerHTML = html;
+}
+
+// ==========================================
 // 8. ISHGA TUSHIRISH
 // ==========================================
 window.onload = function() {
@@ -3662,8 +4141,12 @@ window.onload = function() {
     yangila();
   }
   loadCurrencyRates();
+  loadDebts();
   if (urlParams.get("page") === "converter") {
     openConverterModal();
+  }
+  if (urlParams.get("page") === "debts") {
+    sahifa("debts");
   }
   $("ai-input").addEventListener("keydown", function(event) {
     if (event.key === "Enter" && !event.shiftKey) {

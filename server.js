@@ -2482,6 +2482,131 @@ app.post('/api/family/update', requireDatabase, requireTelegram, async (req, res
   }
 });
 
+// ==========================================
+// QARZLAR VA KREDITLAR BOSHQARUVI
+// ==========================================
+async function getUserDebts(telegramId) {
+  if (!supabase) return [];
+  try {
+    const { data } = await supabase
+      .from('app_settings')
+      .select('value')
+      .eq('key', 'debts_user:' + telegramId)
+      .maybeSingle();
+    if (!data || !data.value) return [];
+    const list = JSON.parse(data.value);
+    return Array.isArray(list) ? list : [];
+  } catch (_) {
+    return [];
+  }
+}
+
+async function saveUserDebts(telegramId, debts) {
+  if (!supabase) return false;
+  try {
+    await supabase.from('app_settings').upsert({
+      key: 'debts_user:' + telegramId,
+      value: JSON.stringify(debts),
+      updated_at: new Date().toISOString()
+    });
+    return true;
+  } catch (err) {
+    console.error('Qarzlarni saqlash xatosi:', err.message);
+    return false;
+  }
+}
+
+app.get('/api/debts', requireDatabase, requireTelegram, async (req, res) => {
+  try {
+    const telegramId = req.user.telegram_id;
+    const debts = await getUserDebts(telegramId);
+    return res.json({ ok: true, debts });
+  } catch (error) {
+    console.error('Qarzlarni olish xatosi:', error.message);
+    return sendError(res, 500, 'Qarzlarni yuklab bo‘lmadi.');
+  }
+});
+
+app.post('/api/debts', requireDatabase, requireTelegram, async (req, res) => {
+  try {
+    const telegramId = req.user.telegram_id;
+    const { type, person, amount, currency, dueDate, note } = req.body || {};
+    const cleanPerson = String(person || '').trim().slice(0, 100);
+    const cleanType = ['lent', 'borrowed', 'credit'].includes(type) ? type : 'lent';
+    const numAmount = Number(amount);
+    if (!cleanPerson) return sendError(res, 400, 'Shaxs yoki bank nomini kiriting.');
+    if (!Number.isFinite(numAmount) || numAmount <= 0) return sendError(res, 400, 'Summani to‘g‘ri kiriting.');
+
+    const cleanCurrency = ['UZS', 'USD', 'EUR', 'RUB', 'KZT'].includes(currency) ? currency : 'UZS';
+    let rate = 1;
+    if (cleanCurrency !== 'UZS') {
+      const rates = await getLiveCurrencyRates();
+      rate = (rates[cleanCurrency] && rates[cleanCurrency].rate) || 1;
+    }
+    const amountUzs = Math.round(numAmount * rate);
+
+    const newDebt = {
+      id: 'debt_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7),
+      type: cleanType,
+      person: cleanPerson,
+      amount: numAmount,
+      currency: cleanCurrency,
+      amountUzs,
+      dueDate: dueDate ? String(dueDate).slice(0, 30) : null,
+      note: note ? String(note).trim().slice(0, 300) : '',
+      status: 'pending',
+      createdAt: new Date().toISOString(),
+      paidAt: null
+    };
+
+    const debts = await getUserDebts(telegramId);
+    debts.unshift(newDebt);
+    await saveUserDebts(telegramId, debts);
+
+    return res.status(201).json({ ok: true, debt: newDebt, debts });
+  } catch (error) {
+    console.error('Qarz qo‘shish xatosi:', error.message);
+    return sendError(res, 500, 'Qarzni saqlab bo‘lmadi.');
+  }
+});
+
+app.post('/api/debts/:id/status', requireDatabase, requireTelegram, async (req, res) => {
+  try {
+    const telegramId = req.user.telegram_id;
+    const debtId = req.params.id;
+    const { status } = req.body || {};
+    const debts = await getUserDebts(telegramId);
+    const item = debts.find(d => d.id === debtId);
+    if (!item) return sendError(res, 404, 'Qarz yozuvi topilmadi.');
+
+    item.status = status === 'paid' ? 'paid' : 'pending';
+    item.paidAt = item.status === 'paid' ? new Date().toISOString() : null;
+    await saveUserDebts(telegramId, debts);
+
+    return res.json({ ok: true, debt: item, debts });
+  } catch (error) {
+    console.error('Qarz statusini yangilash xatosi:', error.message);
+    return sendError(res, 500, 'Qarz holatini yangilab bo‘lmadi.');
+  }
+});
+
+app.delete('/api/debts/:id', requireDatabase, requireTelegram, async (req, res) => {
+  try {
+    const telegramId = req.user.telegram_id;
+    const debtId = req.params.id;
+    let debts = await getUserDebts(telegramId);
+    const initialLen = debts.length;
+    debts = debts.filter(d => d.id !== debtId);
+    if (debts.length === initialLen) return sendError(res, 404, 'Qarz topilmadi.');
+
+    await saveUserDebts(telegramId, debts);
+    return res.json({ ok: true, debts });
+  } catch (error) {
+    console.error('Qarzni o‘chirish xatosi:', error.message);
+    return sendError(res, 500, 'Qarzni o‘chirib bo‘lmadi.');
+  }
+});
+
 app.use('/api', (req, res) => sendError(res, 404, 'API endpoint topilmadi.'));
 
 app.use((error, req, res, next) => {

@@ -83,7 +83,18 @@ const TRANSLATIONS = {
     },
     ratesTitle: "💱 <b>Markaziy Bank rasmiy valyuta kurslari:</b>",
     ratesFooter: "Valyuta konvertori va hisob-kitob uchun tugmani bosing:",
-    btnConvert: "💱 Valyuta konvertori"
+    btnConvert: "💱 Valyuta konvertori",
+    debtsTitle: "Qarzlar va kreditlar daftari",
+    debtsToMe: "Menga qaytarishlari kerak",
+    debtsByMe: "Men to‘lashim kerak",
+    debtsNet: "Sof balans",
+    debtsEmpty: "Hozircha faol qarz yoki kreditlar yo‘q.",
+    debtsActiveList: "Faol qarzlar ro‘yxati:",
+    debtLent: "Berilgan",
+    debtBorrowed: "Olingan",
+    debtCredit: "Kredit",
+    debtsFooter: "Qarzlarni boshqarish va yangi yozuv qo‘shish uchun ilovani oching:",
+    btnOpenDebts: "🤝 Qarzlar daftari"
   },
   ru: {
     langName: "🇷🇺 Русский",
@@ -128,7 +139,18 @@ const TRANSLATIONS = {
     },
     ratesTitle: "💱 <b>Официальные курсы валют ЦБ РУз:</b>",
     ratesFooter: "Нажмите кнопку ниже, чтобы открыть конвертер валют:",
-    btnConvert: "💱 Конвертер валют"
+    btnConvert: "💱 Конвертер валют",
+    debtsTitle: "Учёт долгов и кредитов",
+    debtsToMe: "Мне должны",
+    debtsByMe: "Я должен (долги/кредиты)",
+    debtsNet: "Чистый баланс",
+    debtsEmpty: "Пока нет активных долгов или кредитов.",
+    debtsActiveList: "Список активных долгов:",
+    debtLent: "Дано в долг",
+    debtBorrowed: "Взято в долг",
+    debtCredit: "Кредит",
+    debtsFooter: "Для управления долгами и добавления новых записей откройте приложение:",
+    btnOpenDebts: "🤝 Книга долгов"
   },
   en: {
     langName: "🇬🇧 English",
@@ -173,7 +195,18 @@ const TRANSLATIONS = {
     },
     ratesTitle: "💱 <b>Central Bank of Uzbekistan official exchange rates:</b>",
     ratesFooter: "Click the button below to open the currency converter:",
-    btnConvert: "💱 Currency converter"
+    btnConvert: "💱 Currency converter",
+    debtsTitle: "Debts & Loans Ledger",
+    debtsToMe: "Owed to me",
+    debtsByMe: "I owe (debts/loans)",
+    debtsNet: "Net balance",
+    debtsEmpty: "No active debts or loans at the moment.",
+    debtsActiveList: "Active debts list:",
+    debtLent: "Lent",
+    debtBorrowed: "Borrowed",
+    debtCredit: "Credit/Loan",
+    debtsFooter: "Open the app to manage debts and add new records:",
+    btnOpenDebts: "🤝 Debts & Loans"
   }
 };
 
@@ -679,6 +712,84 @@ async function handleCurrencyCommand(message, database = supabase) {
   }
 }
 
+async function handleDebtsCommand(message, database = supabase) {
+  const chatId = message.chat.id;
+  const lang = await getUserLanguage(chatId, database);
+  const t = TRANSLATIONS[lang] || TRANSLATIONS.uz;
+
+  try {
+    let debts = [];
+    if (database) {
+      try {
+        const { data } = await database
+          .from('app_settings')
+          .select('value')
+          .eq('key', 'debts_user:' + chatId)
+          .maybeSingle();
+        if (data && data.value) debts = JSON.parse(data.value);
+      } catch (_) {}
+    }
+
+    const fmtNum = num => Number(num || 0).toLocaleString('uz-UZ', { maximumFractionDigits: 0 });
+    let totalLent = 0;
+    let totalBorrowed = 0;
+    const pendingDebts = [];
+
+    for (const d of (Array.isArray(debts) ? debts : [])) {
+      const amt = Number(d.amountUzs || d.amount) || 0;
+      if (d.status !== 'paid') {
+        if (d.type === 'lent') totalLent += amt;
+        else totalBorrowed += amt;
+        pendingDebts.push(d);
+      }
+    }
+
+    const net = totalLent - totalBorrowed;
+    const lines = [
+      '🤝 <b>' + (t.debtsTitle || 'Qarzlar va kreditlar daftari') + ':</b>',
+      '',
+      '🟢 <b>' + (t.debtsToMe || 'Menga qaytarishlari kerak:') + '</b> ' + fmtNum(totalLent) + ' UZS',
+      '🔴 <b>' + (t.debtsByMe || 'Men to‘lashim kerak:') + '</b> ' + fmtNum(totalBorrowed) + ' UZS',
+      '⚖️ <b>' + (t.debtsNet || 'Sof balans:') + '</b> ' + (net >= 0 ? '+' : '') + fmtNum(net) + ' UZS',
+      ''
+    ];
+
+    if (pendingDebts.length === 0) {
+      lines.push('✨ ' + (t.debtsEmpty || 'Hozircha faol qarz yoki kreditlar yo‘q.'));
+    } else {
+      lines.push('📋 <b>' + (t.debtsActiveList || 'Faol qarzlar ro‘yxati:') + '</b>');
+      pendingDebts.slice(0, 5).forEach(d => {
+        const icon = d.type === 'lent' ? '🟢' : '🔴';
+        const typeLabel = d.type === 'lent' ? (t.debtLent || 'Berilgan') : (d.type === 'credit' ? (t.debtCredit || 'Kredit') : (t.debtBorrowed || 'Olingan'));
+        const due = d.dueDate ? ` (📅 ${d.dueDate})` : '';
+        lines.push(`${icon} <b>${escapeHtml(d.person)}</b>: ${fmtNum(d.amount)} ${d.currency || 'UZS'} — <i>${typeLabel}</i>${due}`);
+      });
+      if (pendingDebts.length > 5) {
+        lines.push(`<i>... yana ${pendingDebts.length - 5} ta qarz mavjud</i>`);
+      }
+    }
+
+    lines.push('');
+    lines.push(t.debtsFooter || 'Qarzlarni boshqarish va yangi yozuv qo‘shish uchun ilovani oching:');
+
+    const buttons = [];
+    if (WEBAPP_URL) {
+      const appUrlWithLang = WEBAPP_URL + (WEBAPP_URL.includes('?') ? '&' : '?') + 'lang=' + encodeURIComponent(lang) + '&page=debts';
+      buttons.push([{ text: t.btnOpenDebts || '🤝 Qarzlar daftarini ochish', web_app: { url: appUrlWithLang } }]);
+    }
+
+    await telegram('sendMessage', {
+      chat_id: chatId,
+      text: lines.join('\n'),
+      parse_mode: 'HTML',
+      reply_markup: buttons.length ? { inline_keyboard: buttons } : undefined
+    });
+  } catch (err) {
+    console.error('handleDebtsCommand xatosi:', err.message);
+    await telegram('sendMessage', { chat_id: chatId, text: '⚠️ ' + friendlyBotError(err) });
+  }
+}
+
 function planDurationMonths(planId) {
   const explicitMonths = String(planId || '').match(/^months_(\d{1,2})$/);
   if (explicitMonths) {
@@ -1075,6 +1186,10 @@ async function handleAdminCommand(message, database = supabase) {
     await handleCurrencyCommand(message, database);
     return;
   }
+  if (command === '/qarz' || command === '/qarzlar' || command === '/debts' || command === '/debt' || command === '/kredit') {
+    await handleDebtsCommand(message, database);
+    return;
+  }
 
   if (!isAdmin(actorId)) {
     await telegram('sendMessage', { chat_id: message.chat.id, text: 'Bu buyruq faqat administrator uchun.' });
@@ -1311,6 +1426,8 @@ async function startBot() {
           await handleHelpCommand(update.message);
         } else if (/^\/(?:kurs|valyuta|rates?)(?:@\w+)?(?:\s|$)/i.test(update.message.text)) {
           await handleCurrencyCommand(update.message);
+        } else if (/^\/(?:qarz(?:lar)?|debts?|kredit)(?:@\w+)?(?:\s|$)/i.test(update.message.text)) {
+          await handleDebtsCommand(update.message);
         } else if (update.message.text.startsWith('/')) {
           await handleAdminCommand(update.message);
         }
@@ -1344,6 +1461,7 @@ module.exports = {
   handleLanguageCommand,
   handleHelpCommand,
   handleCurrencyCommand,
+  handleDebtsCommand,
   handleAdminCommand,
   isAdmin,
   startBot
