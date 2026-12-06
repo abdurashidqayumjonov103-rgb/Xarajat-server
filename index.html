@@ -1087,7 +1087,7 @@ body:not(.dark) .card, body:not(.dark) .tx-row, body:not(.dark) .quick-btn { bac
       <div class="section-title" id="modal-debt-title">🤝 Qarz / Kredit qo‘shish</div>
       <button class="section-action" onclick="closeAddDebtModal()">✕</button>
     </div>
-    <form onsubmit="event.preventDefault(); saveNewDebt();" style="display:flex;flex-direction:column;gap:12px">
+    <div style="display:flex;flex-direction:column;gap:12px">
       <div class="form-group">
         <label class="form-label" id="lbl-debt-type">Turi</label>
         <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px">
@@ -1098,12 +1098,12 @@ body:not(.dark) .card, body:not(.dark) .tx-row, body:not(.dark) .quick-btn { bac
       </div>
       <div class="form-group">
         <label class="form-label" id="lbl-debt-person">Shaxs yoki bank nomi</label>
-        <input id="debt-person" class="input" placeholder="Masalan: Sardor yoki Ipoteka Bank" required autocomplete="off" />
+        <input id="debt-person" class="input" placeholder="Masalan: Sardor yoki Ipoteka Bank" autocomplete="off" />
       </div>
       <div class="form-group">
         <label class="form-label" id="lbl-debt-amount">Summa va valyuta</label>
         <div style="display:flex;gap:8px;align-items:center">
-          <input id="debt-amount" class="input num" style="flex:1" type="number" inputmode="numeric" placeholder="0" required autocomplete="off" />
+          <input id="debt-amount" class="input num" style="flex:1" type="number" inputmode="decimal" step="any" placeholder="0" autocomplete="off" />
           <select id="debt-currency" class="select" style="width:105px;font-weight:700">
             <option value="UZS" selected>UZS</option>
             <option value="USD">USD 💵</option>
@@ -1121,8 +1121,8 @@ body:not(.dark) .card, body:not(.dark) .tx-row, body:not(.dark) .quick-btn { bac
         <label class="form-label" id="lbl-debt-note">Izoh / maqsad (ixtiyoriy)</label>
         <input id="debt-note" class="input" placeholder="Masalan: Avtomobil ta’miri uchun" autocomplete="off" />
       </div>
-      <button type="submit" class="btn" id="btn-save-debt">Saqlash</button>
-    </form>
+      <button type="button" class="btn" id="btn-save-debt" onclick="saveNewDebt()">Saqlash</button>
+    </div>
   </div>
 </div>
 
@@ -4003,11 +4003,18 @@ function debtsStorageKey() {
 }
 
 function loadLocalDebts() {
-  return safeStorageGet(debtsStorageKey(), []);
+  try {
+    var raw = safeStorageGet(debtsStorageKey(), "[]");
+    if (Array.isArray(raw)) return raw;
+    var parsed = JSON.parse(raw);
+    return Array.isArray(parsed) ? parsed : [];
+  } catch (_) {
+    return [];
+  }
 }
 
 function saveLocalDebts(list) {
-  safeStorageSet(debtsStorageKey(), list);
+  safeStorageSet(debtsStorageKey(), JSON.stringify(Array.isArray(list) ? list : []));
 }
 
 async function loadDebts() {
@@ -4079,6 +4086,7 @@ async function saveNewDebt() {
     paidAt: null
   };
 
+  if (!Array.isArray(userDebts)) userDebts = [];
   userDebts.unshift(newDebt);
   saveLocalDebts(userDebts);
   closeAddDebtModal();
