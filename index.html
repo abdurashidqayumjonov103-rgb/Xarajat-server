@@ -321,9 +321,149 @@ body:not(.dark) .card, body:not(.dark) .tx-row, body:not(.dark) .quick-btn { bac
   border-color: var(--primary);
   background: rgba(99,102,241,0.08);
 }
+/* Splash Screen Animation */
+.app-splash {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at 50% 35%, #1e1b4b 0%, #0b1220 65%, #060a14 100%);
+  color: #ffffff;
+  transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1), transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.45s;
+  overflow: hidden;
+}
+.app-splash.hide {
+  opacity: 0;
+  transform: scale(1.04);
+  visibility: hidden;
+  pointer-events: none;
+}
+.splash-glow {
+  position: absolute;
+  width: 260px;
+  height: 260px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(99, 102, 241, 0.38) 0%, rgba(16, 185, 129, 0.14) 45%, transparent 70%);
+  filter: blur(24px);
+  animation: splashGlowPulse 2.2s ease-in-out infinite;
+  pointer-events: none;
+}
+.splash-logo-wrap {
+  position: relative;
+  width: 92px;
+  height: 92px;
+  border-radius: 26px;
+  background: linear-gradient(135deg, #4F46E5 0%, #7C3AED 55%, #10B981 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 18px 45px rgba(79, 70, 229, 0.45), inset 0 1px 1px rgba(255, 255, 255, 0.35);
+  animation: splashLogoIn 0.75s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+.splash-logo-wrap::after {
+  content: "";
+  position: absolute;
+  inset: -6px;
+  border-radius: 30px;
+  border: 2px solid rgba(129, 140, 248, 0.4);
+  animation: splashRing 1.6s ease-out infinite;
+}
+.splash-logo-wrap svg {
+  width: 48px;
+  height: 48px;
+  stroke: #ffffff;
+  stroke-width: 2;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.25));
+}
+.splash-title {
+  margin-top: 22px;
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  background: linear-gradient(90deg, #ffffff 0%, #c7d2fe 50%, #6ee7b7 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  opacity: 0;
+  transform: translateY(14px);
+  animation: splashTextIn 0.6s ease-out 0.25s forwards;
+}
+.splash-sub {
+  margin-top: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  color: rgba(203, 213, 225, 0.85);
+  letter-spacing: 0.3px;
+  opacity: 0;
+  transform: translateY(10px);
+  animation: splashTextIn 0.6s ease-out 0.4s forwards;
+}
+.splash-loader {
+  margin-top: 28px;
+  width: 140px;
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  overflow: hidden;
+  opacity: 0;
+  animation: splashTextIn 0.5s ease-out 0.5s forwards;
+}
+.splash-loader-bar {
+  width: 45%;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #6366f1, #10b981);
+  animation: splashBarMove 1.15s ease-in-out infinite;
+}
+@keyframes splashLogoIn {
+  0% { opacity: 0; transform: scale(0.55) rotate(-8deg); }
+  100% { opacity: 1; transform: scale(1) rotate(0deg); }
+}
+@keyframes splashRing {
+  0% { transform: scale(0.95); opacity: 0.8; }
+  100% { transform: scale(1.22); opacity: 0; }
+}
+@keyframes splashGlowPulse {
+  0%, 100% { transform: scale(0.95); opacity: 0.7; }
+  50% { transform: scale(1.1); opacity: 1; }
+}
+@keyframes splashTextIn {
+  0% { opacity: 0; transform: translateY(12px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+@keyframes splashBarMove {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(260%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .app-splash, .splash-logo-wrap, .splash-title, .splash-sub, .splash-loader, .splash-loader-bar, .splash-glow {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
 </style>
 </head>
 <body class="dark">
+<div id="app-splash" class="app-splash" aria-hidden="true">
+  <div class="splash-glow"></div>
+  <div class="splash-logo-wrap">
+    <svg viewBox="0 0 24 24">
+      <path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"/>
+      <path d="M3 5v14a2 2 0 0 0 2 2h16v-5"/>
+      <path d="M18 12a2 2 0 0 0 0 4h4v-4z"/>
+      <path d="M11 10l1-2 1 2 2 1-2 1-1 2-1-2-2-1 2-1z" fill="#ffffff" stroke="none"/>
+    </svg>
+  </div>
+  <div class="splash-title">XARAJAT AI</div>
+  <div class="splash-sub" id="splash-sub-text">Aqlli moliyaviy yordamchi</div>
+  <div class="splash-loader"><div class="splash-loader-bar"></div></div>
+</div>
 
 <div class="container header-container">
   <header class="header">
@@ -4103,7 +4243,23 @@ function renderDebts() {
 // ==========================================
 // 8. ISHGA TUSHIRISH
 // ==========================================
+var splashStartTime = Date.now();
+var splashHidden = false;
+function hideAppSplash() {
+  if (splashHidden) return;
+  splashHidden = true;
+  var el = document.getElementById("app-splash");
+  if (!el) return;
+  el.classList.add("hide");
+  setTimeout(function() {
+    if (el && el.parentNode) el.style.display = "none";
+  }, 500);
+}
+setTimeout(hideAppSplash, 2600);
+
 window.onload = function() {
+  var splashDelay = Math.max(0, 1450 - (Date.now() - splashStartTime));
+  setTimeout(hideAppSplash, splashDelay);
   var webApp = window.Telegram && window.Telegram.WebApp;
   if (webApp) {
     webApp.ready();
