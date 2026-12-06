@@ -2376,18 +2376,22 @@ async function qosh() {
     return toast("Hisob server bilan sinxronlanmagan. Aloqa tiklangach qayta urinib ko‘ring.", "error");
   }
   var nomi = $("nomi").value.trim();
+  if (!nomi || nomi.length > 100) return toast("Nomi 1–100 belgi bo‘lishi kerak.", "error");
   var rawSumma = Number($("summa").value);
+  if (!Number.isFinite(rawSumma) || rawSumma <= 0) return toast("Summani to‘g‘ri kiriting.", "error");
   var selCurr = $("tx-currency") ? $("tx-currency").value : "UZS";
-  var summa = rawSumma;
+  var summa = Math.round(rawSumma);
   if (selCurr !== "UZS") {
     var rate = getRateToUzs(selCurr);
     summa = Math.round(rawSumma * rate);
-    nomi = nomi + " (" + rawSumma + " " + selCurr + ")";
+    var suffix = " (" + rawSumma + " " + selCurr + ")";
+    nomi = (nomi.slice(0, Math.max(1, 100 - suffix.length)) + suffix).slice(0, 100);
   }
   var kategoriya = $("kategoriya").value;
-  if (!nomi || nomi.length > 100) return toast("Nomi 1–100 belgi bo‘lishi kerak.", "error");
-  if (!Number.isSafeInteger(summa) || summa <= 0 || summa > 1000000000000) return toast("Summani 1 dan 1 000 000 000 000 UZS gacha kiriting.", "error");
-  var item = { id: Date.now(), nomi: nomi, summa: Math.round(summa), kategoriya: kategoriya, type: currentType, sana: new Date().toISOString() };
+  if (!Number.isSafeInteger(summa) || summa <= 0 || summa > 2147483647) {
+    return toast("Summa 1 dan 2 147 483 647 UZS gacha bo‘lishi kerak.", "error");
+  }
+  var item = { id: Date.now(), nomi: nomi, summa: summa, kategoriya: kategoriya, type: currentType, sana: new Date().toISOString() };
   try {
     var saved = await persistTransaction(item);
     var list = getTx();
@@ -2700,8 +2704,9 @@ async function persistTransaction(item) {
   }
   if (!currentUser) return null;
   var clientId = item.clientId || "web-" + String(item.id || Date.now()) + "-" + Math.random().toString(36).slice(2, 8);
-  var row = await apiRequest("/api/transactions", {
+  var reqOpts = {
     method: "POST",
+    timeoutMs: 12000,
     body: JSON.stringify({
       clientId: clientId,
       type: item.type,
@@ -2710,7 +2715,15 @@ async function persistTransaction(item) {
       note: item.nomi,
       date: item.sana
     })
-  });
+  };
+  var row;
+  try {
+    row = await apiRequest("/api/transactions", reqOpts);
+  } catch (err) {
+    if (err && err.status && err.status >= 400 && err.status < 500) throw err;
+    await new Promise(function(resolve) { setTimeout(resolve, 1200); });
+    row = await apiRequest("/api/transactions", reqOpts);
+  }
   return mapServerTransaction(row);
 }
 

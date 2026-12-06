@@ -2097,8 +2097,8 @@ app.post('/api/transactions', requireDatabase, requireTelegram, async (req, res)
   const note = String(req.body.note || '').slice(0, 500);
   const clientId = String(req.body.clientId || '').slice(0, 100);
   const date = req.body.date ? new Date(req.body.date) : new Date();
-  if (!['income', 'expense'].includes(type) || !Number.isSafeInteger(amount) || amount <= 0 || !category) {
-    return sendError(res, 400, 'Operatsiya ma’lumotlari noto‘g‘ri.');
+  if (!['income', 'expense'].includes(type) || !Number.isSafeInteger(amount) || amount <= 0 || amount > 2147483647 || !category) {
+    return sendError(res, 400, amount > 2147483647 ? 'Summa 2 147 483 647 UZS dan oshmasligi kerak.' : 'Operatsiya ma’lumotlari noto‘g‘ri.');
   }
   if (req.body.date && Number.isNaN(date.getTime())) return sendError(res, 400, 'Operatsiya sanasi noto‘g‘ri.');
   if (req.body.clientId && !clientId) return sendError(res, 400, 'Operatsiya identifikatori noto‘g‘ri.');
