@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#07130F">
-<meta name="api-base-url" content="https://xarajat-server.onrender.com">
+<meta name="api-base-url" content="https://xarajat-server-yni2.onrender.com">
 <meta name="supabase-url" content="https://mthvyudkbfbwbjnjwlfa.supabase.co">
 <meta name="supabase-anon-key" content="sb_publishable_vUz7Z2X2fNPQbJC8XuceJQ_Nv-E_oLe">
 <title>XARAJAT AI</title>
@@ -1986,7 +1986,8 @@ var receiptPickerAuthorizedClick = false;
 var userPaymentHistory = [];
 var configuredApiBaseUrl = (document.querySelector('meta[name="api-base-url"]') || {}).content || "";
 var isLocalHost = window.location && ["localhost", "127.0.0.1", "::1"].includes(window.location.hostname);
-var apiBaseUrl = isLocalHost ? window.location.origin : configuredApiBaseUrl.trim().replace(/\/+$/, "");
+var isRenderHost = window.location && /\.onrender\.com$/.test(window.location.hostname);
+var apiBaseUrl = (isLocalHost || isRenderHost) ? window.location.origin : configuredApiBaseUrl.trim().replace(/\/+$/, "");
 if (!apiBaseUrl && window.location && /^https?:$/.test(window.location.protocol)) {
   apiBaseUrl = window.location.origin;
 }

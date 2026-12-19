@@ -21,7 +21,7 @@ const configuredOrigins = process.env.APP_ORIGIN
   : [];
 if (configuredOrigins.length > 0) {
   if (!configuredOrigins.includes('https://xarajatai.vercel.app')) configuredOrigins.push('https://xarajatai.vercel.app');
-  if (!configuredOrigins.includes('https://xarajat-server.onrender.com')) configuredOrigins.push('https://xarajat-server.onrender.com');
+  if (!configuredOrigins.includes('https://xarajat-server-yni2.onrender.com')) configuredOrigins.push('https://xarajat-server-yni2.onrender.com');
 }
 const allowedOrigins = configuredOrigins.length > 0 ? configuredOrigins : true;
 const receiptUpload = multer({
@@ -666,7 +666,7 @@ app.post('/api/user/language', requireDatabase, requireTelegram, async (req, res
       updated_at: new Date().toISOString()
     });
 
-    const defaultWebappUrl = 'https://xarajat-server.onrender.com';
+    const defaultWebappUrl = 'https://xarajat-server-yni2.onrender.com';
     const rawWebapp = process.env.WEBAPP_URL || '';
     const webappUrl = (process.env.FORCE_VERCEL === 'true')
       ? (rawWebapp || defaultWebappUrl)

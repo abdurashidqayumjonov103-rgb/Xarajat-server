@@ -2,7 +2,7 @@ require('dotenv').config();
 const { createClient } = require('@supabase/supabase-js');
 
 const TOKEN = process.env.BOT_TOKEN || process.env.TELEGRAM_BOT_TOKEN || '';
-const DEFAULT_WEBAPP_URL = 'https://xarajat-server.onrender.com';
+const DEFAULT_WEBAPP_URL = 'https://xarajat-server-yni2.onrender.com';
 const RAW_WEBAPP_URL = process.env.WEBAPP_URL || '';
 const WEBAPP_URL = (process.env.FORCE_VERCEL === 'true')
   ? (RAW_WEBAPP_URL || DEFAULT_WEBAPP_URL)
@@ -625,7 +625,7 @@ async function handleCurrencyCommand(message, database = supabase) {
   try {
     let rates = null;
     try {
-      const res = await fetch((BACKEND_URL || 'https://xarajat-server.onrender.com') + '/api/currency/rates');
+      const res = await fetch((BACKEND_URL || 'https://xarajat-server-yni2.onrender.com') + '/api/currency/rates');
       if (res.ok) {
         const json = await res.json();
         if (json && json.rates) rates = json.rates;
