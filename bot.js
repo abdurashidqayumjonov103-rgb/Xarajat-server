@@ -1392,11 +1392,48 @@ async function handleAdminCommand(message, database = supabase) {
   }
 }
 
+// Render free rejasi 15 daqiqa tashqi so'rov bo'lmasa servisni uxlatadi va
+// polling to'xtaydi. Shuning uchun o'z public manzilimizni vaqti-vaqti bilan ping qilamiz.
+function getKeepaliveUrl() {
+  const base = (process.env.KEEPALIVE_URL || process.env.RENDER_EXTERNAL_URL || process.env.BACKEND_URL || '').trim();
+  if (!/^https:\/\//i.test(base)) return '';
+  return base.replace(/\/+$/, '') + '/';
+}
+
+function startKeepalive() {
+  const minutes = Number(process.env.KEEPALIVE_MINUTES || 10);
+  const url = getKeepaliveUrl();
+  if (!url || !(minutes > 0)) {
+    console.log('Keepalive o‘chiq (KEEPALIVE_MINUTES yoki https manzil yo‘q).');
+    return null;
+  }
+  console.log('Keepalive yoqildi: har ' + minutes + ' daqiqada ' + url);
+  const timer = setInterval(async () => {
+    try {
+      const response = await fetch(url, { method: 'GET' });
+      console.log('Keepalive ping: ' + response.status);
+    } catch (error) {
+      console.error('Keepalive ping xatosi:', error.message);
+    }
+  }, minutes * 60 * 1000);
+  if (timer.unref) timer.unref();
+  return timer;
+}
+
 async function startBot() {
   if (!TOKEN || !BOT_INTERNAL_SECRET || !WEBAPP_URL || !ADMIN_TELEGRAM_IDS.size) {
     throw new Error('BOT_TOKEN, ADMIN_ID, BOT_INTERNAL_SECRET va WEBAPP_URL muhit o‘zgaruvchilarini sozlang.');
   }
   console.log('Xarajat AI Telegram bot ishga tushdi.');
+
+  // Oldin webhook o'rnatilgan bo'lsa, getUpdates 409 xato beradi — tozalab qo'yamiz
+  try {
+    await telegram('deleteWebhook', { drop_pending_updates: false });
+  } catch (error) {
+    console.error('Webhookni o‘chirib bo‘lmadi:', error.message);
+  }
+
+  startKeepalive();
   let offset = 0;
 
   while (true) {
@@ -1404,6 +1441,9 @@ async function startBot() {
       const query = new URLSearchParams({ offset: String(offset), timeout: '30' });
       const response = await fetch('https://api.telegram.org/bot' + TOKEN + '/getUpdates?' + query.toString());
       const data = await response.json();
+      if (response.status === 409) {
+        throw new Error('409 Conflict: bu token bilan bot boshqa joyda ham ishlayapti (Termux yoki ikkinchi server). Faqat bittasini qoldiring.');
+      }
       if (!response.ok || !data.ok) throw new Error(data.description || 'Telegram polling xatosi');
 
       for (const update of data.result || []) {
@@ -1464,5 +1504,6 @@ module.exports = {
   handleDebtsCommand,
   handleAdminCommand,
   isAdmin,
+  getKeepaliveUrl,
   startBot
 };

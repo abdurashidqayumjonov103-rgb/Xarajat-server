@@ -556,3 +556,24 @@ test('setlang callback changes language and start displays chosen language', asy
     global.fetch = originalFetch;
   }
 });
+
+test('keepalive URL prefers Render external URL and ignores non-https values', () => {
+  const saved = {
+    KEEPALIVE_URL: process.env.KEEPALIVE_URL,
+    RENDER_EXTERNAL_URL: process.env.RENDER_EXTERNAL_URL,
+    BACKEND_URL: process.env.BACKEND_URL
+  };
+  try {
+    delete process.env.KEEPALIVE_URL;
+    process.env.RENDER_EXTERNAL_URL = 'https://xarajat-server.onrender.com/';
+    process.env.BACKEND_URL = 'https://other.example.com';
+    assert.equal(require('../bot').getKeepaliveUrl(), 'https://xarajat-server.onrender.com/');
+    delete process.env.RENDER_EXTERNAL_URL;
+    process.env.BACKEND_URL = 'http://127.0.0.1:3000';
+    assert.equal(require('../bot').getKeepaliveUrl(), '');
+  } finally {
+    for (const [key, value] of Object.entries(saved)) {
+      if (value === undefined) delete process.env[key]; else process.env[key] = value;
+    }
+  }
+});
