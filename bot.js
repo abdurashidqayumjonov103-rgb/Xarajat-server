@@ -1393,7 +1393,8 @@ async function handleAdminCommand(message, database = supabase) {
 }
 
 // Render free rejasi 15 daqiqa tashqi so'rov bo'lmasa servisni uxlatadi va
-// polling to'xtaydi. Shuning uchun o'z public manzilimizni vaqti-vaqti bilan ping qilamiz.
+// polling to'xtaydi. KEEPALIVE_MINUTES berilsa, o'z manzilimizni ping qilamiz.
+// Diqqat: free rejada oyiga 750 soat bor — 24/7 ishlaydigan 2 ta servis limitdan oshadi.
 function getKeepaliveUrl() {
   const base = (process.env.KEEPALIVE_URL || process.env.RENDER_EXTERNAL_URL || process.env.BACKEND_URL || '').trim();
   if (!/^https:\/\//i.test(base)) return '';
@@ -1401,7 +1402,7 @@ function getKeepaliveUrl() {
 }
 
 function startKeepalive() {
-  const minutes = Number(process.env.KEEPALIVE_MINUTES || 10);
+  const minutes = Number(process.env.KEEPALIVE_MINUTES || 0);
   const url = getKeepaliveUrl();
   if (!url || !(minutes > 0)) {
     console.log('Keepalive o‘chiq (KEEPALIVE_MINUTES yoki https manzil yo‘q).');
