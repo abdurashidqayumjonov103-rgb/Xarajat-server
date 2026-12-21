@@ -329,7 +329,7 @@ body:not(.dark) .card, body:not(.dark) .tx-row, body:not(.dark) .quick-btn { bac
   border-color: var(--primary);
   background: rgba(99,102,241,0.08);
 }
-/* Splash Screen Animation */
+/* Splash Screen Animation: tangalar hamyonga tushadi */
 .app-splash {
   position: fixed;
   inset: 0;
@@ -338,7 +338,7 @@ body:not(.dark) .card, body:not(.dark) .tx-row, body:not(.dark) .quick-btn { bac
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  background: radial-gradient(circle at 50% 35%, #1e1b4b 0%, #0b1220 65%, #060a14 100%);
+  background: radial-gradient(100% 60% at 50% 45%, #111832 0%, #070a14 72%);
   color: #ffffff;
   transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1), transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.45s;
   overflow: hidden;
@@ -349,107 +349,135 @@ body:not(.dark) .card, body:not(.dark) .tx-row, body:not(.dark) .quick-btn { bac
   visibility: hidden;
   pointer-events: none;
 }
+.splash-stage {
+  position: relative;
+  width: 120px;
+  height: 210px;
+}
+.splash-coin {
+  position: absolute;
+  top: 0;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #fde68a, #f59e0b 60%, #b45309);
+  box-shadow: inset 0 -2px 0 rgba(0, 0, 0, 0.2), 0 4px 10px rgba(245, 158, 11, 0.25);
+  color: #78350f;
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 30px;
+  text-align: center;
+  opacity: 0;
+  animation: splashCoin 0.5s cubic-bezier(0.55, 0, 0.75, 0.4) forwards;
+}
+.splash-coin.c1 { left: 30px; animation-delay: 0.35s; }
+.splash-coin.c2 { left: 60px; animation-delay: 0.6s; }
+.splash-coin.c3 { left: 45px; animation-delay: 0.85s; }
 .splash-glow {
   position: absolute;
-  width: 260px;
-  height: 260px;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(99, 102, 241, 0.38) 0%, rgba(16, 185, 129, 0.14) 45%, transparent 70%);
-  filter: blur(24px);
-  animation: splashGlowPulse 2.2s ease-in-out infinite;
-  pointer-events: none;
-}
-.splash-logo-wrap {
-  position: relative;
+  left: 14px;
+  bottom: 0;
   width: 92px;
   height: 92px;
-  border-radius: 26px;
-  background: linear-gradient(135deg, #4F46E5 0%, #7C3AED 55%, #10B981 100%);
+  border-radius: 28px;
+  background: radial-gradient(circle, rgba(253, 230, 138, 0.6), rgba(253, 230, 138, 0) 70%);
+  opacity: 0;
+  animation: splashGlow 0.8s ease-out 1.3s forwards;
+  pointer-events: none;
+}
+.splash-wallet {
+  position: absolute;
+  left: 14px;
+  bottom: 0;
+  width: 92px;
+  height: 92px;
+  border-radius: 28px;
+  background: linear-gradient(140deg, #6366f1, #14b8a6);
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 18px 45px rgba(79, 70, 229, 0.45), inset 0 1px 1px rgba(255, 255, 255, 0.35);
-  animation: splashLogoIn 0.75s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+  box-shadow: 0 22px 56px rgba(99, 102, 241, 0.35), inset 0 1px 1px rgba(255, 255, 255, 0.3);
+  transform-origin: bottom center;
+  opacity: 0;
+  animation: splashWallet 1.5s ease-out forwards;
 }
-.splash-logo-wrap::after {
-  content: "";
-  position: absolute;
-  inset: -6px;
-  border-radius: 30px;
-  border: 2px solid rgba(129, 140, 248, 0.4);
-  animation: splashRing 1.6s ease-out infinite;
-}
-.splash-logo-wrap svg {
-  width: 48px;
-  height: 48px;
+.splash-wallet svg {
+  width: 46px;
+  height: 46px;
   stroke: #ffffff;
-  stroke-width: 2;
+  stroke-width: 1.8;
   fill: none;
   stroke-linecap: round;
   stroke-linejoin: round;
-  filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.25));
 }
 .splash-title {
-  margin-top: 22px;
-  font-size: 26px;
+  margin-top: 30px;
+  font-size: 28px;
   font-weight: 800;
-  letter-spacing: 1.5px;
-  background: linear-gradient(90deg, #ffffff 0%, #c7d2fe 50%, #6ee7b7 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
+  letter-spacing: 0.5px;
   opacity: 0;
-  transform: translateY(14px);
-  animation: splashTextIn 0.6s ease-out 0.25s forwards;
+  transform: translateY(12px);
+  animation: splashTextIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) 1.15s forwards;
 }
+.splash-title span { color: #5eead4; }
 .splash-sub {
-  margin-top: 6px;
-  font-size: 13px;
+  margin-top: 8px;
+  font-size: 14px;
   font-weight: 500;
-  color: rgba(203, 213, 225, 0.85);
-  letter-spacing: 0.3px;
+  color: #94a3b8;
   opacity: 0;
-  transform: translateY(10px);
-  animation: splashTextIn 0.6s ease-out 0.4s forwards;
+  transform: translateY(8px);
+  animation: splashTextIn 0.55s ease-out 1.35s forwards;
 }
 .splash-loader {
-  margin-top: 28px;
+  position: absolute;
+  bottom: 12%;
   width: 140px;
-  height: 4px;
+  height: 3px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.12);
+  background: #1e293b;
   overflow: hidden;
-  opacity: 0;
-  animation: splashTextIn 0.5s ease-out 0.5s forwards;
 }
 .splash-loader-bar {
-  width: 45%;
   height: 100%;
   border-radius: 999px;
-  background: linear-gradient(90deg, #6366f1, #10b981);
-  animation: splashBarMove 1.15s ease-in-out infinite;
+  background: linear-gradient(90deg, #6366f1, #2dd4bf);
+  transform-origin: left;
+  transform: scaleX(0);
+  animation: splashBarFill 1.9s cubic-bezier(0.65, 0, 0.35, 1) forwards;
 }
-@keyframes splashLogoIn {
-  0% { opacity: 0; transform: scale(0.55) rotate(-8deg); }
-  100% { opacity: 1; transform: scale(1) rotate(0deg); }
+@keyframes splashCoin {
+  0% { opacity: 0; transform: translateY(-70px); }
+  15% { opacity: 1; }
+  85% { opacity: 1; transform: translateY(128px); }
+  100% { opacity: 0; transform: translateY(140px) scale(0.6); }
 }
-@keyframes splashRing {
-  0% { transform: scale(0.95); opacity: 0.8; }
-  100% { transform: scale(1.22); opacity: 0; }
+@keyframes splashWallet {
+  0% { opacity: 0; transform: translateY(20px); }
+  25% { opacity: 1; transform: none; }
+  52% { transform: scale(1.06, 0.94); }
+  58% { transform: none; }
+  68% { transform: scale(1.05, 0.95); }
+  74% { transform: none; }
+  85% { transform: scale(1.06, 0.94); }
+  92%, 100% { opacity: 1; transform: none; }
 }
-@keyframes splashGlowPulse {
-  0%, 100% { transform: scale(0.95); opacity: 0.7; }
-  50% { transform: scale(1.1); opacity: 1; }
+@keyframes splashGlow {
+  0% { opacity: 0; transform: scale(0.6); }
+  30% { opacity: 0.8; }
+  100% { opacity: 0; transform: scale(1.7); }
 }
 @keyframes splashTextIn {
   0% { opacity: 0; transform: translateY(12px); }
-  100% { opacity: 1; transform: translateY(0); }
+  100% { opacity: 1; transform: none; }
 }
-@keyframes splashBarMove {
-  0% { transform: translateX(-100%); }
-  100% { transform: translateX(260%); }
+@keyframes splashBarFill {
+  0% { transform: scaleX(0); }
+  100% { transform: scaleX(1); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .app-splash, .splash-logo-wrap, .splash-title, .splash-sub, .splash-loader, .splash-loader-bar, .splash-glow {
+  .splash-coin, .splash-glow { display: none; }
+  .splash-wallet, .splash-title, .splash-sub, .splash-loader-bar {
     animation: none !important;
     opacity: 1 !important;
     transform: none !important;
@@ -459,17 +487,21 @@ body:not(.dark) .card, body:not(.dark) .tx-row, body:not(.dark) .quick-btn { bac
 </head>
 <body class="dark">
 <div id="app-splash" class="app-splash" aria-hidden="true">
-  <div class="splash-glow"></div>
-  <div class="splash-logo-wrap">
-    <svg viewBox="0 0 24 24">
-      <path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"/>
-      <path d="M3 5v14a2 2 0 0 0 2 2h16v-5"/>
-      <path d="M18 12a2 2 0 0 0 0 4h4v-4z"/>
-      <path d="M11 10l1-2 1 2 2 1-2 1-1 2-1-2-2-1 2-1z" fill="#ffffff" stroke="none"/>
-    </svg>
+  <div class="splash-stage">
+    <div class="splash-coin c1">S</div>
+    <div class="splash-coin c2">S</div>
+    <div class="splash-coin c3">S</div>
+    <div class="splash-glow"></div>
+    <div class="splash-wallet">
+      <svg viewBox="0 0 24 24">
+        <path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"/>
+        <path d="M3 5v14a2 2 0 0 0 2 2h16v-5"/>
+        <path d="M18 12a2 2 0 0 0 0 4h4v-4z"/>
+      </svg>
+    </div>
   </div>
-  <div class="splash-title">XARAJAT AI</div>
-  <div class="splash-sub" id="splash-sub-text">Aqlli moliyaviy yordamchi</div>
+  <div class="splash-title">Xarajat <span>AI</span></div>
+  <div class="splash-sub" id="splash-sub-text">Har bir tanga o‘z joyida</div>
   <div class="splash-loader"><div class="splash-loader-bar"></div></div>
 </div>
 
@@ -4621,10 +4653,10 @@ function hideAppSplash() {
     if (el && el.parentNode) el.style.display = "none";
   }, 500);
 }
-setTimeout(hideAppSplash, 2600);
+setTimeout(hideAppSplash, 3200);
 
 window.onload = function() {
-  var splashDelay = Math.max(0, 1450 - (Date.now() - splashStartTime));
+  var splashDelay = Math.max(0, 2000 - (Date.now() - splashStartTime));
   setTimeout(hideAppSplash, splashDelay);
   var webApp = window.Telegram && window.Telegram.WebApp;
   if (webApp) {
