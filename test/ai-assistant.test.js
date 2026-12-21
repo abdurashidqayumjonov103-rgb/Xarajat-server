@@ -247,3 +247,37 @@ test('a dropped call is reported when others succeed', async () => {
   assert.match(result.reply, /Non/);
   assert.match(result.reply, /Bir qismini tushunmadim/);
 });
+
+test('sanitizeHistory keeps last 10 valid items and trims text', () => {
+  const { sanitizeHistory } = require('../ai-assistant');
+  const items = [];
+  for (let i = 0; i < 12; i++) items.push({ role: i % 2 ? 'model' : 'user', text: 'm' + i });
+  items.push({ role: 'system', text: 'hack' });
+  items.push({ role: 'user', text: 'x'.repeat(2000) });
+  const result = sanitizeHistory(items);
+  assert.ok(result.length <= 10);
+  assert.ok(result.every(item => item.role === 'user' || item.role === 'model'));
+  assert.equal(result[result.length - 1].text.length, 1000);
+  assert.deepEqual(sanitizeHistory('nonsense'), []);
+});
+
+test('requestAssistant puts history before the new message', async () => {
+  const originalFetch = global.fetch;
+  let sentBody;
+  global.fetch = async (url, options) => {
+    sentBody = JSON.parse(options.body);
+    return { ok: true, status: 200, json: async () => ({ candidates: [{ content: { parts: [{ text: 'ok' }] } }] }) };
+  };
+  try {
+    await requestAssistant({
+      text: 'yana non 5 ming',
+      history: [{ role: 'user', text: 'Red Bull 68 ming' }, { role: 'model', text: '✅ qo‘shildi' }]
+    }, 'sys');
+    assert.equal(sentBody.contents.length, 3);
+    assert.equal(sentBody.contents[0].role, 'user');
+    assert.equal(sentBody.contents[1].role, 'model');
+    assert.equal(sentBody.contents[2].parts[0].text, 'yana non 5 ming');
+  } finally {
+    global.fetch = originalFetch;
+  }
+});

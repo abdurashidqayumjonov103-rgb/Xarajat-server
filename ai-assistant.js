@@ -235,6 +235,18 @@ async function runAssistantCalls(calls, context, fallbackText = '') {
   return { reply: NOT_UNDERSTOOD, undoIds };
 }
 
+const MAX_HISTORY_ITEMS = 10;
+const MAX_HISTORY_TEXT = 1000;
+
+// Mini-ilovadan kelgan suhbat tarixini tozalaydi: faqat user/model, oxirgi 10 ta, har biri 1000 belgigacha.
+function sanitizeHistory(history) {
+  if (!Array.isArray(history)) return [];
+  return history
+    .filter(item => item && (item.role === 'user' || item.role === 'model') && typeof item.text === 'string' && item.text.trim())
+    .slice(-MAX_HISTORY_ITEMS)
+    .map(item => ({ role: item.role, text: item.text.trim().slice(0, MAX_HISTORY_TEXT) }));
+}
+
 async function requestAssistant(input, systemPrompt, signal) {
   const configuredModel = String(process.env.AI_MODEL || '').trim();
   const primaryModel = !configuredModel || /^gemini-(?:1\.0|1\.5|pro(?:-|$))/i.test(configuredModel)
@@ -254,7 +266,9 @@ async function requestAssistant(input, systemPrompt, signal) {
           headers: { 'x-goog-api-key': process.env.AI_API_KEY, 'Content-Type': 'application/json' },
           body: JSON.stringify({
             systemInstruction: { parts: [{ text: systemPrompt }] },
-            contents: [{ role: 'user', parts }],
+            contents: sanitizeHistory(input && input.history)
+              .map(item => ({ role: item.role, parts: [{ text: item.text }] }))
+              .concat([{ role: 'user', parts }]),
             tools: [{ functionDeclarations: ASSISTANT_TOOLS }],
             generationConfig: { maxOutputTokens: 700 }
           }),
@@ -287,5 +301,6 @@ module.exports = {
   buildAssistantPrompt,
   normalizeAmount,
   requestAssistant,
-  runAssistantCalls
+  runAssistantCalls,
+  sanitizeHistory
 };

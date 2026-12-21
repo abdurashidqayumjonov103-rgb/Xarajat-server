@@ -4,6 +4,7 @@ const crypto = require('node:crypto');
 const {
   app,
   downloadTelegramVoice,
+  requireAssistantPro,
   getTelegramIdentity,
   hasActiveReceiptPro,
   parseReceiptVisionData,
@@ -299,4 +300,27 @@ test('downloadTelegramVoice fetches getFile then the file path', async () => {
   } finally {
     global.fetch = originalFetch;
   }
+});
+
+test('requireAssistantPro blocks FREE web app users but not the bot', () => {
+  let statusCode, body, nextCount = 0;
+  const response = { status(code) { statusCode = code; return this; }, json(value) { body = value; return this; } };
+  requireAssistantPro({ identity: { viaBot: true }, user: { is_pro: false } }, response, () => { nextCount++; });
+  assert.equal(nextCount, 1);
+  requireAssistantPro({ identity: {}, user: { is_pro: false } }, response, () => { nextCount++; });
+  assert.equal(statusCode, 403);
+  assert.deepEqual(body, { error: 'AI suhbat faqat PRO foydalanuvchilar uchun' });
+  requireAssistantPro({ identity: {}, user: { is_pro: true, pro_expires_at: new Date(Date.now() + 86400000).toISOString() } },
+    response, () => { nextCount++; });
+  assert.equal(nextCount, 2);
+});
+
+test('voice endpoint rejects missing audio with 400', async () => {
+  await withServer(async baseUrl => {
+    const form = new FormData();
+    form.append('history', '[]');
+    const response = await fetch(baseUrl + '/api/ai/assistant/voice', { method: 'POST', body: form });
+    assert.equal(response.status, 400);
+    assert.ok((await response.json()).error);
+  });
 });

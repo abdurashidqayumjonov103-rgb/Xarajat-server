@@ -6,7 +6,7 @@ const cors = require('cors');
 const multer = require('multer');
 const crypto = require('node:crypto');
 const { createClient } = require('@supabase/supabase-js');
-const { buildAssistantPrompt, requestAssistant, runAssistantCalls } = require('./ai-assistant');
+const { buildAssistantPrompt, requestAssistant, runAssistantCalls, sanitizeHistory } = require('./ai-assistant');
 const {
   aiUsageAllowed,
   safeEqual,
@@ -319,7 +319,7 @@ function getTrustedIdentity(req) {
   const telegramId = Number(req.get('x-telegram-id'));
   if (internalSecret && suppliedSecret && safeEqual(internalSecret, suppliedSecret) &&
       Number.isSafeInteger(telegramId) && telegramId > 0) {
-    return { telegramId, profile: {} };
+    return { telegramId, profile: {}, viaBot: true };
   }
   return null;
 }
@@ -367,6 +367,15 @@ function hasActiveReceiptPro(user, now = new Date()) {
 function requireReceiptPro(req, res, next) {
   if (!hasActiveReceiptPro(req.user)) {
     return sendError(res, 403, 'Chek skaneri faqat PRO foydalanuvchilar uchun');
+  }
+  return next();
+}
+
+// Mini-ilovadagi AI suhbat faqat PRO uchun; botdan kelgan so'rovlar (ichki secret) bu cheklovdan ozod.
+function requireAssistantPro(req, res, next) {
+  if (req.identity && req.identity.viaBot) return next();
+  if (!hasActiveReceiptPro(req.user)) {
+    return sendError(res, 403, 'AI suhbat faqat PRO foydalanuvchilar uchun');
   }
   return next();
 }
@@ -1200,22 +1209,58 @@ async function loadTransactionCategories() {
   }
 }
 
+function parseHistoryField(value) {
+  if (Array.isArray(value)) return sanitizeHistory(value);
+  if (typeof value !== 'string' || !value.trim()) return [];
+  try {
+    return sanitizeHistory(JSON.parse(value));
+  } catch (e) {
+    return [];
+  }
+}
+
 function validateAssistantBody(req, res, next) {
   const text = String((req.body && req.body.text) || '').trim();
   const voiceFileId = String((req.body && req.body.voiceFileId) || '').trim();
   if (!text && !voiceFileId) return sendError(res, 400, 'Matn yoki ovozli xabar yuboring.');
   if (text.length > 4000 || voiceFileId.length > 300) return sendError(res, 400, 'So‘rov juda uzun.');
-  req.assistantInput = { text, voiceFileId, voiceMimeType: String(req.body.voiceMimeType || 'audio/ogg').slice(0, 50) };
+  req.assistantInput = {
+    text,
+    voiceFileId,
+    voiceMimeType: String(req.body.voiceMimeType || 'audio/ogg').slice(0, 50),
+    history: parseHistoryField(req.body.history)
+  };
   return next();
 }
 
-app.post('/api/ai/assistant', validateAssistantBody, requireDatabase, requireTelegram, async (req, res) => {
+const WAV_MIME_TYPES = ['audio/wav', 'audio/x-wav', 'audio/wave'];
+const assistantAudioUpload = multer({
+  storage: multer.memoryStorage(),
+  limits: { fileSize: 5 * 1024 * 1024, files: 1, fields: 5, fieldSize: 16 * 1024 }
+});
+
+function acceptAssistantAudio(req, res, next) {
+  assistantAudioUpload.single('audio')(req, res, error => {
+    if (error) return sendError(res, 400, error.code === 'LIMIT_FILE_SIZE' ? 'Ovozli xabar juda katta.' : 'Ovozli xabarni qabul qilib bo‘lmadi.');
+    if (!req.file || !req.file.buffer || !req.file.buffer.length) return sendError(res, 400, 'Ovozli xabar yuboring.');
+    if (!WAV_MIME_TYPES.includes(req.file.mimetype)) return sendError(res, 400, 'Ovoz WAV formatida bo‘lishi kerak.');
+    req.assistantInput = {
+      text: '',
+      audio: { data: req.file.buffer.toString('base64'), mimeType: 'audio/wav' },
+      history: parseHistoryField(req.body && req.body.history)
+    };
+    return next();
+  });
+}
+
+async function handleAssistantRequest(req, res) {
   const usage = await checkAiAccess(req, res);
   if (!usage) return;
   try {
-    const { text, voiceFileId, voiceMimeType } = req.assistantInput;
-    const input = { text };
-    if (voiceFileId) input.audio = await downloadTelegramVoice(voiceFileId, voiceMimeType);
+    const { text, voiceFileId, voiceMimeType, audio, history } = req.assistantInput;
+    const input = { text, history };
+    if (audio) input.audio = audio;
+    else if (voiceFileId) input.audio = await downloadTelegramVoice(voiceFileId, voiceMimeType);
     const categories = await loadTransactionCategories();
     const result = await enqueueAiRequest(Boolean(usage.isPro), async () => {
       const controller = new AbortController();
@@ -1240,7 +1285,10 @@ app.post('/api/ai/assistant', validateAssistantBody, requireDatabase, requireTel
     console.error('AI yordamchi xatosi:', error.message);
     return sendError(res, error.status || (error.name === 'AbortError' ? 504 : 502), 'AI so‘rovni bajara olmadi. Qaytadan urinib ko‘ring.');
   }
-});
+}
+
+app.post('/api/ai/assistant', validateAssistantBody, requireDatabase, requireTelegram, requireAssistantPro, handleAssistantRequest);
+app.post('/api/ai/assistant/voice', acceptAssistantAudio, requireDatabase, requireTelegram, requireAssistantPro, handleAssistantRequest);
 
 // Click merchant callbacks: prepare (action=0) and complete (action=1).
 app.post('/api/payments/click', requireDatabase, async (req, res) => {
@@ -2722,6 +2770,7 @@ module.exports = {
   enqueueAiRequest,
   getTelegramIdentity,
   hasActiveReceiptPro,
+  requireAssistantPro,
   requireReceiptPro,
   requestGemini,
   requestGeminiWithImage,
