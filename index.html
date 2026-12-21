@@ -666,7 +666,10 @@ body:not(.dark) .card, body:not(.dark) .tx-row, body:not(.dark) .quick-btn { bac
   <div class="container" style="padding-top:16px">
     <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:16px">
       <h1 style="font-size:22px;font-weight:800">AI Tahlil</h1>
-      <button class="btn btn-ghost" id="ai-new-chat" type="button" style="width:auto;padding:8px 12px;font-size:13px" onclick="aiNewChat()">＋ Yangi suhbat</button>
+      <div style="display:flex;gap:6px">
+        <button class="btn btn-ghost" id="ai-voice-toggle" type="button" title="Ovozli javob" style="width:auto;padding:8px 10px;font-size:15px" onclick="aiToggleVoice()">🔊</button>
+        <button class="btn btn-ghost" id="ai-new-chat" type="button" style="width:auto;padding:8px 12px;font-size:13px" onclick="aiNewChat()">＋ Yangi suhbat</button>
+      </div>
     </div>
     <section id="ai-pro-lock" class="receipt-pro-lock hidden" aria-labelledby="ai-pro-lock-title">
       <div class="receipt-pro-lock-icon">🔒</div>
@@ -678,6 +681,7 @@ body:not(.dark) .card, body:not(.dark) .tx-row, body:not(.dark) .quick-btn { bac
       <div id="ai-messages" class="ai-chat"></div>
       <div style="display:flex;gap:8px">
         <input id="ai-input" class="input" placeholder="Masalan: Red Bull oldim 68 ming" style="flex:1">
+        <button class="btn btn-ghost" id="ai-mic-button" type="button" title="Gapirish" style="width:52px;padding:0;font-size:20px" onclick="aiToggleRecording()">🎙</button>
         <button class="btn" id="ai-send-button" style="width:60px;padding:0" onclick="aiSend()">➤</button>
       </div>
     </div>
@@ -2786,6 +2790,60 @@ function chatHistoryForApi(list) {
     .slice(-AI_CHAT_MAX_HISTORY)
     .map(function(item) { return { role: item.role === "ai" ? "model" : "user", text: String(item.text).slice(0, 1000) }; });
 }
+
+function wavHeader(dataLength, sampleRate) {
+  var header = new Uint8Array(44);
+  var view = new DataView(header.buffer);
+  var writeText = function(offset, text) { for (var i = 0; i < text.length; i++) header[offset + i] = text.charCodeAt(i); };
+  writeText(0, "RIFF");
+  view.setUint32(4, 36 + dataLength, true);
+  writeText(8, "WAVE");
+  writeText(12, "fmt ");
+  view.setUint32(16, 16, true);
+  view.setUint16(20, 1, true);
+  view.setUint16(22, 1, true);
+  view.setUint32(24, sampleRate, true);
+  view.setUint32(28, sampleRate * 2, true);
+  view.setUint16(32, 2, true);
+  view.setUint16(34, 16, true);
+  writeText(36, "data");
+  view.setUint32(40, dataLength, true);
+  return header;
+}
+
+// Float32 namunalarni 16-bit mono WAV fayliga aylantiradi.
+function encodeWav(samples, sampleRate) {
+  var bytes = new Uint8Array(44 + samples.length * 2);
+  bytes.set(wavHeader(samples.length * 2, sampleRate), 0);
+  var view = new DataView(bytes.buffer);
+  for (var i = 0; i < samples.length; i++) {
+    var value = Math.max(-1, Math.min(1, samples[i]));
+    view.setInt16(44 + i * 2, value < 0 ? value * 32768 : value * 32767, true);
+  }
+  return bytes;
+}
+
+function downsampleBuffer(buffer, fromRate, toRate) {
+  if (toRate >= fromRate) return buffer;
+  var ratio = fromRate / toRate;
+  var length = Math.round(buffer.length / ratio);
+  var result = new Float32Array(length);
+  for (var i = 0; i < length; i++) {
+    var start = Math.floor(i * ratio), end = Math.min(buffer.length, Math.floor((i + 1) * ratio));
+    var sum = 0, count = 0;
+    for (var j = start; j < end; j++) { sum += buffer[j]; count++; }
+    result[i] = count ? sum / count : 0;
+  }
+  return result;
+}
+
+// Gemini TTS qaytargan base64 PCM (16-bit mono) ni ijro etiladigan WAV Blob'ga o'raydi.
+function pcmToWav(base64Pcm, sampleRate) {
+  var binary = atob(base64Pcm);
+  var pcm = new Uint8Array(binary.length);
+  for (var i = 0; i < binary.length; i++) pcm[i] = binary.charCodeAt(i);
+  return new Blob([wavHeader(pcm.length, sampleRate), pcm], { type: "audio/wav" });
+}
 /* ai-chat-helpers:end */
 
 var aiChat = [];
@@ -2796,8 +2854,10 @@ function renderAiPage() {
   $("ai-pro-lock").classList.toggle("hidden", isPro);
   $("ai-chat-content").classList.toggle("hidden", !isPro);
   $("ai-new-chat").classList.toggle("hidden", !isPro);
+  $("ai-voice-toggle").classList.toggle("hidden", !isPro);
   aiChat = loadChat();
   renderChat();
+  aiUpdateVoiceButtons();
 }
 
 function renderChat() {
@@ -2912,6 +2972,121 @@ async function aiUndo(index, transactionId, button) {
   }
   aiPush({ role: "ai", text: text, error: text.indexOf("\u26a0") === 0 });
   await aiRefreshTransactions();
+}
+
+var AI_VOICE_KEY = "xarajat_ai_voice";
+var AI_RECORD_RATE = 16000;
+var AI_RECORD_MAX_MS = 60000;
+var aiRecorder = null;
+var aiCurrentAudio = null;
+
+function aiVoiceEnabled() {
+  try { return localStorage.getItem(AI_VOICE_KEY) !== "off"; } catch (error) { return true; }
+}
+
+function aiUpdateVoiceButtons() {
+  var toggle = $("ai-voice-toggle");
+  if (toggle) toggle.textContent = aiVoiceEnabled() ? "\ud83d\udd0a" : "\ud83d\udd07";
+  var mic = $("ai-mic-button");
+  if (mic) {
+    mic.textContent = aiRecorder ? "\u23f9" : "\ud83c\udf99";
+    mic.style.background = aiRecorder ? "#ef4444" : "";
+  }
+}
+
+function aiToggleVoice() {
+  try { localStorage.setItem(AI_VOICE_KEY, aiVoiceEnabled() ? "off" : "on"); } catch (error) {}
+  if (!aiVoiceEnabled() && aiCurrentAudio) aiCurrentAudio.pause();
+  aiUpdateVoiceButtons();
+}
+
+async function aiSpeak(text) {
+  if (!aiVoiceEnabled() || !text) return;
+  try {
+    var speech = await apiRequest("/api/ai/speak", {
+      method: "POST",
+      body: JSON.stringify({ text: String(text).slice(0, 1500) }),
+      timeoutMs: 30000
+    });
+    if (!speech || !speech.audio || !aiVoiceEnabled()) return;
+    if (aiCurrentAudio) aiCurrentAudio.pause();
+    var url = URL.createObjectURL(pcmToWav(speech.audio, speech.sampleRate || 24000));
+    aiCurrentAudio = new Audio(url);
+    aiCurrentAudio.onended = function() { URL.revokeObjectURL(url); };
+    await aiCurrentAudio.play();
+  } catch (error) {
+    console.warn("Ovozli javobni ijro etib bo\u2018lmadi:", error);
+  }
+}
+
+async function aiToggleRecording() {
+  if (aiRecorder) return aiStopRecording(true);
+  if (aiBusy) return;
+  if (!clientProIsActive()) return renderAiPage();
+  var AudioCtx = window.AudioContext || window.webkitAudioContext;
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || !AudioCtx) {
+    return toast("Bu qurilmada ovoz yozib bo\u2018lmaydi. Yozib yuboring.", "error");
+  }
+  if (aiCurrentAudio) aiCurrentAudio.pause();
+  var stream;
+  try {
+    stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+  } catch (error) {
+    return toast("Mikrofonga ruxsat yo\u2018q, yozib yuboring.", "error");
+  }
+  var context = new AudioCtx();
+  var source = context.createMediaStreamSource(stream);
+  var processor = context.createScriptProcessor(4096, 1, 1);
+  var chunks = [];
+  processor.onaudioprocess = function(event) {
+    chunks.push(new Float32Array(event.inputBuffer.getChannelData(0)));
+  };
+  source.connect(processor);
+  processor.connect(context.destination);
+  aiRecorder = {
+    stream: stream, context: context, source: source, processor: processor, chunks: chunks,
+    startedAt: Date.now(),
+    timer: setTimeout(function() { aiStopRecording(true); }, AI_RECORD_MAX_MS)
+  };
+  aiUpdateVoiceButtons();
+}
+
+async function aiStopRecording(send) {
+  var recorder = aiRecorder;
+  if (!recorder) return;
+  aiRecorder = null;
+  clearTimeout(recorder.timer);
+  try { recorder.processor.disconnect(); recorder.source.disconnect(); } catch (error) {}
+  recorder.stream.getTracks().forEach(function(track) { track.stop(); });
+  var sampleRate = recorder.context.sampleRate;
+  try { await recorder.context.close(); } catch (error) {}
+  aiUpdateVoiceButtons();
+  if (!send) return;
+  if (Date.now() - recorder.startedAt < 700) return toast("Juda qisqa. Tugmani bosib, gapirib, keyin yana bosing.", "error");
+  var total = recorder.chunks.reduce(function(sum, chunk) { return sum + chunk.length; }, 0);
+  var merged = new Float32Array(total), offset = 0;
+  recorder.chunks.forEach(function(chunk) { merged.set(chunk, offset); offset += chunk.length; });
+  var wav = encodeWav(downsampleBuffer(merged, sampleRate, AI_RECORD_RATE), AI_RECORD_RATE);
+  await aiSendVoice(new Blob([wav], { type: "audio/wav" }));
+}
+
+async function aiSendVoice(blob) {
+  if (aiBusy) return;
+  var history = chatHistoryForApi(aiChat);
+  aiBusy = true;
+  aiPush({ role: "user", text: "\ud83c\udf99 Ovozli xabar" });
+  var pendingIndex = aiPush({ role: "ai", text: "Tinglayapman\u2026", pending: true });
+  try {
+    var form = new FormData();
+    form.append("audio", blob, "voice.wav");
+    form.append("history", JSON.stringify(history));
+    var response = await apiRequest("/api/ai/assistant/voice", { method: "POST", body: form, timeoutMs: 60000 });
+    await aiHandleReply(pendingIndex, response);
+  } catch (error) {
+    aiHandleError(pendingIndex, error);
+  } finally {
+    aiBusy = false;
+  }
 }
 
 function aiNewChat() {
