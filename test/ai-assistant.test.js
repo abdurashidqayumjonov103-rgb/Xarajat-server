@@ -308,3 +308,8 @@ test('requestSpeech asks for AUDIO modality with voice Kore', async () => {
     else process.env.AI_TTS_MODEL = originalModel;
   }
 });
+
+test('prompt tells the model to always call tools despite history summaries', () => {
+  const prompt = buildAssistantPrompt(CATEGORIES);
+  assert.match(prompt, /har doim funksiyani chaqiring/i);
+});

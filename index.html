@@ -2346,7 +2346,12 @@ function sahifa(nom) {
   if (nom === "family") loadFamilyPage();
   if (nom === "debts") loadDebts();
   if (nom === "ai") renderAiPage();
+  else if (typeof aiRecorder !== "undefined" && aiRecorder) aiStopRecording(false);
 }
+
+document.addEventListener("visibilitychange", function() {
+  if (document.hidden && typeof aiRecorder !== "undefined" && aiRecorder) aiStopRecording(false);
+});
 
 function toggleTheme() {
   var isDark = document.body.classList.toggle("dark");
@@ -2780,13 +2785,14 @@ function loadChat() {
 
 function saveChat(list) {
   try {
-    localStorage.setItem(AI_CHAT_KEY, JSON.stringify((list || []).slice(-AI_CHAT_MAX_SAVED)));
+    var stored = (list || []).filter(function(item) { return item && !item.pending; });
+    localStorage.setItem(AI_CHAT_KEY, JSON.stringify(stored.slice(-AI_CHAT_MAX_SAVED)));
   } catch (error) {}
 }
 
 function chatHistoryForApi(list) {
   return (list || [])
-    .filter(function(item) { return item && !item.error && !item.pending && item.text && (item.role === "user" || item.role === "ai"); })
+    .filter(function(item) { return item && !item.error && !item.pending && !item.local && item.text && (item.role === "user" || item.role === "ai"); })
     .slice(-AI_CHAT_MAX_HISTORY)
     .map(function(item) { return { role: item.role === "ai" ? "model" : "user", text: String(item.text).slice(0, 1000) }; });
 }
@@ -2899,6 +2905,7 @@ function aiPush(item) {
 }
 
 function aiReplace(index, item) {
+  if (index >= aiChat.length) return;
   aiChat[index] = item;
   saveChat(aiChat);
   renderChat();
@@ -2970,7 +2977,7 @@ async function aiUndo(index, transactionId, button) {
   if (item && Array.isArray(item.undoIds)) {
     item.undoIds = item.undoIds.filter(function(id) { return id !== transactionId; });
   }
-  aiPush({ role: "ai", text: text, error: text.indexOf("\u26a0") === 0 });
+  aiPush({ role: "ai", text: text, local: true, error: text.indexOf("\u26a0") === 0 });
   await aiRefreshTransactions();
 }
 
@@ -3009,9 +3016,10 @@ async function aiSpeak(text) {
       timeoutMs: 30000
     });
     if (!speech || !speech.audio || !aiVoiceEnabled()) return;
-    if (aiCurrentAudio) aiCurrentAudio.pause();
+    if (aiCurrentAudio) { aiCurrentAudio.pause(); if (aiCurrentAudio.dataset && aiCurrentAudio.dataset.url) URL.revokeObjectURL(aiCurrentAudio.dataset.url); }
     var url = URL.createObjectURL(pcmToWav(speech.audio, speech.sampleRate || 24000));
     aiCurrentAudio = new Audio(url);
+    aiCurrentAudio.dataset.url = url;
     aiCurrentAudio.onended = function() { URL.revokeObjectURL(url); };
     await aiCurrentAudio.play();
   } catch (error) {
@@ -3019,22 +3027,35 @@ async function aiSpeak(text) {
   }
 }
 
+var aiRecorderStarting = false;
+
 async function aiToggleRecording() {
   if (aiRecorder) return aiStopRecording(true);
-  if (aiBusy) return;
+  if (aiBusy || aiRecorderStarting) return;
   if (!clientProIsActive()) return renderAiPage();
   var AudioCtx = window.AudioContext || window.webkitAudioContext;
   if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || !AudioCtx) {
     return toast("Bu qurilmada ovoz yozib bo\u2018lmaydi. Yozib yuboring.", "error");
   }
   if (aiCurrentAudio) aiCurrentAudio.pause();
-  var stream;
+  var stream, context;
+  aiRecorderStarting = true;
   try {
-    stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-  } catch (error) {
-    return toast("Mikrofonga ruxsat yo\u2018q, yozib yuboring.", "error");
+    try {
+      stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    } catch (error) {
+      return toast("Mikrofonga ruxsat yo\u2018q, yozib yuboring.", "error");
+    }
+    try {
+      context = new AudioCtx();
+      if (context.state === "suspended") await context.resume();
+    } catch (error) {
+      stream.getTracks().forEach(function(track) { track.stop(); });
+      return toast("Bu qurilmada ovoz yozib bo\u2018lmaydi. Yozib yuboring.", "error");
+    }
+  } finally {
+    aiRecorderStarting = false;
   }
-  var context = new AudioCtx();
   var source = context.createMediaStreamSource(stream);
   var processor = context.createScriptProcessor(4096, 1, 1);
   var chunks = [];
@@ -3064,6 +3085,7 @@ async function aiStopRecording(send) {
   if (!send) return;
   if (Date.now() - recorder.startedAt < 700) return toast("Juda qisqa. Tugmani bosib, gapirib, keyin yana bosing.", "error");
   var total = recorder.chunks.reduce(function(sum, chunk) { return sum + chunk.length; }, 0);
+  if (!total) return toast("Ovoz yozilmadi. Qaytadan urinib ko\u2018ring yoki yozib yuboring.", "error");
   var merged = new Float32Array(total), offset = 0;
   recorder.chunks.forEach(function(chunk) { merged.set(chunk, offset); offset += chunk.length; });
   var wav = encodeWav(downsampleBuffer(merged, sampleRate, AI_RECORD_RATE), AI_RECORD_RATE);
@@ -3071,7 +3093,7 @@ async function aiStopRecording(send) {
 }
 
 async function aiSendVoice(blob) {
-  if (aiBusy) return;
+  if (aiBusy) return toast("Oldingi xabarga javob kutilmoqda. Biroz kuting.", "error");
   var history = chatHistoryForApi(aiChat);
   aiBusy = true;
   aiPush({ role: "user", text: "\ud83c\udf99 Ovozli xabar" });
@@ -3090,6 +3112,8 @@ async function aiSendVoice(blob) {
 }
 
 function aiNewChat() {
+  if (aiRecorder) aiStopRecording(false);
+  if (aiCurrentAudio) aiCurrentAudio.pause();
   aiChat = [];
   saveChat(aiChat);
   renderChat();

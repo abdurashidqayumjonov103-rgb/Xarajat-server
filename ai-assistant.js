@@ -65,6 +65,7 @@ function buildAssistantPrompt(categories) {
     'Mos kategoriya bo‘lmasa, "Boshqa" (xarajat) yoki "Boshqa kirim" (daromad) ni tanlang.',
     '"Oxirgisini o‘chir" desa — delete_last_transaction. "Qancha sarfladim" desa — get_summary.',
     'Qarz haqida aytsa — add_debt yoki list_debts.',
+    'Suhbat tarixidagi "✅ qo‘shildi" kabi javoblar faqat oldingi natijalarning qisqa bayoni. Yangi xarid, o‘chirish yoki hisobot so‘ralsa, har doim funksiyani chaqiring — hech qachon natijani o‘zingiz matn bilan yozmang.',
     'Boshqa savollarga (maslahat, tejash) funksiyasiz, qisqa va foydali javob bering, foydalanuvchi tilida.'
   ].join('\n');
 }

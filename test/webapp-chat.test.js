@@ -94,3 +94,15 @@ test('pcmToWav wraps base64 PCM', () => {
   assert.equal(blob.type, 'audio/wav');
   assert.equal(blob.size, 44 + 8);
 });
+
+test('chatHistoryForApi skips local status bubbles and saveChat drops pending ones', () => {
+  const { context } = loadHelpers();
+  const history = context.chatHistoryForApi([
+    { role: 'user', text: 'Red Bull 68 ming' },
+    { role: 'ai', text: '✅ qo‘shildi' },
+    { role: 'ai', text: '↩️ Bekor qilindi.', local: true }
+  ]);
+  assert.equal(history.length, 2);
+  context.saveChat([{ role: 'user', text: 'a' }, { role: 'ai', text: 'O‘ylayapman…', pending: true }]);
+  assert.equal(context.loadChat().length, 1);
+});

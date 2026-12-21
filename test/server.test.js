@@ -334,3 +334,12 @@ test('speak endpoint rejects empty text with 400', async () => {
     assert.ok((await response.json()).error);
   });
 });
+
+test('voice endpoint rejects a header-only WAV with 400', async () => {
+  await withServer(async baseUrl => {
+    const form = new FormData();
+    form.append('audio', new Blob([new Uint8Array(44)], { type: 'audio/wav' }), 'voice.wav');
+    const response = await fetch(baseUrl + '/api/ai/assistant/voice', { method: 'POST', body: form });
+    assert.equal(response.status, 400);
+  });
+});

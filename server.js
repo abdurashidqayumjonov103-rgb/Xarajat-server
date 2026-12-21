@@ -1242,7 +1242,7 @@ const assistantAudioUpload = multer({
 function acceptAssistantAudio(req, res, next) {
   assistantAudioUpload.single('audio')(req, res, error => {
     if (error) return sendError(res, 400, error.code === 'LIMIT_FILE_SIZE' ? 'Ovozli xabar juda katta.' : 'Ovozli xabarni qabul qilib bo‘lmadi.');
-    if (!req.file || !req.file.buffer || !req.file.buffer.length) return sendError(res, 400, 'Ovozli xabar yuboring.');
+    if (!req.file || !req.file.buffer || req.file.buffer.length <= 44) return sendError(res, 400, 'Ovozli xabar yuboring.');
     if (!WAV_MIME_TYPES.includes(req.file.mimetype)) return sendError(res, 400, 'Ovoz WAV formatida bo‘lishi kerak.');
     req.assistantInput = {
       text: '',
