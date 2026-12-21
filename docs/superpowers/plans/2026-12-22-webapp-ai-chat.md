@@ -16,6 +16,7 @@
 - History: ≤10 element, har biri `{role:'user'|'model', text ≤1000}`; noto'g'ri elementlar tashlanadi.
 - Ilova ovozi: WAV, ≤5 MB, ≤60 s. TTS matni ≤1500 belgi.
 - TTS modeli: `process.env.AI_TTS_MODEL || 'gemini-2.5-flash-preview-tts'`, ovoz `Kore`, javob PCM 24000 Hz mono 16-bit.
+- PRO: mini-ilovadan kelgan AI suhbat so'rovlari `hasActiveReceiptPro(req.user)` bo'lmasa 403 `AI suhbat faqat PRO foydalanuvchilar uchun`; bot (`x-bot-secret`) so'rovlari ozod.
 - Baseline: `npm test` da 3 ta eski yiqilish (server.test.js auth/initData/APP_ORIGIN).
 
 ## Review Focus
@@ -30,8 +31,8 @@
 ### Task 1: Server — suhbat tarixi va ilovadan ovoz
 **Files:** Modify `ai-assistant.js`, `server.js`; Test `test/ai-assistant.test.js`, `test/server.test.js`
 **Interfaces:**
-- Produces: `sanitizeHistory(history) -> Array<{role,text}>` (ai-assistant.js, export); `requestAssistant(input, systemPrompt, signal)` — `input.history` ni `contents` boshiga `{role, parts:[{text}]}` qilib qo'yadi; `POST /api/ai/assistant` body'da `history`; `POST /api/ai/assistant/voice` multipart (`audio` fayl `audio/wav`|`audio/x-wav`|`audio/wave`, `history` JSON string) → `{ reply, undoIds, used, limit, isPro }`.
-- [ ] Testlar: `sanitizeHistory keeps last 10 valid items and trims text` (12 element, bitta `role:'system'`, bitta 2000 belgili → natija ≤10, system yo'q, matn 1000 belgi); `requestAssistant puts history before the new message` (fake fetch: `contents.length === 3`, `contents[0].role === 'user'`, `contents[1].role === 'model'`); `voice endpoint rejects missing audio with 400` (bo'sh multipart).
+- Produces: `requireAssistantPro(req,res,next)` (server.js, export); `getTrustedIdentity` bot yo'lida `viaBot: true` qaytaradi; `sanitizeHistory(history) -> Array<{role,text}>` (ai-assistant.js, export); `requestAssistant(input, systemPrompt, signal)` — `input.history` ni `contents` boshiga `{role, parts:[{text}]}` qilib qo'yadi; `POST /api/ai/assistant` body'da `history`; `POST /api/ai/assistant/voice` multipart (`audio` fayl `audio/wav`|`audio/x-wav`|`audio/wave`, `history` JSON string) → `{ reply, undoIds, used, limit, isPro }`.
+- [ ] Testlar: `requireAssistantPro blocks FREE web app users but not the bot` (middleware: `req.identity.viaBot` true → next; FREE web → 403 matn bilan; PRO web → next); `sanitizeHistory keeps last 10 valid items and trims text` (12 element, bitta `role:'system'`, bitta 2000 belgili → natija ≤10, system yo'q, matn 1000 belgi); `requestAssistant puts history before the new message` (fake fetch: `contents.length === 3`, `contents[0].role === 'user'`, `contents[1].role === 'model'`); `voice endpoint rejects missing audio with 400` (bo'sh multipart).
 - [ ] RED → implement → GREEN (`npm test`, faqat 3 baseline yiqilish) → commit `Add chat history and web app voice upload to AI assistant`.
 
 ### Task 2: Server — Gemini TTS
@@ -46,7 +47,7 @@
 **Interfaces:**
 - Produces (index.html global): `loadChat() -> Array<{role,text,undoIds?}>`, `saveChat(list)` (localStorage `xarajat_ai_chat`, oxirgi 50), `chatHistoryForApi(list) -> Array<{role,text}>` (oxirgi 10, `role` 'user'|'model'), `renderChat()`, `aiSend()`, `aiUndo(id, button)`, `aiNewChat()`.
 - [ ] Testlar: `chatHistoryForApi keeps last 10 and maps roles`; `saveChat keeps last 50`.
-- [ ] Implement: `aiSend` → `/api/ai/assistant` `{text, history}`; javobdan keyin `syncTransactions()`; xato — pufakchada `⚠️ ` + xabar (offline tahlil olib tashlanadi, `generateAiAdvice` dagi fallback qoladi); "Yangi suhbat" tugmasi.
+- [ ] Implement: `aiSend` → `/api/ai/assistant` `{text, history}`; javobdan keyin `syncTransactions()`; xato — pufakchada `⚠️ ` + xabar (offline tahlil olib tashlanadi, `generateAiAdvice` dagi fallback qoladi); "Yangi suhbat" tugmasi; `clientProIsActive()` false bo'lsa AI bo'limida qulf kartasi va PRO sotib olish tugmasi.
 - [ ] GREEN → brauzerda Playwright bilan ekranni ochib, pufakchalar ko'rinishini tekshirish (API mock) → commit `Turn web app AI chat into a conversation with actions`.
 
 ### Task 4: Ilova — 🎙 va 🔊

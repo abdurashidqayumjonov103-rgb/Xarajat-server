@@ -21,6 +21,12 @@ amallarini bajaradi (botdagi AI yordamchi bilan bir xil), ovoz bilan gapirish mu
 - Mikrofonga ruxsat yo'q bo'lsa: "Mikrofonga ruxsat yo'q, yozib yuboring".
 - Kunlik AI limiti botdagidek. Ovozli javob limitdan alohida hisoblanmaydi.
 
+## PRO cheklovi (foydalanuvchi talabi, 2026-12-22)
+- Mini-ilovadagi AI suhbat (matn amallari, 🎙, 🔊) faqat faol PRO uchun. Server: mini-ilovadan (initData) kelgan
+  `/api/ai/assistant`, `/api/ai/assistant/voice`, `/api/ai/speak` so'rovlari PRO bo'lmasa 403
+  "AI suhbat faqat PRO foydalanuvchilar uchun". Botdan (`x-bot-secret`) kelgan so'rovlar bu cheklovdan tashqari.
+- Ilova: FREE foydalanuvchiga AI bo'limida qulf va PRO sotib olish tugmasi.
+
 ## Maqsad emas
 - Botga suhbat xotirasi (keyinroq).
 - ElevenLabs.
