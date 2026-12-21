@@ -6,6 +6,7 @@ const cors = require('cors');
 const multer = require('multer');
 const crypto = require('node:crypto');
 const { createClient } = require('@supabase/supabase-js');
+const { buildAssistantPrompt, requestAssistant, runAssistantCalls } = require('./ai-assistant');
 const {
   aiUsageAllowed,
   safeEqual,
@@ -1118,24 +1119,8 @@ app.post('/api/ai/chat', requireDatabase, requireTelegram, async (req, res) => {
   if (!question || question.length > 4000) {
     return sendError(res, 400, 'Savol 1–4000 belgi oralig‘ida bo‘lishi kerak.');
   }
-  if (!process.env.AI_API_KEY) return sendError(res, 503, 'AI xizmati serverda sozlanmagan.');
-  const { data: aiEnabledSetting, error: aiSettingError } = await supabase.from('app_settings')
-    .select('value').eq('key', 'ai_enabled').maybeSingle();
-  if (aiSettingError) return sendError(res, 503, 'AI sozlamalarini tekshirib bo‘lmadi.');
-  if (aiEnabledSetting && aiEnabledSetting.value === 'false') {
-    return sendError(res, 503, 'AI xizmati administrator tomonidan vaqtincha o‘chirilgan.');
-  }
-  if (!checkAiRateLimit(req.user.telegram_id)) {
-    return sendError(res, 429, 'AI so‘rovlari tezligi bo‘yicha limitga yetdingiz. Biroz kuting.');
-  }
-
-  const { data: usage, error: usageError } = await supabase.rpc('consume_ai_request', {
-    p_telegram_id: req.user.telegram_id
-  });
-  if (usageError) return sendError(res, 503, 'AI limiti tekshirilmadi.');
-  if (!usage.allowed || !aiUsageAllowed(usage.isPro, Number(usage.used) - 1)) {
-    return res.status(429).json({ error: 'Bepul tarifdagi kunlik AI limiti tugadi.', ...usage });
-  }
+  const usage = await checkAiAccess(req, res);
+  if (!usage) return;
 
   try {
     const answer = await enqueueAiRequest(Boolean(usage.isPro), async () => {
@@ -1156,6 +1141,101 @@ app.post('/api/ai/chat', requireDatabase, requireTelegram, async (req, res) => {
   } catch (error) {
     console.error(error);
     return sendError(res, error.status || (error.name === 'AbortError' ? 504 : 502), 'AI xizmatiga ulanib bo‘lmadi.');
+  }
+});
+
+// AI yoqilganini, tezlik va kunlik limitni tekshiradi. Ruxsat bo'lmasa javobni o'zi yuboradi va null qaytaradi.
+async function checkAiAccess(req, res) {
+  if (!process.env.AI_API_KEY) { sendError(res, 503, 'AI xizmati serverda sozlanmagan.'); return null; }
+  const { data: aiEnabledSetting, error: aiSettingError } = await supabase.from('app_settings')
+    .select('value').eq('key', 'ai_enabled').maybeSingle();
+  if (aiSettingError) { sendError(res, 503, 'AI sozlamalarini tekshirib bo‘lmadi.'); return null; }
+  if (aiEnabledSetting && aiEnabledSetting.value === 'false') {
+    sendError(res, 503, 'AI xizmati administrator tomonidan vaqtincha o‘chirilgan.');
+    return null;
+  }
+  if (!checkAiRateLimit(req.user.telegram_id)) {
+    sendError(res, 429, 'AI so‘rovlari tezligi bo‘yicha limitga yetdingiz. Biroz kuting.');
+    return null;
+  }
+  const { data: usage, error: usageError } = await supabase.rpc('consume_ai_request', {
+    p_telegram_id: req.user.telegram_id
+  });
+  if (usageError) { sendError(res, 503, 'AI limiti tekshirilmadi.'); return null; }
+  if (!usage.allowed || !aiUsageAllowed(usage.isPro, Number(usage.used) - 1)) {
+    res.status(429).json({ error: 'Bepul tarifdagi kunlik AI limiti tugadi.', ...usage });
+    return null;
+  }
+  return usage;
+}
+
+const MAX_VOICE_BYTES = 5 * 1024 * 1024;
+
+async function downloadTelegramVoice(fileId, mimeType, token = BOT_TOKEN) {
+  if (!token) throw new Error('BOT_TOKEN sozlanmagan.');
+  const info = await fetch('https://api.telegram.org/bot' + token + '/getFile?file_id=' + encodeURIComponent(fileId));
+  const infoData = await info.json().catch(() => ({}));
+  if (!info.ok || !infoData.ok || !infoData.result || !infoData.result.file_path) {
+    throw new Error('Ovozli xabarni olib bo‘lmadi.');
+  }
+  if (Number(infoData.result.file_size) > MAX_VOICE_BYTES) throw new Error('Ovozli xabar juda katta.');
+  const file = await fetch('https://api.telegram.org/file/bot' + token + '/' + infoData.result.file_path);
+  if (!file.ok) throw new Error('Ovozli xabarni yuklab bo‘lmadi.');
+  const buffer = Buffer.from(await file.arrayBuffer());
+  if (buffer.length > MAX_VOICE_BYTES) throw new Error('Ovozli xabar juda katta.');
+  return { data: buffer.toString('base64'), mimeType: mimeType || 'audio/ogg' };
+}
+
+async function loadTransactionCategories() {
+  const { data, error } = await supabase.from('app_settings')
+    .select('value').eq('key', 'transaction_categories').maybeSingle();
+  if (error || !data) return DEFAULT_CATEGORIES;
+  try {
+    const categories = JSON.parse(data.value);
+    return Array.isArray(categories.expense) && Array.isArray(categories.income) ? categories : DEFAULT_CATEGORIES;
+  } catch (e) {
+    return DEFAULT_CATEGORIES;
+  }
+}
+
+function validateAssistantBody(req, res, next) {
+  const text = String((req.body && req.body.text) || '').trim();
+  const voiceFileId = String((req.body && req.body.voiceFileId) || '').trim();
+  if (!text && !voiceFileId) return sendError(res, 400, 'Matn yoki ovozli xabar yuboring.');
+  if (text.length > 4000 || voiceFileId.length > 300) return sendError(res, 400, 'So‘rov juda uzun.');
+  req.assistantInput = { text, voiceFileId, voiceMimeType: String(req.body.voiceMimeType || 'audio/ogg').slice(0, 50) };
+  return next();
+}
+
+app.post('/api/ai/assistant', validateAssistantBody, requireDatabase, requireTelegram, async (req, res) => {
+  const usage = await checkAiAccess(req, res);
+  if (!usage) return;
+  try {
+    const { text, voiceFileId, voiceMimeType } = req.assistantInput;
+    const input = { text };
+    if (voiceFileId) input.audio = await downloadTelegramVoice(voiceFileId, voiceMimeType);
+    const categories = await loadTransactionCategories();
+    const result = await enqueueAiRequest(Boolean(usage.isPro), async () => {
+      const controller = new AbortController();
+      const timeout = setTimeout(() => controller.abort(), 20000);
+      try {
+        const ai = await requestAssistant(input, buildAssistantPrompt(categories), controller.signal);
+        return await runAssistantCalls(ai.calls, {
+          db: supabase,
+          user: req.user,
+          categories,
+          getDebts: getUserDebts,
+          saveDebts: saveUserDebts,
+          now: new Date()
+        }, ai.text);
+      } finally {
+        clearTimeout(timeout);
+      }
+    });
+    return res.json({ reply: result.reply, undoIds: result.undoIds, used: usage.used, limit: usage.limit, isPro: usage.isPro });
+  } catch (error) {
+    console.error('AI yordamchi xatosi:', error.message);
+    return sendError(res, error.status || (error.name === 'AbortError' ? 504 : 502), 'AI so‘rovni bajara olmadi. Qaytadan urinib ko‘ring.');
   }
 });
 
@@ -2635,6 +2715,7 @@ module.exports = {
   app,
   checkAiRateLimit,
   checkPaymeAuth,
+  downloadTelegramVoice,
   enqueueAiRequest,
   getTelegramIdentity,
   hasActiveReceiptPro,

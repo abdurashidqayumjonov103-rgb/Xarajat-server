@@ -3,6 +3,7 @@ const assert = require('node:assert/strict');
 const crypto = require('node:crypto');
 const {
   app,
+  downloadTelegramVoice,
   getTelegramIdentity,
   hasActiveReceiptPro,
   parseReceiptVisionData,
@@ -251,4 +252,51 @@ test('configured APP_ORIGIN allows Web App Authorization preflight without trail
     assert.equal(response.headers.get('access-control-allow-origin'), origin);
     assert.match(response.headers.get('access-control-allow-headers'), /x-telegram-init-data/i);
   });
+});
+
+test('assistant endpoint rejects an empty body with 400', async () => {
+  await withServer(async baseUrl => {
+    const response = await fetch(baseUrl + '/api/ai/assistant', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: '{}'
+    });
+    assert.equal(response.status, 400);
+    assert.ok((await response.json()).error);
+  });
+});
+
+test('assistant endpoint requires database and identity for a real request', async () => {
+  await withServer(async baseUrl => {
+    const response = await fetch(baseUrl + '/api/ai/assistant', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'X-Telegram-Id': '123456789' },
+      body: JSON.stringify({ text: 'Red Bull 68 ming' })
+    });
+    assert.ok([401, 503].includes(response.status));
+    assert.ok((await response.json()).error);
+  });
+});
+
+test('downloadTelegramVoice fetches getFile then the file path', async () => {
+  const originalFetch = global.fetch;
+  const urls = [];
+  global.fetch = async url => {
+    urls.push(String(url));
+    if (String(url).includes('/getFile')) {
+      return { ok: true, status: 200, json: async () => ({ ok: true, result: { file_path: 'voice/a.oga', file_size: 3 } }) };
+    }
+    return { ok: true, status: 200, arrayBuffer: async () => new Uint8Array([1, 2, 3]).buffer };
+  };
+  try {
+    const voice = await downloadTelegramVoice('FILE1', 'audio/ogg', 'TOKEN');
+    assert.equal(urls[0], 'https://api.telegram.org/botTOKEN/getFile?file_id=FILE1');
+    assert.equal(urls[1], 'https://api.telegram.org/file/botTOKEN/voice/a.oga');
+    assert.deepEqual(voice, { data: Buffer.from([1, 2, 3]).toString('base64'), mimeType: 'audio/ogg' });
+
+    global.fetch = async () => ({ ok: true, status: 200, json: async () => ({ ok: true, result: { file_path: 'x', file_size: 6 * 1024 * 1024 } }) });
+    await assert.rejects(() => downloadTelegramVoice('BIG', 'audio/ogg', 'TOKEN'));
+  } finally {
+    global.fetch = originalFetch;
+  }
 });
