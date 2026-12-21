@@ -324,3 +324,13 @@ test('voice endpoint rejects missing audio with 400', async () => {
     assert.ok((await response.json()).error);
   });
 });
+
+test('speak endpoint rejects empty text with 400', async () => {
+  await withServer(async baseUrl => {
+    const response = await fetch(baseUrl + '/api/ai/speak', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{"text":"  "}'
+    });
+    assert.equal(response.status, 400);
+    assert.ok((await response.json()).error);
+  });
+});

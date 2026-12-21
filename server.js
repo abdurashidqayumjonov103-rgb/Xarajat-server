@@ -6,7 +6,7 @@ const cors = require('cors');
 const multer = require('multer');
 const crypto = require('node:crypto');
 const { createClient } = require('@supabase/supabase-js');
-const { buildAssistantPrompt, requestAssistant, runAssistantCalls, sanitizeHistory } = require('./ai-assistant');
+const { buildAssistantPrompt, requestAssistant, requestSpeech, runAssistantCalls, sanitizeHistory } = require('./ai-assistant');
 const {
   aiUsageAllowed,
   safeEqual,
@@ -1289,6 +1289,29 @@ async function handleAssistantRequest(req, res) {
 
 app.post('/api/ai/assistant', validateAssistantBody, requireDatabase, requireTelegram, requireAssistantPro, handleAssistantRequest);
 app.post('/api/ai/assistant/voice', acceptAssistantAudio, requireDatabase, requireTelegram, requireAssistantPro, handleAssistantRequest);
+
+function validateSpeakBody(req, res, next) {
+  const text = String((req.body && req.body.text) || '').trim();
+  if (!text) return sendError(res, 400, 'O‘qish uchun matn yuboring.');
+  if (text.length > 1500) return sendError(res, 400, 'Matn juda uzun.');
+  req.speakText = text;
+  return next();
+}
+
+// AI javobini ovozga aylantiradi (faqat PRO, kunlik AI limitidan hisoblanmaydi).
+app.post('/api/ai/speak', validateSpeakBody, requireDatabase, requireTelegram, requireAssistantPro, async (req, res) => {
+  if (!process.env.AI_API_KEY) return sendError(res, 503, 'AI xizmati serverda sozlanmagan.');
+  if (!checkAiRateLimit(req.user.telegram_id)) {
+    return sendError(res, 429, 'AI so‘rovlari tezligi bo‘yicha limitga yetdingiz. Biroz kuting.');
+  }
+  try {
+    const speech = await requestSpeech(req.speakText, AbortSignal.timeout(25000));
+    return res.json(speech);
+  } catch (error) {
+    console.error('AI ovoz xatosi:', error.message);
+    return sendError(res, 502, 'Ovozli javobni tayyorlab bo‘lmadi.');
+  }
+});
 
 // Click merchant callbacks: prepare (action=0) and complete (action=1).
 app.post('/api/payments/click', requireDatabase, async (req, res) => {

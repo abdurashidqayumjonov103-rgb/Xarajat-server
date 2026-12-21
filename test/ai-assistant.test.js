@@ -281,3 +281,30 @@ test('requestAssistant puts history before the new message', async () => {
     global.fetch = originalFetch;
   }
 });
+
+test('requestSpeech asks for AUDIO modality with voice Kore', async () => {
+  const { requestSpeech } = require('../ai-assistant');
+  const originalFetch = global.fetch;
+  const originalModel = process.env.AI_TTS_MODEL;
+  process.env.AI_TTS_MODEL = 'test-tts-model';
+  let sentUrl, sentBody;
+  global.fetch = async (url, options) => {
+    sentUrl = String(url);
+    sentBody = JSON.parse(options.body);
+    return { ok: true, status: 200, json: async () => ({
+      candidates: [{ content: { parts: [{ inlineData: { mimeType: 'audio/L16;rate=24000', data: 'UENN' } }] } }]
+    }) };
+  };
+  try {
+    const result = await requestSpeech('Salom');
+    assert.match(sentUrl, /test-tts-model:generateContent/);
+    assert.equal(sentBody.generationConfig.responseModalities[0], 'AUDIO');
+    assert.equal(sentBody.generationConfig.speechConfig.voiceConfig.prebuiltVoiceConfig.voiceName, 'Kore');
+    assert.equal(sentBody.contents[0].parts[0].text, 'Salom');
+    assert.deepEqual(result, { audio: 'UENN', sampleRate: 24000 });
+  } finally {
+    global.fetch = originalFetch;
+    if (originalModel === undefined) delete process.env.AI_TTS_MODEL;
+    else process.env.AI_TTS_MODEL = originalModel;
+  }
+});

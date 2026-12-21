@@ -296,11 +296,47 @@ async function requestAssistant(input, systemPrompt, signal) {
   throw lastError || new Error('AI javob bermadi.');
 }
 
+const DEFAULT_TTS_MODEL = 'gemini-2.5-flash-preview-tts';
+const TTS_VOICE = 'Kore';
+
+// AI javobini Gemini TTS orqali ovozga aylantiradi. Javob: base64 PCM (16-bit, mono).
+async function requestSpeech(text, signal) {
+  const model = String(process.env.AI_TTS_MODEL || '').trim() || DEFAULT_TTS_MODEL;
+  const response = await fetch(
+    'https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(model) + ':generateContent',
+    {
+      method: 'POST',
+      headers: { 'x-goog-api-key': process.env.AI_API_KEY, 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        contents: [{ parts: [{ text }] }],
+        generationConfig: {
+          responseModalities: ['AUDIO'],
+          speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: TTS_VOICE } } }
+        }
+      }),
+      signal
+    }
+  );
+  const result = await response.json().catch(() => ({}));
+  if (!response.ok) {
+    const error = new Error((result.error && result.error.message) || 'Gemini TTS HTTP ' + response.status);
+    error.status = response.status;
+    throw error;
+  }
+  const parts = (result.candidates && result.candidates[0] && result.candidates[0].content &&
+    result.candidates[0].content.parts) || [];
+  const audioPart = parts.find(part => part.inlineData && part.inlineData.data);
+  if (!audioPart) throw new Error('Gemini TTS ovoz qaytarmadi.');
+  const rateMatch = String(audioPart.inlineData.mimeType || '').match(/rate=(\d+)/);
+  return { audio: audioPart.inlineData.data, sampleRate: rateMatch ? Number(rateMatch[1]) : 24000 };
+}
+
 module.exports = {
   ASSISTANT_TOOLS,
   buildAssistantPrompt,
   normalizeAmount,
   requestAssistant,
+  requestSpeech,
   runAssistantCalls,
   sanitizeHistory
 };
