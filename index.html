@@ -171,6 +171,14 @@ body.dark .bottom-nav { background: rgba(17,24,39,0.88); }
 .receipt-remove { width: 36px; height: 42px; border: 1px solid var(--border); border-radius: 11px; background: var(--surface-2); color: var(--danger); font-size: 18px; cursor: pointer; }
 .receipt-total-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 14px 0; padding-top: 13px; border-top: 1px solid var(--border); font-weight: 700; }
 .receipt-total-row .input { max-width: 180px; text-align: right; }
+.ai-chat { min-height: 240px; max-height: calc(100vh - 260px); overflow-y: auto; margin-bottom: 12px; padding: 12px; background: var(--surface); border: 1px solid var(--border); border-radius: 14px; display: flex; flex-direction: column; gap: 8px; }
+.ai-bubble { max-width: 85%; padding: 10px 12px; border-radius: 14px; white-space: pre-wrap; line-height: 1.5; word-wrap: break-word; }
+.ai-bubble.user { align-self: flex-end; background: var(--primary, #2563eb); color: #fff; border-bottom-right-radius: 4px; }
+.ai-bubble.ai { align-self: flex-start; background: var(--bg, #f3f4f6); border: 1px solid var(--border); border-bottom-left-radius: 4px; }
+.ai-bubble.error { border-color: #ef4444; }
+.ai-bubble.pending { opacity: .7; font-style: italic; }
+.ai-bubble-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.ai-bubble-actions button { width: auto; padding: 6px 10px; font-size: 13px; }
 .receipt-pro-lock { margin: 14px 0; padding: 22px; border: 1px solid rgba(212,175,90,.42); border-radius: 20px; background: radial-gradient(circle at 90% 0,rgba(212,175,90,.16),transparent 42%),linear-gradient(145deg,#171717,#111827); color: #F7E7B2; box-shadow: var(--shadow-lg); }
 .receipt-pro-lock-icon { display: grid; place-items: center; width: 48px; height: 48px; margin-bottom: 14px; border-radius: 15px; background: rgba(212,175,90,.14); font-size: 23px; }
 .receipt-pro-lock h2 { margin-bottom: 8px; font-size: 19px; line-height: 1.3; }
@@ -656,11 +664,22 @@ body:not(.dark) .card, body:not(.dark) .tx-row, body:not(.dark) .quick-btn { bac
 <!-- AI -->
 <div id="page-ai" class="page hidden">
   <div class="container" style="padding-top:16px">
-    <h1 style="font-size:22px;font-weight:800;margin-bottom:16px">AI Tahlil</h1>
-    <div id="ai-messages" style="min-height:200px;margin-bottom:16px;padding:14px;background:var(--surface);border-radius:14px;border:1px solid var(--border);">Salom! Men moliyaviy yordamchingizman.</div>
-    <div style="display:flex;gap:8px">
-      <input id="ai-input" class="input" placeholder="Savol yozing..." style="flex:1">
-      <button class="btn" id="ai-send-button" style="width:60px;padding:0" onclick="aiSend()">➤</button>
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:16px">
+      <h1 style="font-size:22px;font-weight:800">AI Tahlil</h1>
+      <button class="btn btn-ghost" id="ai-new-chat" type="button" style="width:auto;padding:8px 12px;font-size:13px" onclick="aiNewChat()">＋ Yangi suhbat</button>
+    </div>
+    <section id="ai-pro-lock" class="receipt-pro-lock hidden" aria-labelledby="ai-pro-lock-title">
+      <div class="receipt-pro-lock-icon">🔒</div>
+      <h2 id="ai-pro-lock-title">AI suhbat faqat PRO obunachilar uchun</h2>
+      <p>AI bilan gaplashib xarajat qo‘shish, hisobot olish va ovozli javob eshitish uchun PRO obunani faollashtiring. Telegram botda esa ovozli xabar orqali xarajat qo‘shishingiz mumkin.</p>
+      <button class="btn" type="button" onclick="sahifa('pro')">PRO obunaga o‘tish</button>
+    </section>
+    <div id="ai-chat-content">
+      <div id="ai-messages" class="ai-chat"></div>
+      <div style="display:flex;gap:8px">
+        <input id="ai-input" class="input" placeholder="Masalan: Red Bull oldim 68 ming" style="flex:1">
+        <button class="btn" id="ai-send-button" style="width:60px;padding:0" onclick="aiSend()">➤</button>
+      </div>
     </div>
   </div>
 </div>
@@ -2190,6 +2209,10 @@ function clearCachedProStatus() {
 }
 function applySubscriptionStatus(status) {
   if (!status || typeof status.isPro !== "boolean") return;
+  setTimeout(function() {
+    var aiPage = $("page-ai");
+    if (aiPage && !aiPage.classList.contains("hidden")) renderAiPage();
+  }, 0);
   if (proExpirationTimer) clearTimeout(proExpirationTimer);
   var expiresAt = status.expiresAt || null;
   var expiryTime = expiresAt ? new Date(expiresAt).getTime() : NaN;
@@ -2318,6 +2341,7 @@ function sahifa(nom) {
   if (nom === "help") loadHelpSettings();
   if (nom === "family") loadFamilyPage();
   if (nom === "debts") loadDebts();
+  if (nom === "ai") renderAiPage();
 }
 
 function toggleTheme() {
@@ -2736,43 +2760,164 @@ async function syncTransactions(timeoutMs) {
   return true;
 }
 
+/* ai-chat-helpers:start */
+var AI_CHAT_KEY = "xarajat_ai_chat";
+var AI_CHAT_MAX_SAVED = 50;
+var AI_CHAT_MAX_HISTORY = 10;
+
+function loadChat() {
+  try {
+    var parsed = JSON.parse(localStorage.getItem(AI_CHAT_KEY) || "[]");
+    return Array.isArray(parsed) ? parsed.filter(function(item) { return item && typeof item.text === "string"; }) : [];
+  } catch (error) {
+    return [];
+  }
+}
+
+function saveChat(list) {
+  try {
+    localStorage.setItem(AI_CHAT_KEY, JSON.stringify((list || []).slice(-AI_CHAT_MAX_SAVED)));
+  } catch (error) {}
+}
+
+function chatHistoryForApi(list) {
+  return (list || [])
+    .filter(function(item) { return item && !item.error && !item.pending && item.text && (item.role === "user" || item.role === "ai"); })
+    .slice(-AI_CHAT_MAX_HISTORY)
+    .map(function(item) { return { role: item.role === "ai" ? "model" : "user", text: String(item.text).slice(0, 1000) }; });
+}
+/* ai-chat-helpers:end */
+
+var aiChat = [];
+var aiBusy = false;
+
+function renderAiPage() {
+  var isPro = clientProIsActive();
+  $("ai-pro-lock").classList.toggle("hidden", isPro);
+  $("ai-chat-content").classList.toggle("hidden", !isPro);
+  $("ai-new-chat").classList.toggle("hidden", !isPro);
+  aiChat = loadChat();
+  renderChat();
+}
+
+function renderChat() {
+  var box = $("ai-messages");
+  if (!box) return;
+  box.innerHTML = "";
+  if (!aiChat.length) {
+    var hello = document.createElement("div");
+    hello.className = "ai-bubble ai";
+    hello.textContent = "Salom! Men Xarajat AI yordamchingizman. Menga yozing yoki gapiring: \u00abRed Bull oldim 68 ming\u00bb, \u00abbugun qancha sarfladim?\u00bb, \u00aboxirgisini o\u2018chir\u00bb.";
+    box.appendChild(hello);
+  }
+  aiChat.forEach(function(item, index) {
+    var bubble = document.createElement("div");
+    bubble.className = "ai-bubble " + (item.role === "user" ? "user" : "ai") + (item.error ? " error" : "") + (item.pending ? " pending" : "");
+    bubble.textContent = item.text;
+    var undoIds = Array.isArray(item.undoIds) ? item.undoIds : [];
+    var actions = document.createElement("div");
+    actions.className = "ai-bubble-actions";
+    undoIds.forEach(function(id, i) {
+      var undo = document.createElement("button");
+      undo.className = "btn btn-ghost";
+      undo.type = "button";
+      undo.textContent = undoIds.length > 1 ? "\u21a9\ufe0f Bekor qilish (" + (i + 1) + ")" : "\u21a9\ufe0f Bekor qilish";
+      undo.onclick = function() { aiUndo(index, id, undo); };
+      actions.appendChild(undo);
+    });
+    if (actions.children.length) bubble.appendChild(actions);
+    box.appendChild(bubble);
+  });
+  box.scrollTop = box.scrollHeight;
+}
+
+function aiPush(item) {
+  aiChat.push(item);
+  saveChat(aiChat);
+  renderChat();
+  return aiChat.length - 1;
+}
+
+function aiReplace(index, item) {
+  aiChat[index] = item;
+  saveChat(aiChat);
+  renderChat();
+}
+
+async function aiRefreshTransactions() {
+  try {
+    await syncTransactions(15000);
+    if (typeof yangila === "function") yangila();
+  } catch (error) {
+    console.warn("Operatsiyalarni yangilab bo\u2018lmadi:", error);
+  }
+}
+
+// AI javobini chatga qo'shadi; ovoz yoqilgan bo'lsa o'qib beradi (4-bosqich).
+async function aiHandleReply(pendingIndex, response) {
+  var reply = typeof response.reply === "string" && response.reply ? response.reply : "Javobni ko\u2018rsatib bo\u2018lmadi.";
+  aiReplace(pendingIndex, { role: "ai", text: reply, undoIds: Array.isArray(response.undoIds) ? response.undoIds : [] });
+  if (response.undoIds && response.undoIds.length || /o\u2018chirildi|qo\u2018shildi/.test(reply)) await aiRefreshTransactions();
+  if (typeof aiSpeak === "function") aiSpeak(reply);
+}
+
+function aiHandleError(pendingIndex, error) {
+  aiReplace(pendingIndex, { role: "ai", text: "\u26a0\ufe0f " + (error && error.message ? error.message : "AI hozir javob bera olmadi."), error: true });
+}
+
 async function aiSend() {
-  var q = $("ai-input").value.trim();
-  if (!q || q.length > 4000) return toast("Savol 1–4000 belgi bo‘lishi kerak.", "error");
+  if (aiBusy) return;
+  var input = $("ai-input"), button = $("ai-send-button");
+  var q = input.value.trim();
+  if (!q) return;
+  if (q.length > 4000) return toast("Xabar 4000 belgidan oshmasin.", "error");
   if (!telegramInitData()) return toast("AI chat uchun Telegram bot ichida oching.", "error");
-  var input = $("ai-input"), button = $("ai-send-button"), history = $("ai-messages");
+  if (!clientProIsActive()) return renderAiPage();
+  var history = chatHistoryForApi(aiChat);
+  aiBusy = true;
   input.disabled = true;
   if (button) button.disabled = true;
-  var userMessage = document.createElement("article");
-  userMessage.className = "card";
-  userMessage.style.margin = "8px 0";
-  userMessage.innerHTML = '<div class="tx-meta">SIZNING SAVOLINGIZ</div><div style="margin-top:5px">' + escape(q) + '</div>';
-  history.appendChild(userMessage);
-  var loading = document.createElement("article");
-  loading.className = "card";
-  loading.textContent = "Moliyaviy savolingiz tahlil qilinmoqda…";
-  history.appendChild(loading);
-  loading.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  input.value = "";
+  aiPush({ role: "user", text: q });
+  var pendingIndex = aiPush({ role: "ai", text: "O\u2018ylayapman\u2026", pending: true });
   try {
-    var response = await apiRequest("/api/ai/chat", {
+    var response = await apiRequest("/api/ai/assistant", {
       method: "POST",
-      body: JSON.stringify({ question: q })
+      body: JSON.stringify({ text: q, history: history }),
+      timeoutMs: 45000
     });
-    if (!response.isPro) toast("Bepul AI limiti: " + response.used + "/" + response.limit, "success");
-    $("ai-input").value = "";
-    loading.className = "card";
-    loading.innerHTML = '<div class="pro-kicker">XARAJAT AI · TAHLIL</div><div style="margin-top:8px;white-space:pre-wrap;line-height:1.65">' +
-      escape(typeof response.answer === "string" ? response.answer : "Javobni ko‘rsatib bo‘lmadi.") + '</div>';
+    await aiHandleReply(pendingIndex, response);
   } catch (error) {
-    console.warn("AI tahlili vaqtincha mavjud emas; mahalliy tavsiya ko‘rsatilmoqda:", error);
-    loading.className = "card";
-    loading.innerHTML = '<div class="pro-kicker">HISOBINGIZ ASOSIDA · OFFLINE TAHLIL</div><div style="margin-top:8px;white-space:pre-wrap;line-height:1.65">' +
-      escape(offlineFinancialAdvice(q)) + '</div>';
+    aiHandleError(pendingIndex, error);
   } finally {
+    aiBusy = false;
     input.disabled = false;
     if (button) button.disabled = false;
     input.focus();
   }
+}
+
+async function aiUndo(index, transactionId, button) {
+  if (button) button.disabled = true;
+  var text;
+  try {
+    await apiRequest("/api/transactions/" + encodeURIComponent(transactionId), { method: "DELETE" });
+    text = "\u21a9\ufe0f Bekor qilindi.";
+  } catch (error) {
+    text = /topilmadi|404/.test(String(error && error.message)) ? "\u2139\ufe0f Allaqachon bekor qilingan." : "\u26a0\ufe0f Bekor qilib bo\u2018lmadi: " + error.message;
+  }
+  var item = aiChat[index];
+  if (item && Array.isArray(item.undoIds)) {
+    item.undoIds = item.undoIds.filter(function(id) { return id !== transactionId; });
+  }
+  aiPush({ role: "ai", text: text, error: text.indexOf("\u26a0") === 0 });
+  await aiRefreshTransactions();
+}
+
+function aiNewChat() {
+  aiChat = [];
+  saveChat(aiChat);
+  renderChat();
 }
 
 function offlineFinancialAdvice(question) {
