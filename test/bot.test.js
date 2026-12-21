@@ -9,6 +9,7 @@ process.env.BOT_TOKEN = 'test-bot-token';
 process.env.BACKEND_URL = 'http://backend.test';
 const {
   grantSubscriptionDirectly,
+  handleAssistantMessage,
   handleCallbackQuery,
   handlePaymentReceipt,
   handleStart,
@@ -555,4 +556,78 @@ test('setlang callback changes language and start displays chosen language', asy
   } finally {
     global.fetch = originalFetch;
   }
+});
+
+function assistantFetchMock(backendResponse, backendStatus = 200) {
+  const calls = { backend: [], telegram: [] };
+  const fetchMock = async (url, options = {}) => {
+    const body = options.body ? JSON.parse(options.body) : null;
+    if (String(url).startsWith('http://backend.test/')) {
+      calls.backend.push({ url: String(url), method: options.method || 'GET', body });
+      return jsonResponse(backendResponse, backendStatus);
+    }
+    calls.telegram.push({ method: String(url).split('/').pop(), body });
+    return jsonResponse({ ok: true, result: {} });
+  };
+  return { calls, fetchMock };
+}
+
+async function withFetch(fetchMock, run) {
+  const originalFetch = global.fetch;
+  global.fetch = fetchMock;
+  try { await run(); } finally { global.fetch = originalFetch; }
+}
+
+test('plain text goes to assistant and reply has undo button', async () => {
+  const { calls, fetchMock } = assistantFetchMock({ reply: '✅ Xarajat qo‘shildi', undoIds: ['t1'] });
+  await withFetch(fetchMock, async () => {
+    await handleAssistantMessage({ chat: { id: 55 }, from: { id: 55 }, text: 'Red Bull 68 ming' });
+  });
+  assert.equal(calls.backend[0].url, 'http://backend.test/api/ai/assistant');
+  assert.deepEqual(calls.backend[0].body, { text: 'Red Bull 68 ming' });
+  const sent = calls.telegram.find(call => call.method === 'sendMessage');
+  assert.equal(sent.body.text, '✅ Xarajat qo‘shildi');
+  assert.equal(sent.body.reply_markup.inline_keyboard[0][0].callback_data, 'aiundo:t1');
+});
+
+test('voice message sends voiceFileId', async () => {
+  const { calls, fetchMock } = assistantFetchMock({ reply: 'ok', undoIds: [] });
+  await withFetch(fetchMock, async () => {
+    await handleAssistantMessage({ chat: { id: 55 }, from: { id: 55 },
+      voice: { file_id: 'F', duration: 5, mime_type: 'audio/ogg' } });
+  });
+  assert.deepEqual(calls.backend[0].body, { voiceFileId: 'F', voiceMimeType: 'audio/ogg' });
+  const sent = calls.telegram.find(call => call.method === 'sendMessage');
+  assert.equal(sent.body.reply_markup, undefined);
+});
+
+test('voice longer than 120s is refused without calling backend', async () => {
+  const { calls, fetchMock } = assistantFetchMock({ reply: 'ok', undoIds: [] });
+  await withFetch(fetchMock, async () => {
+    await handleAssistantMessage({ chat: { id: 55 }, from: { id: 55 },
+      voice: { file_id: 'F', duration: 121, mime_type: 'audio/ogg' } });
+  });
+  assert.equal(calls.backend.length, 0);
+  assert.match(calls.telegram.find(call => call.method === 'sendMessage').body.text, /2 daqiqa/);
+});
+
+test('backend 429 shows limit message', async () => {
+  const { calls, fetchMock } = assistantFetchMock({ error: 'Bepul tarifdagi kunlik AI limiti tugadi.' }, 429);
+  await withFetch(fetchMock, async () => {
+    await handleAssistantMessage({ chat: { id: 55 }, from: { id: 55 }, text: 'salom' });
+  });
+  assert.match(calls.telegram.find(call => call.method === 'sendMessage').body.text, /limiti tugadi/);
+});
+
+test('aiundo callback deletes transaction; 404 shows already-undone text', async () => {
+  const query = { id: 'q1', from: { id: 55 }, data: 'aiundo:t1', message: { chat: { id: 55 }, message_id: 9 } };
+  const ok = assistantFetchMock({ ok: true });
+  await withFetch(ok.fetchMock, async () => { await handleCallbackQuery(query); });
+  assert.deepEqual([ok.calls.backend[0].url, ok.calls.backend[0].method],
+    ['http://backend.test/api/transactions/t1', 'DELETE']);
+  assert.match(ok.calls.telegram.find(call => call.method === 'sendMessage').body.text, /Bekor qilindi/);
+
+  const gone = assistantFetchMock({ error: 'Operatsiya topilmadi.' }, 404);
+  await withFetch(gone.fetchMock, async () => { await handleCallbackQuery(query); });
+  assert.match(gone.calls.telegram.find(call => call.method === 'sendMessage').body.text, /Allaqachon bekor qilingan/);
 });

@@ -987,6 +987,58 @@ async function handleUserPlanSelection(query, database = supabase) {
   }
 }
 
+const MAX_VOICE_SECONDS = 120;
+
+async function handleAssistantMessage(message) {
+  const chatId = message.chat.id;
+  const actorId = (message.from && message.from.id) || chatId;
+  let body;
+  if (message.voice) {
+    if (Number(message.voice.duration) > MAX_VOICE_SECONDS) {
+      await telegram('sendMessage', { chat_id: chatId, text: '🎙 Ovozli xabar 2 daqiqadan oshmasin. Qisqaroq qilib qaytadan yuboring.' });
+      return;
+    }
+    body = { voiceFileId: message.voice.file_id, voiceMimeType: message.voice.mime_type || 'audio/ogg' };
+  } else {
+    body = { text: String(message.text || '').trim() };
+    if (!body.text) return;
+  }
+  await telegram('sendChatAction', { chat_id: chatId, action: 'typing' }).catch(() => {});
+  try {
+    const result = await backend('/api/ai/assistant', actorId, { method: 'POST', body: JSON.stringify(body) });
+    const undoIds = Array.isArray(result.undoIds) ? result.undoIds : [];
+    const payload = { chat_id: chatId, text: String(result.reply || 'Tushunmadim, qaytadan ayting.') };
+    if (undoIds.length) {
+      payload.reply_markup = {
+        inline_keyboard: undoIds.map((id, index) => [{
+          text: undoIds.length > 1 ? '↩️ Bekor qilish (' + (index + 1) + ')' : '↩️ Bekor qilish',
+          callback_data: 'aiundo:' + id
+        }])
+      };
+    }
+    await telegram('sendMessage', payload);
+  } catch (error) {
+    const text = error.status === 429
+      ? '⏳ ' + error.message
+      : '⚠️ ' + (error.message || 'AI hozir javob bera olmadi. Birozdan keyin qayta urinib ko‘ring.');
+    await telegram('sendMessage', { chat_id: chatId, text }).catch(() => {});
+  }
+}
+
+async function handleAssistantUndo(query) {
+  const actorId = query.from && query.from.id;
+  const chatId = (query.message && query.message.chat && query.message.chat.id) || actorId;
+  const transactionId = String(query.data || '').slice('aiundo:'.length);
+  let text;
+  try {
+    await backend('/api/transactions/' + encodeURIComponent(transactionId), actorId, { method: 'DELETE' });
+    text = '↩️ Bekor qilindi.';
+  } catch (error) {
+    text = error.status === 404 ? 'ℹ️ Allaqachon bekor qilingan.' : '⚠️ Bekor qilib bo‘lmadi: ' + error.message;
+  }
+  await telegram('sendMessage', { chat_id: chatId, text }).catch(() => {});
+}
+
 async function handleCallbackQuery(query, database = supabase) {
   const callbackId = query.id;
   const actorId = query.from && query.from.id;
@@ -1000,6 +1052,11 @@ async function handleCallbackQuery(query, database = supabase) {
     process.env.ADMIN_ID
   );
   await telegram('answerCallbackQuery', { callback_query_id: callbackId }).catch(() => {});
+
+  if (data.startsWith('aiundo:')) {
+    await handleAssistantUndo(query);
+    return;
+  }
 
   if (data.startsWith('userplan_')) {
     await handleUserPlanSelection(query, database);
@@ -1417,6 +1474,11 @@ async function startBot() {
           await handlePaymentReceipt(update.message);
           continue;
         }
+        const isPrivateChat = !update.message.chat.type || update.message.chat.type === 'private';
+        if (update.message.voice) {
+          if (isPrivateChat) await handleAssistantMessage(update.message);
+          continue;
+        }
         if (!update.message.text) continue;
         if (/^\/start(?:@\w+)?(?:\s|$)/.test(update.message.text)) {
           await handleStart(update.message);
@@ -1430,6 +1492,8 @@ async function startBot() {
           await handleDebtsCommand(update.message);
         } else if (update.message.text.startsWith('/')) {
           await handleAdminCommand(update.message);
+        } else if (isPrivateChat) {
+          await handleAssistantMessage(update.message);
         }
       }
     } catch (error) {
@@ -1452,6 +1516,7 @@ module.exports = {
   friendlyBotError,
   grantSubscriptionDirectly,
   getLanguageKeyboard,
+  handleAssistantMessage,
   getUserLanguage,
   setUserLanguage,
   syncUserMenuButton,
