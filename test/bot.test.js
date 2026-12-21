@@ -644,3 +644,14 @@ test('start and help explain voice usage and home screen shortcut in every langu
   assert.match(TRANSLATIONS.ru.help, /голосовое/);
   assert.match(TRANSLATIONS.en.help, /voice message/);
 });
+
+test('assistant backend call carries a timeout signal', async () => {
+  let signal;
+  await withFetch(async (url, options = {}) => {
+    if (String(url).startsWith('http://backend.test/')) signal = options.signal;
+    return jsonResponse({ reply: 'ok', undoIds: [] });
+  }, async () => {
+    await handleAssistantMessage({ chat: { id: 55 }, from: { id: 55 }, text: 'salom' });
+  });
+  assert.ok(signal instanceof AbortSignal);
+});

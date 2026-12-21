@@ -22,8 +22,7 @@ const ASSISTANT_TOOLS = [
   },
   {
     name: 'delete_last_transaction',
-    description: 'Foydalanuvchining eng oxirgi operatsiyasini o‘chiradi.',
-    parameters: { type: 'object', properties: {} }
+    description: 'Foydalanuvchining eng oxirgi operatsiyasini o‘chiradi.'
   },
   {
     name: 'get_summary',
@@ -50,8 +49,7 @@ const ASSISTANT_TOOLS = [
   },
   {
     name: 'list_debts',
-    description: 'Foydalanuvchining to‘lanmagan qarzlarini ko‘rsatadi.',
-    parameters: { type: 'object', properties: {} }
+    description: 'Foydalanuvchining to‘lanmagan qarzlarini ko‘rsatadi.'
   }
 ];
 
@@ -172,10 +170,15 @@ async function addDebt(args, context) {
   const amount = Number(args.amount);
   if (!type || !person || !Number.isFinite(amount) || amount <= 0) return null;
   const currency = ['UZS', 'USD', 'EUR', 'RUB', 'KZT'].includes(args.currency) ? args.currency : 'UZS';
+  let rate = 1;
+  if (currency !== 'UZS' && context.getRates) {
+    const rates = await context.getRates();
+    rate = (rates && rates[currency] && Number(rates[currency].rate)) || 1;
+  }
   const debt = {
     id: 'debt_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7),
     type, person, amount, currency,
-    amountUzs: currency === 'UZS' ? amount : null,
+    amountUzs: Math.round(amount * rate),
     dueDate: null, note: '', status: 'pending',
     createdAt: context.now.toISOString(), paidAt: null
   };
@@ -198,22 +201,34 @@ async function listDebts(context) {
 async function runAssistantCalls(calls, context, fallbackText = '') {
   const texts = [];
   const undoIds = [];
+  let failed = 0;
+  let dropped = 0;
   for (const call of calls || []) {
     const args = (call && call.args) || {};
     let result = null;
-    switch (call && call.name) {
-      case 'add_transaction': result = await addTransaction(args, context); break;
-      case 'delete_last_transaction': result = await deleteLastTransaction(context); break;
-      case 'get_summary': result = await getSummary(args, context); break;
-      case 'add_debt': result = await addDebt(args, context); break;
-      case 'list_debts': result = await listDebts(context); break;
-      default: result = null;
+    try {
+      switch (call && call.name) {
+        case 'add_transaction': result = await addTransaction(args, context); break;
+        case 'delete_last_transaction': result = await deleteLastTransaction(context); break;
+        case 'get_summary': result = await getSummary(args, context); break;
+        case 'add_debt': result = await addDebt(args, context); break;
+        case 'list_debts': result = await listDebts(context); break;
+        default: result = null;
+      }
+    } catch (error) {
+      failed += 1;
+      continue;
     }
-    if (!result) continue;
+    if (!result) { dropped += 1; continue; }
     texts.push(result.text);
     if (result.undoId) undoIds.push(result.undoId);
   }
-  if (texts.length) return { reply: texts.join('\n\n'), undoIds };
+  if (texts.length) {
+    if (failed) texts.push('⚠️ ' + failed + ' ta amalni saqlab bo‘lmadi. Uni qaytadan ayting.');
+    if (dropped) texts.push('⚠️ Bir qismini tushunmadim, uni qaytadan ayting.');
+    return { reply: texts.join('\n\n'), undoIds };
+  }
+  if (failed) return { reply: '⚠️ Saqlab bo‘lmadi. Birozdan keyin qaytadan urinib ko‘ring.', undoIds };
   if (!(calls && calls.length) && String(fallbackText || '').trim()) {
     return { reply: String(fallbackText).trim(), undoIds };
   }

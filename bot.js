@@ -1007,6 +1007,11 @@ async function handleUserPlanSelection(query, database = supabase) {
 
 const MAX_VOICE_SECONDS = 120;
 
+// AI javobi 20+ soniya olishi mumkin: polling siklini to'xtatmaslik uchun kutmasdan ishga tushiramiz.
+function runInBackground(promise) {
+  promise.catch(error => console.error('AI yordamchi xatosi:', error.message));
+}
+
 async function handleAssistantMessage(message) {
   const chatId = message.chat.id;
   const actorId = (message.from && message.from.id) || chatId;
@@ -1023,7 +1028,11 @@ async function handleAssistantMessage(message) {
   }
   await telegram('sendChatAction', { chat_id: chatId, action: 'typing' }).catch(() => {});
   try {
-    const result = await backend('/api/ai/assistant', actorId, { method: 'POST', body: JSON.stringify(body) });
+    const result = await backend('/api/ai/assistant', actorId, {
+      method: 'POST',
+      body: JSON.stringify(body),
+      signal: AbortSignal.timeout(45000)
+    });
     const undoIds = Array.isArray(result.undoIds) ? result.undoIds : [];
     const payload = { chat_id: chatId, text: String(result.reply || 'Tushunmadim, qaytadan ayting.') };
     if (undoIds.length) {
@@ -1494,7 +1503,7 @@ async function startBot() {
         }
         const isPrivateChat = !update.message.chat.type || update.message.chat.type === 'private';
         if (update.message.voice) {
-          if (isPrivateChat) await handleAssistantMessage(update.message);
+          if (isPrivateChat) runInBackground(handleAssistantMessage(update.message));
           continue;
         }
         if (!update.message.text) continue;
@@ -1511,7 +1520,7 @@ async function startBot() {
         } else if (update.message.text.startsWith('/')) {
           await handleAdminCommand(update.message);
         } else if (isPrivateChat) {
-          await handleAssistantMessage(update.message);
+          runInBackground(handleAssistantMessage(update.message));
         }
       }
     } catch (error) {

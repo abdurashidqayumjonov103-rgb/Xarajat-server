@@ -202,3 +202,48 @@ test('requestAssistant sends audio as inlineData and tools', async () => {
     else process.env.AI_API_KEY = originalKey;
   }
 });
+
+test('functions without arguments omit empty parameters for Gemini', () => {
+  for (const tool of ASSISTANT_TOOLS) {
+    if (tool.parameters) assert.ok(Object.keys(tool.parameters.properties || {}).length > 0, tool.name);
+  }
+});
+
+test('foreign-currency debt stores converted UZS amount', async () => {
+  let saved = null;
+  await runAssistantCalls([
+    { name: 'add_debt', args: { type: 'lent', person: 'Alisher', amount: 100, currency: 'USD' } }
+  ], ctx(fakeDb(), {
+    saveDebts: async (id, debts) => { saved = debts; },
+    getRates: async () => ({ USD: { rate: 12800 } })
+  }));
+  assert.equal(saved[0].amountUzs, 1280000);
+});
+
+test('a failing call keeps earlier saves and their undo ids', async () => {
+  const db = fakeDb();
+  const originalFrom = db.from.bind(db);
+  let count = 0;
+  db.from = table => {
+    const query = originalFrom(table);
+    const single = query.single;
+    query.single = async () => (++count === 2 ? { data: null, error: { message: 'down' } } : single());
+    return query;
+  };
+  const result = await runAssistantCalls([
+    { name: 'add_transaction', args: { type: 'expense', amount: 5000, category: 'Oziq-ovqat', note: 'Non' } },
+    { name: 'add_transaction', args: { type: 'expense', amount: 3000, category: 'Oziq-ovqat', note: 'Suv' } }
+  ], ctx(db));
+  assert.deepEqual(result.undoIds, ['t1']);
+  assert.match(result.reply, /Non/);
+  assert.match(result.reply, /⚠️/);
+});
+
+test('a dropped call is reported when others succeed', async () => {
+  const result = await runAssistantCalls([
+    { name: 'add_transaction', args: { type: 'expense', amount: 5000, category: 'Oziq-ovqat', note: 'Non' } },
+    { name: 'add_transaction', args: { type: 'expense', amount: 0, category: 'Oziq-ovqat', note: 'Suv' } }
+  ], ctx(fakeDb()));
+  assert.match(result.reply, /Non/);
+  assert.match(result.reply, /Bir qismini tushunmadim/);
+});

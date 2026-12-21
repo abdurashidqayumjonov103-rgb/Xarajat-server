@@ -1173,13 +1173,15 @@ const MAX_VOICE_BYTES = 5 * 1024 * 1024;
 
 async function downloadTelegramVoice(fileId, mimeType, token = BOT_TOKEN) {
   if (!token) throw new Error('BOT_TOKEN sozlanmagan.');
-  const info = await fetch('https://api.telegram.org/bot' + token + '/getFile?file_id=' + encodeURIComponent(fileId));
+  const info = await fetch('https://api.telegram.org/bot' + token + '/getFile?file_id=' + encodeURIComponent(fileId),
+    { signal: AbortSignal.timeout(15000) });
   const infoData = await info.json().catch(() => ({}));
   if (!info.ok || !infoData.ok || !infoData.result || !infoData.result.file_path) {
     throw new Error('Ovozli xabarni olib bo‘lmadi.');
   }
   if (Number(infoData.result.file_size) > MAX_VOICE_BYTES) throw new Error('Ovozli xabar juda katta.');
-  const file = await fetch('https://api.telegram.org/file/bot' + token + '/' + infoData.result.file_path);
+  const file = await fetch('https://api.telegram.org/file/bot' + token + '/' + infoData.result.file_path,
+    { signal: AbortSignal.timeout(15000) });
   if (!file.ok) throw new Error('Ovozli xabarni yuklab bo‘lmadi.');
   const buffer = Buffer.from(await file.arrayBuffer());
   if (buffer.length > MAX_VOICE_BYTES) throw new Error('Ovozli xabar juda katta.');
@@ -1226,6 +1228,7 @@ app.post('/api/ai/assistant', validateAssistantBody, requireDatabase, requireTel
           categories,
           getDebts: getUserDebts,
           saveDebts: saveUserDebts,
+          getRates: getLiveCurrencyRates,
           now: new Date()
         }, ai.text);
       } finally {
