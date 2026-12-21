@@ -63,6 +63,11 @@ const TRANSLATIONS = {
     subPro: '👑 <b>Obunangiz:</b> PRO tarif faol (barcha imkoniyatlar ochiq).',
     openApp: '🚀 Ilovani ochish',
     changeLang: '🌐 Tilni o‘zgartirish',
+    voiceGuide: [
+      '🎙 <b>Ovoz bilan boshqaring:</b> botga ovozli xabar yuboring yoki oddiy yozing, masalan:',
+      '<i>«Red Bull oldim 68 ming»</i>, <i>«bugun qancha sarfladim?»</i>, <i>«oxirgisini o‘chir»</i>.',
+      '📲 <b>Tez ochish uchun:</b> bot chatida ⋮ menyusini bosing → <b>«Bosh ekranga qo‘shish»</b>.'
+    ].join('\n'),
     receiptReceived: '✅ Chekingiz qabul qilindi va administratorga yuborildi. Tasdiqlanishi bilan obunangiz faollashadi.',
     askPlan: '❓ Iltimos, to‘lov qaysi PRO tarifi uchun amalga oshirilganini pastdagi tugmalardan tanlang:',
     planSent: (months) => '✅ Rahmat! ' + months + ' oylik PRO tarifi arizangiz administratorga yuborildi. Tasdiqlanishi bilan obunangiz faollashadi.',
@@ -119,6 +124,11 @@ const TRANSLATIONS = {
     subPro: '👑 <b>Ваша подписка:</b> Тариф PRO активен (все функции разблокированы).',
     openApp: '🚀 Открыть приложение',
     changeLang: '🌐 Сменить язык',
+    voiceGuide: [
+      '🎙 <b>Управляйте голосом:</b> отправьте боту голосовое сообщение или просто напишите, например:',
+      '<i>«Купил Red Bull за 68 тысяч»</i>, <i>«сколько я потратил сегодня?»</i>, <i>«удали последнюю»</i>.',
+      '📲 <b>Для быстрого доступа:</b> в чате с ботом нажмите ⋮ → <b>«Добавить на главный экран»</b>.'
+    ].join('\n'),
     receiptReceived: '✅ Ваш чек принят и отправлен администратору. Подписка активируется после подтверждения.',
     askPlan: '❓ Пожалуйста, выберите тариф PRO, за который была произведена оплата:',
     planSent: (months) => '✅ Спасибо! Ваша заявка на тариф PRO на ' + months + ' мес. отправлена администратору. Подписка активируется после подтверждения.',
@@ -175,6 +185,11 @@ const TRANSLATIONS = {
     subPro: '👑 <b>Your subscription:</b> PRO plan is active (all features unlocked).',
     openApp: '📱 Open Xarajat AI',
     changeLang: '🌐 Change language',
+    voiceGuide: [
+      '🎙 <b>Use your voice:</b> send the bot a voice message or just type, for example:',
+      '<i>"Bought Red Bull for 68 thousand"</i>, <i>"how much did I spend today?"</i>, <i>"delete the last one"</i>.',
+      '📲 <b>Quick access:</b> in the bot chat tap ⋮ → <b>"Add to Home Screen"</b>.'
+    ].join('\n'),
     receiptReceived: '✅ Your receipt has been received and sent to administrator. Your subscription will be activated upon approval.',
     askPlan: '❓ Please select the PRO plan you paid for using the buttons below:',
     planSent: (months) => '✅ Thank you! Your request for ' + months + ' months PRO has been sent to administrator. Your subscription will be activated upon approval.',
@@ -209,6 +224,9 @@ const TRANSLATIONS = {
     btnOpenDebts: "🤝 Debts & Loans"
   }
 };
+for (const lang of Object.keys(TRANSLATIONS)) {
+  TRANSLATIONS[lang].help += '\n\n' + TRANSLATIONS[lang].voiceGuide;
+}
 
 const userLanguages = new Map();
 
@@ -580,7 +598,7 @@ async function handleStart(message, database = supabase) {
   }
   buttons.push([{ text: t.changeLang, callback_data: 'setlang_prompt' }]);
 
-  const welcomeText = t.welcome(firstName, subscriptionText);
+  const welcomeText = t.welcome(firstName, subscriptionText) + '\n\n' + t.voiceGuide;
 
   await syncUserMenuButton(chatId, lang);
 

@@ -631,3 +631,16 @@ test('aiundo callback deletes transaction; 404 shows already-undone text', async
   await withFetch(gone.fetchMock, async () => { await handleCallbackQuery(query); });
   assert.match(gone.calls.telegram.find(call => call.method === 'sendMessage').body.text, /Allaqachon bekor qilingan/);
 });
+
+test('start and help explain voice usage and home screen shortcut in every language', async () => {
+  const { calls, fetchMock } = assistantFetchMock({ error: 'x' }, 503);
+  await withFetch(fetchMock, async () => {
+    await handleStart({ chat: { id: 12345 }, from: { id: 12345, first_name: 'Test' } });
+  });
+  const start = calls.telegram.find(call => call.method === 'sendMessage');
+  assert.match(start.body.text, /Bosh ekranga qo‘shish/);
+  assert.match(start.body.text, /ovozli xabar/);
+  assert.match(TRANSLATIONS.uz.help, /Red Bull oldim 68 ming/);
+  assert.match(TRANSLATIONS.ru.help, /голосовое/);
+  assert.match(TRANSLATIONS.en.help, /voice message/);
+});
