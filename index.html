@@ -53,7 +53,7 @@ body {
   transition: background 200ms, color 200ms;
 }
 .num { font-variant-numeric: tabular-nums; }
-.container { max-width: 520px; margin: 0 auto; padding: 0 16px 140px; }
+.container { max-width: 520px; margin: 0 auto; padding: 0 16px 24px; }
 .header-container, .sync-status-container { padding-bottom: 0; }
 .header { display: flex; align-items: center; justify-content: space-between; padding: 16px 0 20px; gap: 12px; }
 .greeting { flex: 1; min-width: 0; }
@@ -133,7 +133,10 @@ body.dark .bottom-nav { background: rgba(17,24,39,0.88); }
 .pro-hero { position: relative; overflow: hidden; padding: 24px; border-radius: 24px; color: #F7E7B2; background: radial-gradient(circle at 90% 5%, rgba(212,175,90,.25), transparent 34%), linear-gradient(145deg,#111 0%,#1D1A12 55%,#090909 100%); border: 1px solid rgba(212,175,90,.42); box-shadow: 0 18px 42px rgba(0,0,0,.2); }
 .pro-kicker { color: #D4AF5A; font-size: 11px; font-weight: 800; letter-spacing: 1.6px; text-transform: uppercase; }
 .pro-hero h1 { margin: 8px 0; font-size: 28px; line-height: 1.15; }
-.pro-hero p, .pro-muted { color: #C8C0AA; font-size: 13px; }
+.pro-hero p, .pro-muted { font-size: 13px; }
+.pro-hero p { color: #C8C0AA; }
+.pro-muted { color: var(--text-2); }
+.pro-status:empty { display: none; }
 .pro-status { margin-top: 14px; padding: 14px 16px; border-radius: 14px; background: #171717; color: #F7E7B2; border: 1px solid rgba(212,175,90,.32); }
 .pro-status strong { color: #B98A32; }
 .pro-plans { display: grid; gap: 10px; }
@@ -188,7 +191,7 @@ body.dark .bottom-nav { background: rgba(17,24,39,0.88); }
   --bg: #080F19; --surface: rgba(16, 28, 42, .94); --surface-2: #132337; --surface-3: #24364A;
   --text: #F1F7F3; --text-2: #A2B2C1; --text-3: #718398;
   --border: rgba(159, 182, 203, .14); --border-2: rgba(159, 182, 203, .24);
-  --primary: #2DD28D; --primary-hover: #20B879; --primary-soft: rgba(45, 210, 141, .12);
+  --info: #6CC1F5; --primary: #2DD28D; --primary-hover: #20B879; --primary-soft: rgba(45, 210, 141, .12);
   --success: #38D99A; --success-soft: rgba(56, 217, 154, .12);
   --danger: #FF7181; --danger-soft: rgba(255, 113, 129, .12);
   --warning: #E5BE66; --warning-soft: rgba(229, 190, 102, .12);
@@ -200,14 +203,13 @@ body:not(.dark) {
   color-scheme: light;
   --card: #FFFFFF;
   --bg: #F3F8F5; --surface: #FFFFFF; --surface-2: #ECF4EF; --surface-3: #DBE9E0;
-  --text: #10251B; --text-2: #5B7466; --text-3: #81988A;
+  --text: #10251B; --text-2: #5B7466; --text-3: #577062;
   --border: #DCE9E0; --border-2: #C6D9CC;
-  --primary: #0B9860; --primary-hover: #087A4C; --primary-soft: #E3F7ED;
-  --success: #0C9B65; --success-soft: #E3F7ED;
-  --danger: #D94B60; --danger-soft: #FCEAEC;
-  --warning: #A8791E; --warning-soft: #FBF3DF;
+  --info: #0369A1; --primary: #087548; --primary-hover: #065C38; --primary-soft: #E3F7ED;
+  --success: #087548; --success-soft: #E3F7ED;
+  --danger: #B92C43; --danger-soft: #FCEAEC;
+  --warning: #855A0A; --warning-soft: #FBF3DF;
 }
-html { background: var(--bg); }
 body { background: radial-gradient(ellipse at 50% -18%, rgba(32, 132, 87, .17), transparent 46%), var(--bg); }
 body.dark .bottom-nav { background: rgba(7, 19, 15, .84); }
 .container { max-width: 1120px; }
@@ -265,6 +267,14 @@ body:not(.dark) .bottom-nav { background: rgba(255, 255, 255, .92); }
 .rates { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 14px; }
 .rates div { display: flex; justify-content: space-between; padding: 9px 12px; border-radius: 11px; background: var(--surface-2); font-size: 13px; }
 .rates span { color: var(--text-2); font-weight: 600; }
+body:not(.dark) .pro-plan, body:not(.dark) .pro-status { background: var(--card); color: var(--text); border-color: var(--border); }
+body:not(.dark) .pro-status strong, body:not(.dark) .pro-plan-price { color: #8A5E0B; }
+.page-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
+.page-head h1 { min-width: 0; font-size: 22px; font-weight: 800; line-height: 1.25; }
+.page-back { flex-shrink: 0; padding: 8px 14px; border: 1px solid var(--border-2); border-radius: 12px; background: var(--surface-2); color: var(--text); font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; }
+body:not(.dark) .pill.active { color: #fff; }
+.ai-bubble.user { color: #062114; }
+body:not(.dark) .ai-bubble.user { color: #fff; }
 .day-head { display: flex; justify-content: space-between; padding: 4px 6px 7px; color: var(--text-2); font-size: 12px; font-weight: 700; }
 .day-list { margin-bottom: 14px; padding: 0 12px; border: 1px solid var(--border); border-radius: 18px; background: var(--surface); }
 body .day-list .tx-row { padding: 11px 0; border: 0; border-radius: 0; background: none; box-shadow: none; backdrop-filter: none; }
@@ -588,10 +598,7 @@ body.sheet-open .toast { bottom: auto; top: calc(16px + env(safe-area-inset-top)
 <!-- OPERATSIYALAR -->
 <div id="page-ops" class="page hidden">
   <div class="container" style="padding-top:16px">
-    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px">
-      <h1 style="font-size:22px;font-weight:800" id="ops-title">Operatsiyalar</h1>
-      <button class="btn btn-ghost" style="padding:6px 14px;border-radius:12px;font-size:13px;width:auto" id="ops-back" onclick="sahifa('home')">← Ortga</button>
-    </div>
+    <div class="page-head"><h1 id="ops-title">Operatsiyalar</h1><button class="page-back" type="button" onclick="sahifa('home')">← Ortga</button></div>
     <div class="filter-bar" data-account-data>
       <button class="pill active" onclick="setFilter('all',this)">Hammasi</button>
       <button class="pill" onclick="setFilter('expense',this)">Xarajat</button>
@@ -606,7 +613,7 @@ body.sheet-open .toast { bottom: auto; top: calc(16px + env(safe-area-inset-top)
 <!-- CHEK -->
 <div id="page-chek" class="page hidden">
   <div class="container" style="padding-top:16px">
-    <h1 style="font-size:22px;font-weight:800;margin-bottom:16px">Chek skaneri</h1>
+    <div class="page-head"><h1>Chek skaneri</h1><button class="page-back" type="button" onclick="sahifa('home')">← Ortga</button></div>
     <section id="receipt-pro-lock" class="receipt-pro-lock" aria-labelledby="receipt-pro-lock-title">
       <div class="receipt-pro-lock-icon">🔒</div>
       <h2 id="receipt-pro-lock-title">Chek skaneri faqat PRO obunachilar uchun</h2>
@@ -649,13 +656,13 @@ body.sheet-open .toast { bottom: auto; top: calc(16px + env(safe-area-inset-top)
       <button class="btn" onclick="saveBudget()">Budjetni saqlash</button>
     </div>
     <div class="card"><div class="section-title">Joriy oy holati</div><div id="budget-summary" style="margin-top:10px"></div></div>
-    <div class="card" style="margin-top:14px;background:linear-gradient(135deg,rgba(147,51,234,0.1),rgba(79,70,229,0.06));border-color:rgba(147,51,234,0.25)">
+    <div class="card" style="margin-top:14px;background:var(--primary-soft);border-color:var(--border-2)">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:10px">
         <div>
           <div style="font-size:15px;font-weight:700">👨‍👩‍👧‍👦 Oilaviy hamyon</div>
           <div class="tx-meta" style="margin-top:2px">Oila a’zolari bilan birgalikda byudjet yuritish va tejash musobaqasi</div>
         </div>
-        <button class="btn" style="width:auto;padding:8px 14px;font-size:13px;background:#9333ea;flex-shrink:0" onclick="sahifa('family')">Ochish →</button>
+        <button class="btn" style="width:auto;padding:8px 14px;font-size:13px;flex-shrink:0" onclick="sahifa('family')">Ochish →</button>
       </div>
     </div>
   </div>
@@ -663,10 +670,10 @@ body.sheet-open .toast { bottom: auto; top: calc(16px + env(safe-area-inset-top)
  <!-- STATS -->
 <div id="page-stats" class="page hidden">
   <div class="container" style="padding-top:16px">
-    <h1 style="font-size:22px;font-weight:800;margin-bottom:16px">Statistika</h1>
+    <h1 style="font-size:22px;font-weight:800;margin-bottom:16px">Hisobot</h1>
     <section class="dashboard-grid" data-account-data>
       <article class="card dashboard-card dashboard-wide">
-        <div class="section-header"><div><div class="section-title">Moliyaviy ko‘rinish</div><div class="tx-meta">Daromad va xarajatlar · oxirgi 6 oy</div></div><span class="status-chip">JONLI</span></div>
+        <div class="section-header"><div><div class="section-title">Moliyaviy ko‘rinish</div><div class="tx-meta">Daromad va xarajatlar · oxirgi 6 oy</div></div></div>
         <div class="mini-chart" id="dashboard-trend" role="img" aria-label="Oxirgi olti oy kirim va xarajat grafigi"></div>
         <div class="tx-meta" style="display:flex;gap:14px;margin-top:8px"><span><span style="color:var(--primary)">●</span> Kirim</span><span><span style="color:#E5C36F">●</span> Xarajat</span></div>
       </article>
@@ -701,7 +708,7 @@ body.sheet-open .toast { bottom: auto; top: calc(16px + env(safe-area-inset-top)
 <div id="page-ai" class="page hidden">
   <div class="container" style="padding-top:16px">
     <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:16px">
-      <h1 style="font-size:22px;font-weight:800">AI Tahlil</h1>
+      <h1 style="font-size:22px;font-weight:800">AI yordamchi</h1>
       <div style="display:flex;gap:6px">
         <button class="btn btn-ghost" id="ai-voice-toggle" type="button" title="Ovozli javob" style="width:auto;padding:8px 10px;font-size:15px" onclick="aiToggleVoice()">🔊</button>
         <button class="btn btn-ghost" id="ai-new-chat" type="button" style="width:auto;padding:8px 12px;font-size:13px" onclick="aiNewChat()">＋ Yangi suhbat</button>
@@ -752,16 +759,16 @@ body.sheet-open .toast { bottom: auto; top: calc(16px + env(safe-area-inset-top)
 
 <div id="page-notifications" class="page hidden">
   <div class="container" style="padding-top:16px">
-    <div class="section-header"><h1 style="font-size:22px;font-weight:800">Bildirishnomalar</h1><button class="section-action" onclick="loadNotifications()">Yangilash</button></div>
-    <div class="card"><div class="section-title">PRO to‘lovlari</div><div id="user-payments" class="admin-list"><div class="admin-list-item">Yuklanmoqda…</div></div></div>
+    <div class="page-head"><h1>Bildirishnomalar</h1><button class="page-back" type="button" onclick="sahifa('settings')">← Ortga</button></div>
+    <div class="card"><div class="section-header" style="padding:0"><div class="section-title">PRO to‘lovlari</div><button class="section-action" onclick="loadNotifications()">Yangilash</button></div><div id="user-payments" class="admin-list"><div class="admin-list-item">Yuklanmoqda…</div></div></div>
     <div class="card"><div class="section-title">Xarajat AI yangiliklari</div><div class="empty"><div class="empty-icon">✦</div><div class="empty-title">Siz hammasidan xabardorsiz</div><div class="empty-desc">Muhim obuna va to‘lov holatlari shu yerda ko‘rinadi.</div></div></div>
   </div>
 </div>
 
 <div id="page-help" class="page hidden">
   <div class="container" style="padding-top:16px">
-    <h1 style="font-size:22px;font-weight:800;margin-bottom:16px">Yordam markazi</h1>
-    <article class="card"><div class="section-title">Daromad yoki xarajatni qanday yozaman?</div><p class="tx-meta" style="margin-top:8px">Bosh sahifadagi tezkor amalni tanlang, nomi, summasi va toifani kiriting, keyin saqlang. Ma’lumotlar hisobingizga ulanib, hisob-kitoblarda ishlatiladi.</p></article>
+    <div class="page-head"><h1>Yordam markazi</h1><button class="page-back" type="button" onclick="sahifa('settings')">← Ortga</button></div>
+    <article class="card"><div class="section-title">Daromad yoki xarajatni qanday yozaman?</div><p class="tx-meta" style="margin-top:8px">«＋ Qo‘shish» tugmasini bosing, summa va nomini yozing, toifani tanlang va saqlang. Hammasi Telegram hisobingizda saqlanadi.</p></article>
     <article class="card"><div class="section-title">PRO to‘lovi qanday tasdiqlanadi?</div><p class="tx-meta" style="margin-top:8px">Tarifni tanlang, administrator ko‘rsatgan rekvizitga to‘lang va to‘lov chekini yuboring. Obuna faqat administrator tekshirib tasdiqlagandan keyin faollashadi.</p></article>
     <article class="card"><div class="section-title">Hisob va ma’lumotlar</div><p class="tx-meta" style="margin-top:8px" id="help-message">Operatsiyalar Telegram hisobingiz bilan bog‘lanadi. Yordam uchun botga murojaat qilib, Telegram ID’ingizni yuboring.</p><div class="status-chip" id="help-telegram-id" style="margin-top:10px">Telegram ID aniqlanmoqda…</div><a class="btn btn-ghost hidden" id="help-support-link" style="margin-top:10px;text-decoration:none" target="_blank" rel="noopener noreferrer">Administrator bilan bog‘lanish</a></article>
   </div>
@@ -770,6 +777,7 @@ body.sheet-open .toast { bottom: auto; top: calc(16px + env(safe-area-inset-top)
 <!-- PRO -->
 <div id="page-pro" class="page hidden">
   <div class="container" style="padding-top:16px">
+    <div class="page-head"><h1>PRO obuna</h1><button class="page-back" type="button" onclick="sahifa('settings')">← Ortga</button></div>
     <section class="pro-hero">
       <div class="pro-kicker">Xarajat AI premium</div>
       <h1>Moliyangizni keyingi bosqichga olib chiqing</h1>
@@ -879,12 +887,7 @@ body.sheet-open .toast { bottom: auto; top: calc(16px + env(safe-area-inset-top)
 <!-- OILAVIY HAMYON -->
 <div id="page-family" class="page hidden">
   <div class="container" style="padding-top:16px">
-    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px">
-      <h1 style="font-size:22px;font-weight:800;display:flex;align-items:center;gap:8px">
-        <span>👨‍👩‍👧‍👦</span> Oilaviy hamyon
-      </h1>
-      <button class="btn btn-ghost" style="padding:6px 14px;border-radius:12px;font-size:13px;width:auto" onclick="sahifa('settings')">← Ortga</button>
-    </div>
+    <div class="page-head"><h1>Oilaviy hamyon</h1><button class="page-back" type="button" onclick="sahifa('settings')">← Ortga</button></div>
 
     <!-- Unsupported outside Telegram -->
     <div id="family-unsupported" class="card hidden" style="text-align:center;padding:32px 16px">
@@ -903,14 +906,14 @@ body.sheet-open .toast { bottom: auto; top: calc(16px + env(safe-area-inset-top)
 
       <!-- No Family Group yet (Create or Join) -->
       <div id="family-no-group" class="hidden">
-        <div class="card" style="background:linear-gradient(135deg,rgba(147,51,234,0.12),rgba(79,70,229,0.08));border-color:rgba(147,51,234,0.25)">
+        <div class="card" style="background:var(--primary-soft);border-color:var(--border-2)">
           <div style="font-size:36px;margin-bottom:8px">✨</div>
           <div style="font-size:18px;font-weight:800;margin-bottom:6px">Oila bilan birga tejang!</div>
           <p class="pro-muted" style="margin-bottom:16px;line-height:1.5">
             Barcha oila a’zolari xarajatlarini bitta hamyonda jamlang, oylik byudjet limitini belgilang va kim eng ko‘p tejaganini aniqlang!
           </p>
           <div style="display:flex;gap:10px">
-            <button class="btn" onclick="toggleFamilyAction('create')" id="btn-tab-create" style="background:#9333ea">+ Oila yaratish</button>
+            <button class="btn" onclick="toggleFamilyAction('create')" id="btn-tab-create">+ Oila yaratish</button>
             <button class="btn btn-ghost" onclick="toggleFamilyAction('join')" id="btn-tab-join" style="width:auto">Qo‘shilish</button>
           </div>
         </div>
@@ -926,7 +929,7 @@ body.sheet-open .toast { bottom: auto; top: calc(16px + env(safe-area-inset-top)
             <label class="form-label">Oylik umumiy byudjet limiti · so‘m</label>
             <input id="family-create-budget" class="input num" type="number" inputmode="numeric" placeholder="5 000 000" value="5000000" />
           </div>
-          <button class="btn" style="background:#9333ea" onclick="createFamilyWallet()">Hamyonni yaratish</button>
+          <button class="btn" onclick="createFamilyWallet()">Hamyonni yaratish</button>
         </div>
 
         <!-- Join Form -->
@@ -937,21 +940,21 @@ body.sheet-open .toast { bottom: auto; top: calc(16px + env(safe-area-inset-top)
             <label class="form-label">Taklif kodi</label>
             <input id="family-join-code" class="input" placeholder="OILA-XXXX" style="text-transform:uppercase;font-weight:700;letter-spacing:1px" />
           </div>
-          <button class="btn" style="background:#9333ea" onclick="joinFamilyWallet()">Oilaga qo‘shilish</button>
+          <button class="btn" onclick="joinFamilyWallet()">Oilaga qo‘shilish</button>
         </div>
       </div>
 
       <!-- Family Dashboard -->
       <div id="family-dashboard" class="hidden">
         <!-- Family Header Card -->
-        <div class="card" style="background:linear-gradient(135deg,rgba(147,51,234,0.12),rgba(79,70,229,0.08));border-color:rgba(147,51,234,0.3)">
+        <div class="card" style="background:var(--primary-soft);border-color:var(--border-2)">
           <div style="display:flex;justify-content:space-between;align-items:flex-start">
             <div>
               <div style="font-size:20px;font-weight:800;color:var(--text)" id="fam-title">Bizning Oila</div>
               <div class="tx-meta" id="fam-members-count">0 ta a’zo</div>
             </div>
             <div style="text-align:right">
-              <div class="status-chip" style="background:rgba(147,51,234,0.15);color:#9333ea;font-weight:800;cursor:pointer" id="fam-code-badge" onclick="copyFamilyCode()">
+              <div class="status-chip" style="background:var(--primary-soft);color:var(--primary);font-weight:800;cursor:pointer" id="fam-code-badge" onclick="copyFamilyCode()">
                 <span id="fam-code">OILA-0000</span> 📋
               </div>
             </div>
@@ -964,9 +967,9 @@ body.sheet-open .toast { bottom: auto; top: calc(16px + env(safe-area-inset-top)
               <span id="fam-percent">0%</span>
             </div>
             <div style="height:10px;background:var(--surface-3);border-radius:99px;overflow:hidden">
-              <div id="fam-bar" style="height:100%;width:0%;background:#9333ea;border-radius:99px;transition:width 0.4s ease"></div>
+              <div id="fam-bar" style="height:100%;width:0%;background:var(--primary);border-radius:99px;transition:width 0.4s ease"></div>
             </div>
-            <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--text-muted);margin-top:6px">
+            <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--text-2);margin-top:6px">
               <span>Limit: <b id="fam-budget">0 so‘m</b></span>
               <span>Qoldi: <b id="fam-remaining" style="color:var(--success)">0 so‘m</b></span>
             </div>
@@ -1029,12 +1032,7 @@ body.sheet-open .toast { bottom: auto; top: calc(16px + env(safe-area-inset-top)
 <!-- QARZLAR VA KREDITLAR -->
 <div id="page-debts" class="page hidden">
   <div class="container" style="padding-top:16px">
-    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px">
-      <h1 style="font-size:22px;font-weight:800;display:flex;align-items:center;gap:8px" id="debts-main-title">
-        <span>🤝</span> Qarzlar va kreditlar
-      </h1>
-      <button class="btn btn-ghost" style="padding:6px 14px;border-radius:12px;font-size:13px;width:auto" onclick="sahifa('settings')">← Ortga</button>
-    </div>
+    <div class="page-head"><h1 id="debts-main-title">Qarzlar va kreditlar</h1><button class="page-back" type="button" onclick="sahifa('settings')">← Ortga</button></div>
 
     <!-- KPI DASHBOARD -->
     <div class="dashboard-grid" style="grid-template-columns:repeat(2,1fr);margin-bottom:12px">
@@ -1254,7 +1252,6 @@ var I18N = {
     voiceAdd: "Ovoz bilan",
     recentOps: "So‘nggi operatsiyalar",
     seeAll: "Hammasi ›",
-    backBtn: "← Ortga",
     budgetSet: "Belgilash ›",
     settingsRates: "Valyuta kurslari",
     navSettings: "Profil",
@@ -1278,7 +1275,6 @@ var I18N = {
     catLabel: "Kategoriya",
     dashOverviewTitle: "Moliyaviy ko‘rinish",
     dashOverviewMeta: "Daromad va xarajatlar · oxirgi 6 oy",
-    liveChip: "JONLI",
     dashCatTitle: "Xarajat toifalari",
     dashMonthlyTitle: "Oylik sarhisob",
     opsTitle: "Operatsiyalar",
@@ -1295,19 +1291,18 @@ var I18N = {
     budgetLimitPlaceholder: "Masalan: 2 000 000",
     saveBudgetBtn: "Budjetni saqlash",
     budgetStatusTitle: "Joriy oy holati",
-    statsTitle: "Statistika",
+    statsTitle: "Hisobot",
     statsAdvTitle: "Kengaytirilgan tahlil",
     statsMonthly: "Oylik",
     statsYearly: "Yillik",
     getAiAdvice: "AI tavsiyasi olish",
     exportCsv: "Excel uchun CSV yuklab olish",
     exportPdf: "PDF sifatida chop etish",
-    aiTitle: "AI Tahlil",
+    aiTitle: "AI yordamchi",
     aiWelcome: "Salom! Men moliyaviy yordamchingizman.",
     aiInputPlaceholder: "Savol yozing...",
     settingsTitle: "Profil va sozlamalar",
     profileIdHint: "Telegram profilingiz",
-    settingsOverall: "Umumiy hisob",
     settingsApp: "Ilova",
     settingsTheme: "Mavzuni o‘zgartirish",
     settingsLangPrefix: "Til",
@@ -1396,7 +1391,6 @@ var I18N = {
     voiceAdd: "Голосом",
     recentOps: "Последние операции",
     seeAll: "Все ›",
-    backBtn: "← Назад",
     budgetSet: "Указать ›",
     settingsRates: "Курсы валют",
     navSettings: "Профиль",
@@ -1420,7 +1414,6 @@ var I18N = {
     catLabel: "Категория",
     dashOverviewTitle: "Финансовый обзор",
     dashOverviewMeta: "Доходы и расходы · за 6 месяцев",
-    liveChip: "В ЭФИРЕ",
     dashCatTitle: "Категории расходов",
     dashMonthlyTitle: "Ежемесячный итог",
     opsTitle: "Операции",
@@ -1437,19 +1430,18 @@ var I18N = {
     budgetLimitPlaceholder: "Например: 2 000 000",
     saveBudgetBtn: "Сохранить бюджет",
     budgetStatusTitle: "Статус текущего месяца",
-    statsTitle: "Статистика",
+    statsTitle: "Отчёты",
     statsAdvTitle: "Расширенный анализ",
     statsMonthly: "За месяц",
     statsYearly: "За год",
     getAiAdvice: "Получить совет ИИ",
     exportCsv: "Скачать CSV для Excel",
     exportPdf: "Печать в PDF",
-    aiTitle: "ИИ Анализ",
+    aiTitle: "ИИ-помощник",
     aiWelcome: "Здравствуйте! Я ваш финансовый помощник.",
     aiInputPlaceholder: "Задайте вопрос...",
     settingsTitle: "Профиль и настройки",
     profileIdHint: "Ваш профиль Telegram",
-    settingsOverall: "Общий баланс",
     settingsApp: "Приложение",
     settingsTheme: "Сменить тему",
     settingsLangPrefix: "Язык",
@@ -1538,7 +1530,6 @@ var I18N = {
     voiceAdd: "By voice",
     recentOps: "Recent transactions",
     seeAll: "See all ›",
-    backBtn: "← Back",
     budgetSet: "Set ›",
     settingsRates: "Exchange rates",
     navSettings: "Profile",
@@ -1562,7 +1553,6 @@ var I18N = {
     catLabel: "Category",
     dashOverviewTitle: "Financial overview",
     dashOverviewMeta: "Income and expenses · last 6 months",
-    liveChip: "LIVE",
     dashCatTitle: "Expense categories",
     dashMonthlyTitle: "Monthly summary",
     opsTitle: "Transactions",
@@ -1579,19 +1569,18 @@ var I18N = {
     budgetLimitPlaceholder: "E.g.: 2,000,000",
     saveBudgetBtn: "Save budget",
     budgetStatusTitle: "Current month status",
-    statsTitle: "Statistics",
+    statsTitle: "Reports",
     statsAdvTitle: "Advanced analysis",
     statsMonthly: "Monthly",
     statsYearly: "Yearly",
     getAiAdvice: "Get AI advice",
     exportCsv: "Download CSV for Excel",
     exportPdf: "Print as PDF",
-    aiTitle: "AI Analytics",
+    aiTitle: "AI assistant",
     aiWelcome: "Hello! I am your financial assistant.",
     aiInputPlaceholder: "Ask a question...",
     settingsTitle: "Profile & settings",
     profileIdHint: "Your Telegram profile",
-    settingsOverall: "Total summary",
     settingsApp: "Application",
     settingsTheme: "Toggle theme",
     settingsLangPrefix: "Language",
@@ -1670,6 +1659,328 @@ var I18N = {
   }
 };
 
+/* phrases:start */
+// Uzbek text as written in the page -> [Russian, English]. Apostrophes are plain here.
+var PHRASES = {
+  "Ochish →": ["Открыть →", "Open →"],
+  "Administrator bilan bog'lanish": ["Связаться с администратором", "Contact the administrator"],
+  "Chek ma'lumotlari": ["Данные чека", "Receipt details"],
+  "Aniqlangan qiymatlarni tahrirlashingiz mumkin": ["Распознанные данные можно исправить", "You can edit the recognised values"],
+  "Ortga": ["Назад", "Back"],
+  "Yan": ["Янв", "Jan"],
+  "Fev": ["Фев", "Feb"],
+  "Mar": ["Мар", "Mar"],
+  "Apr": ["Апр", "Apr"],
+  "May": ["Май", "May"],
+  "Iyun": ["Июн", "Jun"],
+  "Iyul": ["Июл", "Jul"],
+  "Avg": ["Авг", "Aug"],
+  "Sen": ["Сен", "Sep"],
+  "Okt": ["Окт", "Oct"],
+  "Noy": ["Ноя", "Nov"],
+  "Dek": ["Дек", "Dec"],
+  "Kirim": ["Доход", "Income"],
+  "Xarajat": ["Расход", "Expense"],
+  "Natija": ["Итог", "Net"],
+  "Oziq-ovqat": ["Продукты", "Food"],
+  "Transport": ["Транспорт", "Transport"],
+  "Uy-joy": ["Жильё", "Housing"],
+  "Kiyim": ["Одежда", "Clothing"],
+  "Sog'liq": ["Здоровье", "Health"],
+  "Ko'ngilochar": ["Развлечения", "Entertainment"],
+  "Boshqa": ["Другое", "Other"],
+  "Ish haqi": ["Зарплата", "Salary"],
+  "Biznes": ["Бизнес", "Business"],
+  "Sovg'a": ["Подарок", "Gift"],
+  "Qo'shimcha": ["Подработка", "Extra"],
+  "Boshqa kirim": ["Другой доход", "Other income"],
+  "Kategoriya": ["Категория", "Category"],
+  "Hozircha xarajat yo'q": ["Расходов пока нет", "No expenses yet"],
+  "Yozuvlar qo'shilgach tahlil ko'rinadi.": ["Анализ появится после первых записей.", "Insights appear once you add entries."],
+  "Oilaviy hamyon": ["Семейный кошелёк", "Family wallet"],
+  "Oila a'zolari bilan birgalikda byudjet yuritish va tejash musobaqasi": ["Общий бюджет и соревнование по экономии с семьёй", "Budget together and compete to save"],
+  "Kengaytirilgan tahlil": ["Расширенный анализ", "Advanced insights"],
+  "Oylik": ["За месяц", "Monthly"],
+  "Yillik": ["За год", "Yearly"],
+  "AI tavsiyasi olish": ["Получить совет ИИ", "Get AI advice"],
+  "Tugma bosilganda faqat tanlangan davrning jami moliyaviy raqamlari AI xizmatiga yuboriladi.": ["При нажатии в сервис ИИ отправляются только общие суммы за выбранный период.", "Only the totals for the selected period are sent to the AI service."],
+  "Excel uchun CSV yuklab olish": ["Скачать CSV для Excel", "Download CSV for Excel"],
+  "PDF sifatida chop etish": ["Распечатать в PDF", "Print as PDF"],
+  "Tanlangan davrda xarajatlar yo'q.": ["За выбранный период расходов нет.", "No expenses in this period."],
+  "Tanlangan davrda xarajatlar kirimdan yuqori. Xarajat toifalarini ko'rib chiqing.": ["За выбранный период расходы выше доходов. Проверьте категории расходов.", "Expenses exceed income in this period. Review your categories."],
+  "Tahlil uchun xarajat operatsiyalarini qo'shing.": ["Добавьте расходы, чтобы увидеть анализ.", "Add expenses to see insights."],
+  "AI suhbat faqat PRO obunachilar uchun": ["Чат с ИИ доступен только с PRO", "AI chat is for PRO members"],
+  "AI bilan gaplashib xarajat qo'shish, hisobot olish va ovozli javob eshitish uchun PRO obunani faollashtiring. Telegram botda esa ovozli xabar orqali xarajat qo'shishingiz mumkin.": ["Подключите PRO, чтобы добавлять расходы в разговоре с ИИ, получать отчёты и слушать голосовые ответы. В боте Telegram расходы можно добавлять голосовым сообщением.", "Activate PRO to add expenses by talking to the AI, get reports and hear spoken answers. In the Telegram bot you can add expenses with a voice message."],
+  "PRO obunaga o'tish": ["Перейти на PRO", "Go PRO"],
+  "Yangi suhbat": ["Новый чат", "New chat"],
+  "Ovozli javob": ["Голосовой ответ", "Spoken answers"],
+  "Gapirish": ["Говорить", "Speak"],
+  "Masalan: Red Bull oldim 68 ming": ["Например: купил Red Bull за 68 тысяч", "E.g.: bought a Red Bull for 68 thousand"],
+  "Salom! Men Xarajat AI yordamchingizman. Menga yozing yoki gapiring: «Red Bull oldim 68 ming», «bugun qancha sarfladim?», «oxirgisini o'chir».": ["Привет! Я помощник Xarajat AI. Напишите или скажите: «Купил Red Bull за 68 тысяч», «сколько я потратил сегодня?», «удали последнее».", "Hi! I am your Xarajat AI assistant. Type or say: \"Bought a Red Bull for 68 thousand\", \"how much did I spend today?\", \"delete the last one\"."],
+  "Bekor qilish": ["Отменить", "Undo"],
+  "Telegram profilingiz": ["Ваш профиль Telegram", "Your Telegram profile"],
+  "Umumiy hisob": ["Общий итог", "Overall"],
+  "Ilova": ["Приложение", "App"],
+  "PRO (7 kunlik sinov)": ["PRO (пробные 7 дней)", "PRO (7-day trial)"],
+  "PRO obunangiz muddati tugagan. Qayta faollashtirish uchun obuna sotib oling.": ["Срок PRO истёк. Оформите подписку, чтобы включить снова.", "Your PRO plan has expired. Subscribe to turn it back on."],
+  "Bildirishnomalar": ["Уведомления", "Notifications"],
+  "Yangilash": ["Обновить", "Refresh"],
+  "PRO to'lovlari": ["Платежи PRO", "PRO payments"],
+  "Yuklanmoqda…": ["Загрузка…", "Loading…"],
+  "Xarajat AI yangiliklari": ["Новости Xarajat AI", "Xarajat AI news"],
+  "Siz hammasidan xabardorsiz": ["Вы в курсе всего", "You are all caught up"],
+  "Muhim obuna va to'lov holatlari shu yerda ko'rinadi.": ["Здесь появятся важные новости о подписке и платежах.", "Important plan and payment updates appear here."],
+  "To'lov tarixini ko'rish uchun Telegram ilovasida oching.": ["Откройте в Telegram, чтобы увидеть историю платежей.", "Open in Telegram to see your payment history."],
+  "Administrator tekshirmoqda": ["Проверяет администратор", "Under review"],
+  "Tasdiqlangan": ["Подтверждён", "Approved"],
+  "PRO faollashtirilgan": ["PRO включён", "PRO active"],
+  "Rad etilgan": ["Отклонён", "Rejected"],
+  "To'lov cheki yuborilmagan": ["Чек не отправлен", "Receipt not sent"],
+  "Hozircha to'lovlar yo'q": ["Платежей пока нет", "No payments yet"],
+  "PRO xarid so'rovlari shu yerda ko'rinadi.": ["Здесь появятся заявки на PRO.", "Your PRO requests appear here."],
+  "To'lov tarixi vaqtincha yuklanmadi": ["Историю платежей пока не удалось загрузить", "Payment history is unavailable right now"],
+  "Birozdan so'ng qayta urinib ko'ring.": ["Попробуйте ещё раз чуть позже.", "Please try again shortly."],
+  "Yordam markazi": ["Центр помощи", "Help centre"],
+  "Daromad yoki xarajatni qanday yozaman?": ["Как записать доход или расход?", "How do I add income or an expense?"],
+  "«＋ Qo'shish» tugmasini bosing, summa va nomini yozing, toifani tanlang va saqlang. Hammasi Telegram hisobingizda saqlanadi.": ["Нажмите «＋ Добавить», введите сумму и название, выберите категорию и сохраните. Всё хранится в вашем аккаунте Telegram.", "Tap \"＋ Add\", enter the amount and name, choose a category and save. Everything is kept in your Telegram account."],
+  "PRO to'lovi qanday tasdiqlanadi?": ["Как подтверждается оплата PRO?", "How is a PRO payment approved?"],
+  "Tarifni tanlang, administrator ko'rsatgan rekvizitga to'lang va to'lov chekini yuboring. Obuna faqat administrator tekshirib tasdiqlagandan keyin faollashadi.": ["Выберите тариф, оплатите по указанным реквизитам и отправьте чек. Подписка включится только после проверки администратором.", "Choose a plan, pay to the details shown and send the receipt. The plan starts only after an administrator approves it."],
+  "Hisob va ma'lumotlar": ["Аккаунт и данные", "Account and data"],
+  "Operatsiyalar Telegram hisobingiz bilan bog'lanadi. Yordam uchun botga murojaat qilib, Telegram ID'ingizni yuboring.": ["Операции связаны с вашим аккаунтом Telegram. Для помощи напишите боту и отправьте свой Telegram ID.", "Transactions are linked to your Telegram account. For help, message the bot with your Telegram ID."],
+  "Telegram ID aniqlanmoqda…": ["Определяем Telegram ID…", "Finding your Telegram ID…"],
+  "Yordamga yozish": ["Написать в поддержку", "Contact support"],
+  "Xizmat vaqtincha ishlamayapti. Birozdan so'ng qayta urinib ko'ring.": ["Сервис временно недоступен. Попробуйте ещё раз чуть позже.", "The service is temporarily unavailable. Please try again shortly."],
+  "Xizmat vaqtincha ishlamayapti. Internetni tekshirib, birozdan so'ng qayta urinib ko'ring.": ["Сервис временно недоступен. Проверьте интернет и попробуйте ещё раз чуть позже.", "The service is temporarily unavailable. Check your connection and try again shortly."],
+  "PRO obuna": ["PRO подписка", "PRO plan"],
+  "Obuna holati yuklanmoqda…": ["Загружаем статус подписки…", "Loading your plan…"],
+  "Tarif va obuna ma'lumotlari yuklanmoqda…": ["Загружаем тарифы и подписку…", "Loading plans…"],
+  "PRO tarifini tanlang": ["Выберите тариф PRO", "Choose a PRO plan"],
+  "To'lov administrator tekshiruvi bilan tasdiqlanadi": ["Оплату подтверждает администратор", "Payments are approved by an administrator"],
+  "Tariflar yuklanmoqda…": ["Загружаем тарифы…", "Loading plans…"],
+  "Hozircha faol tarif mavjud emas.": ["Сейчас нет доступных тарифов.", "No plans are available right now."],
+  "Tarifni tanlash": ["Выбрать тариф", "Choose plan"],
+  "Boshlang'ich": ["Стартовый", "Starter"],
+  "Mashhur": ["Популярный", "Popular"],
+  "Qulay": ["Удобный", "Handy"],
+  "Eng foydali": ["Самый выгодный", "Best value"],
+  "PRO faol": ["PRO включён", "PRO active"],
+  "PRO imkoniyatlari ochiq.": ["Возможности PRO открыты.", "PRO features are unlocked."],
+  "PRO obunangiz muddati tugagan.": ["Срок PRO истёк.", "Your PRO plan has expired."],
+  "Qayta faollashtirish uchun obuna sotib oling.": ["Оформите подписку, чтобы включить снова.", "Subscribe to turn it back on."],
+  "FREE tarif": ["Тариф FREE", "FREE plan"],
+  "PRO obunasi hozir faol emas.": ["Подписка PRO сейчас не активна.", "PRO is not active right now."],
+  "To'lovni yakunlash": ["Завершить оплату", "Complete payment"],
+  "Tarif ma'lumoti": ["Информация о тарифе", "Plan details"],
+  "QO'LDA TASDIQLANADI": ["РУЧНАЯ ПРОВЕРКА", "MANUAL REVIEW"],
+  "To'lov rekvizitlari yuklanmoqda…": ["Загружаем реквизиты…", "Loading payment details…"],
+  "To'lov chekini botga yuboring": ["Отправить чек боту", "Send the receipt to the bot"],
+  "To'lov izohi yoki tranzaksiya raqami": ["Комментарий или номер транзакции", "Payment note or transaction number"],
+  "To'lov ilovasidagi raqam": ["Номер из приложения оплаты", "Number from your payment app"],
+  "Chek rasmi · JPG, PNG yoki WebP · 5 MB gacha": ["Фото чека · JPG, PNG или WebP · до 5 МБ", "Receipt photo · JPG, PNG or WebP · up to 5 MB"],
+  "Chekni ilovadan yuborish": ["Отправить чек из приложения", "Send the receipt from the app"],
+  "Yopish": ["Закрыть", "Close"],
+  "Chek yuborish obunani faollashtirmaydi. PRO administrator tekshirib tasdiqlagandan keyin yoqiladi.": ["Отправка чека не включает подписку. PRO включится после проверки администратором.", "Sending a receipt does not start the plan. PRO starts once an administrator approves it."],
+  "PRO imkoniyatlari": ["Возможности PRO", "What PRO includes"],
+  "AI so'rovlari uchun kunlik kvotasiz foydalanish (tezlik himoyasi bilan)": ["ИИ без дневного лимита (с защитой от частых запросов)", "AI with no daily quota (rate protection applies)"],
+  "Ilg'or moliyaviy tahlil va shaxsiy tavsiyalar": ["Глубокий анализ финансов и личные советы", "Advanced insights and personal advice"],
+  "Oylik/yillik hisobotlar, kengaytirilgan grafiklar va statistika": ["Отчёты за месяц и год, графики и статистика", "Monthly and yearly reports, charts and statistics"],
+  "Excel va PDF hisobotlarini eksport qilish": ["Экспорт отчётов в Excel и PDF", "Excel and PDF export"],
+  "Daromad va xarajatlar tarixini cheklovsiz yuritish": ["История доходов и расходов без ограничений", "Unlimited income and expense history"],
+  "To'lov qo'lda tekshiriladi. Chek rasmi faqat ko'rib chiqish uchun yuboriladi va obunani avtomatik faollashtirmaydi.": ["Оплата проверяется вручную. Фото чека отправляется только на проверку и не включает подписку автоматически.", "Payments are checked by hand. The receipt photo is only for review and does not start the plan automatically."],
+  "Nusxalash": ["Копировать", "Copy"],
+  "Admin kartasi": ["Карта администратора", "Administrator's card"],
+  "Karta rekvizitlari hozircha mavjud emas. Bot orqali administrator bilan bog'laning.": ["Реквизиты карты пока недоступны. Свяжитесь с администратором через бота.", "Card details are not available yet. Contact the administrator through the bot."],
+  "To'lov summasi:": ["Сумма к оплате:", "Amount to pay:"],
+  "Server so'rovni qayd etmadi. To'lovni amalga oshirgach, chekni botga yuboring.": ["Сервер не сохранил заявку. После оплаты отправьте чек боту.", "The server did not record the request. After paying, send the receipt to the bot."],
+  "To'lovni amalga oshirib, chekni botga yuboring": ["Оплатите и отправьте чек боту", "Pay, then send the receipt to the bot"],
+  "Telegram bot orqali oching": ["Откройте через бота Telegram", "Open through the Telegram bot"],
+  "Oilaviy hamyon va a'zolar hisobi Telegram orqali avtomatik ishlaydi.": ["Семейный кошелёк и участники работают автоматически через Telegram.", "The family wallet and its members work automatically through Telegram."],
+  "Oilaviy hamyon yuklanmoqda…": ["Загружаем семейный кошелёк…", "Loading the family wallet…"],
+  "Oila bilan birga tejang!": ["Экономьте вместе с семьёй!", "Save together with your family!"],
+  "Barcha oila a'zolari xarajatlarini bitta hamyonda jamlang, oylik byudjet limitini belgilang va kim eng ko'p tejaganini aniqlang!": ["Соберите расходы всей семьи в одном кошельке, задайте месячный лимит и узнайте, кто сэкономил больше всех!", "Bring the whole family's spending into one wallet, set a monthly limit and see who saves the most!"],
+  "Oila yaratish": ["Создать семью", "Create a family"],
+  "Qo'shilish": ["Присоединиться", "Join"],
+  "Yangi oilaviy hamyon ochish": ["Новый семейный кошелёк", "New family wallet"],
+  "Oila yoki guruh nomi": ["Название семьи или группы", "Family or group name"],
+  "Masalan: Bizning Oila": ["Например: Наша семья", "E.g.: Our family"],
+  "Oylik umumiy byudjet limiti · so'm": ["Общий лимит на месяц · сум", "Shared monthly limit · UZS"],
+  "Hamyonni yaratish": ["Создать кошелёк", "Create wallet"],
+  "Mavjud oilaga qo'shilish": ["Присоединиться к семье", "Join a family"],
+  "Oila boshlig'idan taklif kodini oling (Masalan: OILA-4821)": ["Возьмите код приглашения у главы семьи (например: OILA-4821)", "Ask the family owner for the invite code (e.g. OILA-4821)"],
+  "Taklif kodi": ["Код приглашения", "Invite code"],
+  "Taklif kodi:": ["Код приглашения:", "Invite code:"],
+  "Oilaga qo'shilish": ["Присоединиться к семье", "Join the family"],
+  "Sarflandi:": ["Потрачено:", "Spent:"],
+  "Limit:": ["Лимит:", "Limit:"],
+  "Qoldi:": ["Осталось:", "Left:"],
+  "OILA CHEMPIONI (ENG TEJAMKOR)": ["ЧЕМПИОН СЕМЬИ (САМЫЙ ЭКОНОМНЫЙ)", "FAMILY CHAMPION (TOP SAVER)"],
+  "Bu oy": ["В этом месяце", "This month"],
+  "Oila a'zolari sarfi": ["Расходы участников", "Spending by member"],
+  "Bu oy kim qancha xarajat qildi": ["Кто сколько потратил в этом месяце", "Who spent what this month"],
+  "A'zo taklif qilish": ["Пригласить", "Invite"],
+  "Boshliq": ["Глава", "Owner"],
+  "A'zolar yo'q": ["Участников нет", "No members"],
+  "Umumiy xarajatlar tarixi": ["История общих расходов", "Shared spending history"],
+  "Oila a'zolarining so'nggi operatsiyalari": ["Последние операции участников", "Latest transactions by members"],
+  "Bu oy hali xarajat qilinmadi": ["В этом месяце расходов ещё нет", "No spending yet this month"],
+  "Taklif kodi va havolasini ulashish": ["Поделиться кодом и ссылкой", "Share the code and link"],
+  "Byudjet limitini o'zgartirish": ["Изменить лимит бюджета", "Change the budget limit"],
+  "Hamyondan chiqish": ["Выйти из кошелька", "Leave the wallet"],
+  "Muddatsiz": ["Без срока", "No due date"],
+  "Chekni rasmga oling yoki yuklang": ["Сфотографируйте или загрузите чек", "Take or upload a receipt photo"],
+  "JPG, PNG yoki WebP · 5 MB gacha": ["JPG, PNG или WebP · до 5 МБ", "JPG, PNG or WebP · up to 5 MB"],
+  "Chek AI orqali o'qilmoqda...": ["ИИ читает чек...", "The AI is reading the receipt..."],
+  "Do'kon nomi": ["Название магазина", "Store name"],
+  "Masalan: Korzinka": ["Например: Korzinka", "E.g.: Korzinka"],
+  "Sana": ["Дата", "Date"],
+  "Mahsulotlar": ["Товары", "Items"],
+  "Har bir mahsulot alohida xarajat bo'ladi": ["Каждый товар станет отдельным расходом", "Each item becomes its own expense"],
+  "Qo'shish": ["Добавить", "Add"],
+  "Jami summa · so'm": ["Общая сумма · сум", "Total · UZS"],
+  "Barchasini xarajatga saqlash": ["Сохранить всё в расходы", "Save all as expenses"],
+  "Valyuta": ["Валюта", "Currency"],
+  "Saqlash": ["Сохранить", "Save"],
+  "Chek skaneri faqat PRO obunachilar uchun.": ["Сканер чеков доступен только с PRO.", "The receipt scanner is for PRO members."],
+  "Summani to'g'ri kiriting.": ["Введите сумму правильно.", "Enter a valid amount."],
+  "Karta raqami nusxalandi!": ["Номер карты скопирован!", "Card number copied!"],
+  "Hisob server bilan sinxronlanmagan. Aloqa tiklangach qayta urinib ko'ring.": ["Нет связи с сервером. Попробуйте снова, когда связь восстановится.", "Not connected to the server. Try again once the connection is back."],
+  "Hisob server bilan sinxronlanmagan. O'chirish amalga oshmadi.": ["Нет связи с сервером. Удалить не удалось.", "Not connected to the server. Nothing was deleted."],
+  "Bu toifa allaqachon mavjud.": ["Такая категория уже есть.", "This category already exists."],
+  "Yangi toifa qo'shildi.": ["Категория добавлена.", "Category added."],
+  "Toifani qurilma xotirasiga saqlab bo'lmadi.": ["Не удалось сохранить категорию на устройстве.", "Could not save the category on this device."],
+  "Bu qurilmada ovoz yozib bo'lmaydi. Yozib yuboring.": ["На этом устройстве нельзя записать голос. Напишите текстом.", "This device cannot record voice. Please type instead."],
+  "Ovoz yozilmadi. Qaytadan urinib ko'ring yoki yozib yuboring.": ["Голос не записан. Попробуйте ещё раз или напишите текстом.", "Nothing was recorded. Try again or type instead."],
+  "Mikrofonga ruxsat yo'q, yozib yuboring.": ["Нет доступа к микрофону, напишите текстом.", "No microphone access. Please type instead."],
+  "Juda qisqa. Tugmani bosib, gapirib, keyin yana bosing.": ["Слишком коротко. Нажмите, говорите и нажмите ещё раз.", "Too short. Tap, speak, then tap again."],
+  "Oldingi xabarga javob kutilmoqda. Biroz kuting.": ["Ждём ответ на прошлое сообщение. Подождите немного.", "Still answering your last message. One moment."],
+  "AI chat uchun Telegram bot ichida oching.": ["Для чата с ИИ откройте приложение в боте Telegram.", "Open the app in the Telegram bot to use AI chat."],
+  "Xarid qilish uchun Telegram bot ichida oching.": ["Для покупки откройте приложение в боте Telegram.", "Open the app in the Telegram bot to buy."],
+  "Tarif topilmadi. Sahifani yangilang.": ["Тариф не найден. Обновите страницу.", "Plan not found. Refresh the page."],
+  "Avval PRO tarifini tanlang.": ["Сначала выберите тариф PRO.", "Choose a PRO plan first."],
+  "To'lov izohi yoki tranzaksiya raqamini kiriting.": ["Введите комментарий или номер транзакции.", "Enter the payment note or transaction number."],
+  "To'lov chekini rasm sifatida biriktiring.": ["Прикрепите фото чека.", "Attach a photo of the receipt."],
+  "JPG, PNG yoki WebP formatidagi 5 MB gacha rasm tanlang.": ["Выберите фото JPG, PNG или WebP до 5 МБ.", "Choose a JPG, PNG or WebP photo up to 5 MB."],
+  "JPG, PNG yoki WebP rasm tanlang.": ["Выберите фото JPG, PNG или WebP.", "Choose a JPG, PNG or WebP photo."],
+  "Rasm 5 MB dan oshmasligi kerak.": ["Фото должно быть не больше 5 МБ.", "The photo must be 5 MB or smaller."],
+  "Chek yuborildi. Tasdiq administrator tekshiruvidan so'ng beriladi.": ["Чек отправлен. Ответ придёт после проверки администратором.", "Receipt sent. You will hear back after the review."],
+  "Chek sanasini tekshiring.": ["Проверьте дату чека.", "Check the receipt date."],
+  "Kamida bitta mahsulot va narx kiriting.": ["Введите хотя бы один товар и цену.", "Enter at least one item and price."],
+  "Har bir mahsulot nomi va narxini to'g'ri kiriting.": ["Проверьте название и цену каждого товара.", "Check the name and price of each item."],
+  "Taklif kodini kiriting.": ["Введите код приглашения.", "Enter the invite code."],
+  "Taklif kodi nusxalandi:": ["Код скопирован:", "Invite code copied:"],
+  "Oilaviy hamyonni yuklab bo'lmadi:": ["Не удалось загрузить семейный кошелёк:", "Could not load the family wallet:"],
+  "Oilaviy hamyondan chiqildi.": ["Вы вышли из семейного кошелька.", "You left the family wallet."],
+  "Oilaviy hamyon yaratildi! A'zolarni taklif qilishingiz mumkin.": ["Семейный кошелёк создан! Можно приглашать участников.", "Family wallet created! You can invite members now."],
+  "Oila hamyoniga muvaffaqiyatli qo'shildingiz!": ["Вы присоединились к семейному кошельку!", "You joined the family wallet!"],
+  "Oila byudjeti yangilandi.": ["Семейный бюджет обновлён.", "Family budget updated."],
+  "Oylik byudjet summasini to'g'ri kiriting.": ["Введите сумму бюджета правильно.", "Enter a valid budget."],
+  "Noto'g'ri summa kiritildi.": ["Сумма введена неверно.", "That amount is not valid."],
+  "Shaxs yoki bank nomini kiriting.": ["Введите имя или название банка.", "Enter a person or bank name."],
+  "Serverdan o'chirib bo'lmadi:": ["Не удалось удалить с сервера:", "Could not delete from the server:"],
+  "Operatsiya saqlanmadi:": ["Операция не сохранена:", "Transaction not saved:"],
+  "Operatsiya o'chirildi": ["Операция удалена", "Transaction deleted"],
+  "Hisob serverga saqlandi": ["Сохранено", "Saved"],
+  "Qurilmada saqlandi": ["Сохранено на устройстве", "Saved on this device"],
+  "Nomi 1–100 belgi bo'lishi kerak.": ["Название должно быть от 1 до 100 символов.", "The name must be 1–100 characters."],
+  "Summa 1 dan 2 147 483 647 so'm gacha bo'lishi kerak.": ["Сумма должна быть от 1 до 2 147 483 647 сум.", "The amount must be from 1 to 2 147 483 647 UZS."],
+  "0 dan 1 000 000 000 000 gacha butun summa kiriting.": ["Введите целую сумму от 0 до 1 000 000 000 000.", "Enter a whole amount from 0 to 1 000 000 000 000."],
+  "Oylik budjet saqlandi.": ["Бюджет на месяц сохранён.", "Monthly budget saved."],
+  "Budjetni qurilma xotirasiga saqlab bo'lmadi.": ["Не удалось сохранить бюджет на устройстве.", "Could not save the budget on this device."],
+  "AI tavsiyasi PRO tarifida mavjud.": ["Советы ИИ доступны с PRO.", "AI advice is part of PRO."],
+  "Excel eksport PRO tarifida mavjud.": ["Экспорт в Excel доступен с PRO.", "Excel export is part of PRO."],
+  "PDF hisoboti PRO tarifida mavjud.": ["PDF-отчёт доступен с PRO.", "PDF reports are part of PRO."],
+  "PDF oynasini ochishga ruxsat bering.": ["Разрешите открыть окно PDF.", "Allow the PDF window to open."],
+  "O'chirishni tasdiqlaysizmi?": ["Удалить операцию?", "Delete this transaction?"],
+  "Qaysi toifaga qo'shamiz? Kirim yoki xarajat deb yozing.": ["Куда добавить? Напишите «доход» или «расход».", "Which type? Type \"income\" or \"expense\"."],
+  "xarajat": ["расход", "expense"],
+  "Yangi toifa nomini kiriting.": ["Введите название новой категории.", "Enter the new category name."],
+  "Karta raqamidan nusxa oling:": ["Скопируйте номер карты:", "Copy the card number:"],
+  "Yangi oylik byudjet limitini kiriting (so'm):": ["Введите новый лимит на месяц (сум):", "Enter the new monthly limit (UZS):"],
+  "Haqiqatan ham ushbu oilaviy hamyondan chiqmoqchimisiz?": ["Точно выйти из этого семейного кошелька?", "Leave this family wallet?"],
+  "Ushbu qarzni o'chirishni xohlaysizmi?": ["Удалить этот долг?", "Delete this debt?"]
+};
+var PHRASE_PATTERNS = [
+  [/^Kirim ([\d\s]+)$/, ["Доход $1", "Income $1"]],
+  [/^Xarajat ([\d\s]+)$/, ["Расход $1", "Expense $1"]],
+  [/^(\d+) ta faol$/, ["активных: $1", "$1 active"]],
+  [/^(\d+) ta a'zo$/, ["участников: $1", "$1 members"]],
+  [/^(\d+) oy$/, ["$1 мес.", "$1 mo"]],
+  [/^(\d+) Oylik PRO$/, ["PRO на $1 мес.", "$1-month PRO"]],
+  [/^(\d+) Yillik PRO$/, ["PRO на $1 год", "$1-year PRO"]],
+  [/^Faol: (.+) gacha$/, ["Активен до $1", "Active until $1"]],
+  [/^Faol: (.+) gacha \(bepul sinov\)$/, ["Пробный период до $1", "Free trial until $1"]],
+  [/^Amal qilish muddati: (.+)$/, ["Действует до: $1", "Valid until: $1"]],
+  [/^Karta egasi: (.+)$/, ["Владелец карты: $1", "Card holder: $1"]],
+  [/^Ulush: (\S+) \((\S+) byudjetdan\)$/, ["Доля: $1 ($2 бюджета)", "Share: $1 ($2 of budget)"]],
+  [/^Bekor qilish \((\d+)\)$/, ["Отменить ($1)", "Undo ($1)"]],
+  [/^Xarajat\/kirim nisbati: (\d+%)\. Eng katta toifani nazorat qiling\.$/, ["Расходы составляют $1 доходов. Следите за самой крупной категорией.", "Expenses are $1 of income. Keep an eye on the largest category."]],
+  [/^eng kam \((.+)\) xarajat qilib, oila byudjetini eng ko'p tejamoqda! 👏$/, ["тратит меньше всех ($1) и больше всех экономит семейный бюджет! 👏", "spent the least ($1) and is saving the family budget the most! 👏"]]
+];
+function trPhrase(text, index) {
+  var key = text.replace(/[\u2018\u2019\u02bb]/g, "'");
+  if (Object.prototype.hasOwnProperty.call(PHRASES, key)) return PHRASES[key][index];
+  for (var i = 0; i < PHRASE_PATTERNS.length; i++) {
+    if (PHRASE_PATTERNS[i][0].test(key)) return key.replace(PHRASE_PATTERNS[i][0], PHRASE_PATTERNS[i][1][index]);
+  }
+  if (text.indexOf(" · ") > 0) return text.split(" · ").map(function(part) { return trPhrase(part, index); }).join(" · ");
+  var colon = key.indexOf(": ");
+  if (colon > 0 && Object.prototype.hasOwnProperty.call(PHRASES, key.slice(0, colon + 1))) {
+    return PHRASES[key.slice(0, colon + 1)][index] + " " + trPhrase(text.slice(colon + 2), index);
+  }
+  return text;
+}
+function tr(text) {
+  var index = { ru: 0, en: 1 }[currentLang];
+  if (index === undefined || !text) return text;
+  var parts = /^(\s*)([\s\S]*?)(\s*)$/.exec(text);
+  var out = trPhrase(parts[2], index);
+  if (out === parts[2]) {
+    // An icon or sign in front of the words, such as "+ " or an emoji.
+    var lead = /^([^\p{L}\p{N}«(]+)([\s\S]+)$/u.exec(parts[2]);
+    if (lead) out = lead[1] + trPhrase(lead[2], index);
+  }
+  return parts[1] + out + parts[3];
+}
+/* phrases:end */
+
+// Text people typed themselves, and the admin page, are never translated.
+var TR_SKIP = "script,style,.user-text,.tx-name,#fam-title,#fam-code,#profile-name,#page-admin,#ai-messages";
+var TR_ATTRS = ["placeholder", "title", "aria-label"];
+var trDone = new WeakMap();
+
+// Keeps the Uzbek source beside each translated text so languages can be switched back.
+function trCached(owner, name, current) {
+  var saved = trDone.get(owner) || {};
+  var source = saved[name] && saved[name].out === current ? saved[name].source : current;
+  var out = tr(source);
+  saved[name] = { source: source, out: out };
+  trDone.set(owner, saved);
+  return out;
+}
+function translateTree(root) {
+  var start = root.nodeType === 1 ? root : root.parentElement;
+  if (!start || start.closest(TR_SKIP)) return;
+  if (root.nodeType === 3) {
+    var text = trCached(root, "text", root.nodeValue);
+    if (text !== root.nodeValue) root.nodeValue = text;
+    return;
+  }
+  if (root.nodeType !== 1) return;
+  TR_ATTRS.forEach(function(name) {
+    var value = root.getAttribute(name);
+    if (!value) return;
+    var out = trCached(root, name, value);
+    if (out !== value) root.setAttribute(name, out);
+  });
+  Array.prototype.forEach.call(root.childNodes, translateTree);
+}
+new MutationObserver(function(changes) {
+  if (currentLang === "uz") return;
+  changes.forEach(function(change) {
+    Array.prototype.forEach.call(change.addedNodes, translateTree);
+  });
+}).observe(document.body, { childList: true, subtree: true });
+
 function applyLanguage(lang) {
   if (!I18N[lang]) lang = "uz";
   currentLang = lang;
@@ -1718,8 +2029,6 @@ function applyLanguage(lang) {
   if (dashSecHeader) dashSecHeader.textContent = t.dashOverviewTitle;
   var dashSecMeta = document.querySelector(".dashboard-wide .section-header .tx-meta");
   if (dashSecMeta) dashSecMeta.textContent = t.dashOverviewMeta;
-  var dashLive = document.querySelector(".dashboard-wide .status-chip");
-  if (dashLive) dashLive.textContent = t.liveChip;
   var dashCardTitles = document.querySelectorAll(".dashboard-card .section-title");
   if (dashCardTitles.length >= 3) {
     dashCardTitles[1].textContent = t.dashCatTitle;
@@ -1742,7 +2051,6 @@ function applyLanguage(lang) {
   }
 
   $("ops-title").textContent = t.opsTitle;
-  $("ops-back").textContent = t.backBtn;
   $("home-ops-title").textContent = t.recentOps;
   $("home-ops-all").textContent = t.seeAll;
   $("hero-budget-label").textContent = t.budgetTitle;
@@ -1795,8 +2103,6 @@ function applyLanguage(lang) {
   if (settingsHeading) settingsHeading.textContent = t.settingsTitle;
   var profileIdHint = $("profile-id");
   if (profileIdHint && profileIdHint.textContent.includes("Telegram")) profileIdHint.textContent = t.profileIdHint;
-  var settingsOverall = document.querySelector("#page-settings .card[data-account-data] .section-title");
-  if (settingsOverall) settingsOverall.textContent = t.settingsOverall;
   var settingsApp = document.querySelector(".settings-actions .section-title");
   if (settingsApp) settingsApp.textContent = t.settingsApp;
 
@@ -1843,7 +2149,7 @@ function applyLanguage(lang) {
   var btnSetDebts = $("btn-settings-debts");
   setSettingsLabel(btnSetDebts, t.debtsNav);
   var debtsTitle = $("debts-main-title");
-  if (debtsTitle) debtsTitle.innerHTML = '<span>🤝</span> ' + t.debtsTitle;
+  if (debtsTitle) debtsTitle.textContent = t.debtsTitle;
   var debtsLentTitle = $("debts-kpi-lent-title");
   if (debtsLentTitle) debtsLentTitle.textContent = t.debtsLentKpi;
   var debtsBorrowedTitle = $("debts-kpi-borrowed-title");
@@ -1874,6 +2180,8 @@ function applyLanguage(lang) {
 
   setType(currentType);
   yangila();
+  if (typeof aiChat !== "undefined" && aiChat) renderChat();
+  translateTree(document.body);
 }
 
 function openLangModal() {
@@ -2546,7 +2854,7 @@ async function ochir(id) {
   if (isTelegramWebApp() && (accountSyncState !== "ready" || !currentUser)) {
     return toast("Hisob server bilan sinxronlanmagan. O‘chirish amalga oshmadi.", "error");
   }
-  if (!confirm("O'chirishni tasdiqlaysizmi?")) return;
+  if (!confirm(tr("O'chirishni tasdiqlaysizmi?"))) return;
   var item = getTx().find(function(tx) { return String(tx.id) === String(id); });
   if (!item) return;
   if (isTelegramWebApp() && currentUser) {
@@ -2974,7 +3282,7 @@ function renderChat() {
   if (!aiChat.length) {
     var hello = document.createElement("div");
     hello.className = "ai-bubble ai";
-    hello.textContent = "Salom! Men Xarajat AI yordamchingizman. Menga yozing yoki gapiring: \u00abRed Bull oldim 68 ming\u00bb, \u00abbugun qancha sarfladim?\u00bb, \u00aboxirgisini o\u2018chir\u00bb.";
+    hello.textContent = tr("Salom! Men Xarajat AI yordamchingizman. Menga yozing yoki gapiring: \u00abRed Bull oldim 68 ming\u00bb, \u00abbugun qancha sarfladim?\u00bb, \u00aboxirgisini o\u2018chir\u00bb.");
     box.appendChild(hello);
   }
   aiChat.forEach(function(item, index) {
@@ -2988,7 +3296,7 @@ function renderChat() {
       var undo = document.createElement("button");
       undo.className = "btn btn-ghost";
       undo.type = "button";
-      undo.textContent = undoIds.length > 1 ? "\u21a9\ufe0f Bekor qilish (" + (i + 1) + ")" : "\u21a9\ufe0f Bekor qilish";
+      undo.textContent = tr(undoIds.length > 1 ? "\u21a9\ufe0f Bekor qilish (" + (i + 1) + ")" : "\u21a9\ufe0f Bekor qilish");
       undo.onclick = function() { aiUndo(index, id, undo); };
       actions.appendChild(undo);
     });
@@ -3570,10 +3878,10 @@ function loadCustomCategories() {
 }
 
 function manageCategories() {
-  var choice = prompt("Qaysi toifaga qo‘shamiz? Kirim yoki xarajat deb yozing.", "xarajat");
+  var choice = prompt(tr("Qaysi toifaga qo‘shamiz? Kirim yoki xarajat deb yozing."), tr("xarajat"));
   if (!choice) return;
-  var type = choice.toLowerCase().indexOf("kir") === 0 || choice.toLowerCase() === "income" ? "income" : "expense";
-  var name = prompt("Yangi toifa nomini kiriting.");
+  var type = /^\s*(kir|дох|inc)/i.test(choice) ? "income" : "expense";
+  var name = prompt(tr("Yangi toifa nomini kiriting."));
   if (!name || !name.trim()) return;
   name = name.trim().slice(0, 40);
   var base = type === "income" ? KAT_INCOME : KAT_EXPENSE;
@@ -3765,7 +4073,7 @@ async function rasmTanlash(event) {
 function formatDate(value) {
   if (!value) return "—";
   var date = new Date(value);
-  return isNaN(date.getTime()) ? "—" : date.toLocaleDateString("uz-UZ");
+  return isNaN(date.getTime()) ? "—" : date.toLocaleDateString({ ru: "ru-RU", en: "en-GB" }[currentLang] || "uz-UZ");
 }
 
 function renderProPlans() {
@@ -3783,8 +4091,8 @@ function renderProPlans() {
     if (!plan.id || !plan.name || !Number.isFinite(Number(price)) ||
         !Number.isFinite(Number(durationMonths)) || Number(durationMonths) < 1) continue;
     html += '<article class="pro-plan"><div class="pro-plan-head"><div class="pro-plan-title">' +
-      escape(plan.name) + '</div><div class="pro-plan-price">' + fmt(price) +
-      ' so‘m</div></div><div class="pro-muted">' + (plan.badge ? escape(plan.badge) + ' · ' : '') +
+      escape(plan.name) + '</div><div class="pro-plan-price">' + money(price) +
+      '</div></div><div class="pro-muted">' + (plan.badge ? escape(plan.badge) + ' · ' : '') +
       Number(durationMonths) + ' oy</div><button class="btn" onclick="buyPro(\'' + escape(plan.id) +
       '\')">Tarifni tanlash</button></article>';
   }
@@ -3951,10 +4259,10 @@ function copyCardNumber(text) {
       if (ok) {
         toast("Karta raqami nusxalandi!", "success");
       } else {
-        prompt("Karta raqamidan nusxa oling:", val);
+        prompt(tr("Karta raqamidan nusxa oling:"), val);
       }
     } catch (e) {
-      prompt("Karta raqamidan nusxa oling:", val);
+      prompt(tr("Karta raqamidan nusxa oling:"), val);
     }
   }
 }
@@ -4291,9 +4599,7 @@ function toggleFamilyAction(mode) {
   var btnJoin = $("btn-tab-join");
   if (btnCreate && btnJoin) {
     btnCreate.className = isCreate ? "btn" : "btn btn-ghost";
-    btnCreate.style.background = isCreate ? "#9333ea" : "";
     btnJoin.className = isCreate ? "btn btn-ghost" : "btn";
-    btnJoin.style.background = isCreate ? "" : "#9333ea";
   }
 }
 
@@ -4347,13 +4653,13 @@ function renderFamilyDashboard(wallet) {
   bar.style.width = Math.min(100, Math.max(0, percent)) + "%";
   if (percent >= 90) bar.style.background = "var(--danger)";
   else if (percent >= 75) bar.style.background = "var(--warning)";
-  else bar.style.background = "#9333ea";
+  else bar.style.background = "var(--primary)";
 
   var champion = (wallet.members || []).find(function(m) { return m.isChampion; });
   var champCard = $("fam-champion-card");
   if (champion && spent > 0) {
     champCard.classList.remove("hidden");
-    $("fam-champion-text").innerHTML = "Bu oy <b>" + escape(champion.name) + "</b> eng kam (" + money(champion.spent) + ") xarajat qilib, oila byudjetini eng ko‘p tejamoqda! 👏";
+    $("fam-champion-text").innerHTML = "Bu oy <b class=\"user-text\">" + escape(champion.name) + "</b> eng kam (" + money(champion.spent) + ") xarajat qilib, oila byudjetini eng ko‘p tejamoqda! 👏";
   } else {
     champCard.classList.add("hidden");
   }
@@ -4365,9 +4671,9 @@ function renderFamilyDashboard(wallet) {
     var initials = (m.name || "OA").split(/\s+/).slice(0, 2).map(function(p) { return p.charAt(0).toUpperCase(); }).join("") || "OA";
     membersHtml += '<div class="admin-list-item" style="display:flex;align-items:center;justify-content:space-between;gap:12px">';
     membersHtml += '<div style="display:flex;align-items:center;gap:10px;min-width:0">';
-    membersHtml += '<div class="profile-avatar" style="width:38px;height:38px;font-size:14px;background:rgba(147,51,234,0.15);color:#9333ea;flex-shrink:0">' + escape(initials) + '</div>';
+    membersHtml += '<div class="profile-avatar" style="width:38px;height:38px;font-size:14px;background:var(--primary-soft);color:var(--primary);flex-shrink:0">' + escape(initials) + '</div>';
     membersHtml += '<div style="min-width:0">';
-    membersHtml += '<div style="font-weight:700;font-size:14px;display:flex;align-items:center;gap:6px">' + escape(m.name) + (isOwner ? ' <span class="status-chip" style="font-size:10px;padding:2px 6px">Boshliq</span>' : '') + (m.isChampion ? ' 🏆' : '') + '</div>';
+    membersHtml += '<div style="font-weight:700;font-size:14px;display:flex;align-items:center;gap:6px"><span class="user-text">' + escape(m.name) + '</span>' + (isOwner ? ' <span class="status-chip" style="font-size:10px;padding:2px 6px">Boshliq</span>' : '') + (m.isChampion ? ' 🏆' : '') + '</div>';
     membersHtml += '<div class="tx-meta">Ulush: ' + m.percentOfTotal + '% (' + m.percentOfBudget + '% byudjetdan)</div>';
     membersHtml += '</div></div>';
     membersHtml += '<div style="text-align:right;flex-shrink:0">';
@@ -4435,10 +4741,10 @@ async function copyFamilyCode() {
     navigator.clipboard.writeText(code).then(function() {
       toast("Taklif kodi nusxalandi: " + code, "success");
     }).catch(function() {
-      prompt("Taklif kodi:", code);
+      prompt(tr("Taklif kodi:"), code);
     });
   } else {
-    prompt("Taklif kodi:", code);
+    prompt(tr("Taklif kodi:"), code);
   }
 }
 
@@ -4457,7 +4763,7 @@ function shareFamilyInvite() {
 async function promptUpdateFamilyBudget() {
   if (!currentFamilyWallet) return;
   var current = currentFamilyWallet.budgetMonthly || 5000000;
-  var val = prompt("Yangi oylik byudjet limitini kiriting (so‘m):", current);
+  var val = prompt(tr("Yangi oylik byudjet limitini kiriting (so‘m):"), current);
   if (!val) return;
   var num = Number(val);
   if (!Number.isSafeInteger(num) || num <= 0) return toast("Noto‘g‘ri summa kiritildi.", "error");
@@ -4474,7 +4780,7 @@ async function promptUpdateFamilyBudget() {
 }
 
 async function leaveFamilyWallet() {
-  if (!confirm("Haqiqatan ham ushbu oilaviy hamyondan chiqmoqchimisiz?")) return;
+  if (!confirm(tr("Haqiqatan ham ushbu oilaviy hamyondan chiqmoqchimisiz?"))) return;
   try {
     await apiRequest("/api/family/leave", { method: "POST", body: "{}" });
     toast("Oilaviy hamyondan chiqildi.", "success");
@@ -4625,7 +4931,7 @@ async function toggleDebtStatus(debtId) {
 }
 
 async function deleteDebt(debtId) {
-  if (!confirm("Ushbu qarzni o‘chirishni xohlaysizmi?")) return;
+  if (!confirm(tr("Ushbu qarzni o‘chirishni xohlaysizmi?"))) return;
   userDebts = userDebts.filter(function(x) { return x.id !== debtId; });
   saveLocalDebts(userDebts);
   renderDebts();
@@ -4705,7 +5011,7 @@ function renderDebts() {
     var isLent = d.type === "lent";
     var isCredit = d.type === "credit";
     var typeBadge = isLent ? (t ? t.debtsTypeLent : "🟢 Berdim") : (isCredit ? (t ? t.debtsTypeCredit : "🏦 Kredit") : (t ? t.debtsTypeBorrowed : "🔴 Oldim"));
-    var badgeColor = isLent ? "var(--success)" : (isCredit ? "#0284c7" : "var(--danger)");
+    var badgeColor = isLent ? "var(--success)" : (isCredit ? "var(--info)" : "var(--danger)");
     var isOverdue = false;
     if (d.dueDate && !isPaid) {
       var due = new Date(d.dueDate);
@@ -4716,11 +5022,11 @@ function renderDebts() {
     html += '<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px">';
     html += '<div>';
     html += '<div style="display:flex;align-items:center;gap:6px">';
-    html += '<b style="font-size:15px">' + escape(d.person) + '</b>';
+    html += '<b class="user-text" style="font-size:15px">' + escape(d.person) + '</b>';
     html += '<span style="font-size:11px;font-weight:700;padding:2px 6px;border-radius:6px;background:var(--surface-2);color:' + badgeColor + '">' + typeBadge + '</span>';
     html += '</div>';
     if (d.note) {
-      html += '<div style="font-size:12px;color:var(--text-2);margin-top:2px">' + escape(d.note) + '</div>';
+      html += '<div class="user-text" style="font-size:12px;color:var(--text-2);margin-top:2px">' + escape(d.note) + '</div>';
     }
     html += '</div>';
     html += '<div style="text-align:right">';
