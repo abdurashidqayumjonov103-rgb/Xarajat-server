@@ -109,7 +109,7 @@ body {
 .tx-meta { font-size: 12px; color: var(--text-2); margin-top: 2px; }
 .tx-amount { font-size: 14px; font-weight: 700; white-space: nowrap; }
 .tx-amount.income { color: var(--success); }
-.tx-delete { width: 32px; height: 32px; border-radius: 8px; border: none; background: transparent; color: var(--text-3); cursor: pointer; display: flex; align-items: center; justify-content: center; }
+.tx-delete { width: 32px; height: 32px; border-radius: 8px; border: none; background: transparent; color: var(--text-2); cursor: pointer; display: flex; align-items: center; justify-content: center; }
 .empty { text-align: center; padding: 40px 20px; display: flex; flex-direction: column; align-items: center; gap: 8px; }
 .empty-icon { width: 56px; height: 56px; border-radius: 16px; background: var(--surface-2); display: flex; align-items: center; justify-content: center; font-size: 26px; margin-bottom: 4px; }
 .empty-title { font-size: 14px; font-weight: 600; }
@@ -275,6 +275,17 @@ body:not(.dark) .pro-status strong, body:not(.dark) .pro-plan-price { color: #8A
 body:not(.dark) .pill.active { color: #fff; }
 .ai-bubble.user { color: #062114; }
 body:not(.dark) .ai-bubble.user { color: #fff; }
+.skeleton { border-radius: 10px; background: linear-gradient(90deg, var(--surface-2) 25%, var(--surface-3) 50%, var(--surface-2) 75%) 0 0 / 200% 100%; animation: skeleton-move 1.3s linear infinite; }
+.skeleton-line { height: 12px; margin: 5px 0; }
+.skeleton-icon { flex-shrink: 0; width: 40px; height: 40px; border-radius: 12px; }
+.skeleton-block { height: 72px; margin-bottom: 12px; border-radius: 14px; }
+@keyframes skeleton-move { from { background-position: 200% 0; } to { background-position: 0 0; } }
+.syncing #balans, .syncing .hero-stat-value { color: transparent; border-radius: 8px; background: rgba(255, 255, 255, .14); }
+.syncing #balans { display: inline-block; min-width: 150px; }
+.syncing .hero-stat-value { width: 84px; }
+#balans, .hero-stat-value { font-variant-numeric: tabular-nums; }
+.nav-btn, .pill, .chip-btn, .page-back, .section-action { transition: transform .12s ease, background-color .15s ease, color .15s ease; }
+.nav-btn:active, .pill:active, .chip-btn:active, .page-back:active, .section-action:active { transform: scale(.95); }
 .day-head { display: flex; justify-content: space-between; padding: 4px 6px 7px; color: var(--text-2); font-size: 12px; font-weight: 700; }
 .day-list { margin-bottom: 14px; padding: 0 12px; border: 1px solid var(--border); border-radius: 18px; background: var(--surface); }
 body .day-list .tx-row { padding: 11px 0; border: 0; border-radius: 0; background: none; box-shadow: none; backdrop-filter: none; }
@@ -786,7 +797,7 @@ body.sheet-open .toast { bottom: auto; top: calc(16px + env(safe-area-inset-top)
     <div class="pro-status" id="pro-status" aria-live="polite">Obuna holati yuklanmoqda…</div>
     <div class="section" style="margin-top:20px">
       <div class="section-header"><div><div class="section-title">PRO tarifini tanlang</div><div class="tx-meta">To‘lov administrator tekshiruvi bilan tasdiqlanadi</div></div></div>
-      <div class="pro-plans" id="pro-plans"><div class="card pro-muted">Tariflar yuklanmoqda…</div></div>
+      <div class="pro-plans" id="pro-plans"><div class="card"><div class="pro-muted" style="margin-bottom:12px">Tariflar yuklanmoqda…</div><div class="skeleton skeleton-block" aria-hidden="true"></div><div class="skeleton skeleton-line" style="width:60%" aria-hidden="true"></div></div></div>
     </div>
     <section class="card hidden" id="payment-flow">
       <div class="section-header"><div><div class="section-title">To‘lovni yakunlash</div><div class="tx-meta" id="payment-plan-summary">Tarif ma’lumoti</div></div><span class="status-chip">QO‘LDA TASDIQLANADI</span></div>
@@ -899,9 +910,11 @@ body.sheet-open .toast { bottom: auto; top: calc(16px + env(safe-area-inset-top)
     <!-- Main Container -->
     <div id="family-content">
       <!-- Loading State -->
-      <div id="family-loading" class="card" style="text-align:center;padding:32px 16px">
-        <div class="receipt-spinner" style="margin:0 auto 12px;width:28px;height:28px"></div>
-        <div class="tx-meta">Oilaviy hamyon yuklanmoqda…</div>
+      <div id="family-loading" class="card">
+        <div class="tx-meta" style="margin-bottom:14px">Oilaviy hamyon yuklanmoqda…</div>
+        <div class="skeleton skeleton-block" aria-hidden="true"></div>
+        <div class="skeleton skeleton-line" style="width:70%" aria-hidden="true"></div>
+        <div class="skeleton skeleton-line" style="width:45%" aria-hidden="true"></div>
       </div>
 
       <!-- No Family Group yet (Create or Join) -->
@@ -2391,6 +2404,8 @@ if (!apiBaseUrl && window.location && /^https?:$/.test(window.location.protocol)
   apiBaseUrl = window.location.origin;
 }
 var accountSyncState = "guest";
+// True from startup until the server data arrives, fails or takes too long.
+var accountDataPending = false;
 var KAT_EXPENSE = [{v:"Oziq-ovqat",e:"🍔"},{v:"Transport",e:"🚕"},{v:"Uy-joy",e:"🏠"},{v:"Kiyim",e:"👕"},{v:"Sog'liq",e:"💊"},{v:"Ko'ngilochar",e:"🎉"},{v:"Boshqa",e:"📦"}];
 var KAT_INCOME = [{v:"Ish haqi",e:"💰"},{v:"Biznes",e:"💼"},{v:"Sovg'a",e:"🎁"},{v:"Qo'shimcha",e:"➕"},{v:"Boshqa kirim",e:"📥"}];
 
@@ -2527,7 +2542,78 @@ async function apiRequest(path, options) {
   if (data === null) throw new Error("Xizmatdan javob olinmadi. Birozdan so‘ng qayta urinib ko‘ring.");
   return data;
 }
+/* motion:start */
+var COUNT_MS = 600;
+function countAllowed(el) {
+  return splashHidden && !document.hidden && el.offsetParent !== null &&
+    !(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+}
+// Moves the number in el to value. render(number) gives the text to show.
+function countTo(el, value, render) {
+  var state = el._count || (el._count = { shown: 0, target: 0, run: 0 });
+  state.render = render;
+  if (state.active && state.target === value) return;
+  state.target = value;
+  state.run++;
+  state.active = false;
+  clearTimeout(state.timer);
+  if (state.shown === value || !countAllowed(el)) {
+    state.shown = value;
+    el.textContent = render(value);
+    return;
+  }
+  var run = state.run, from = state.shown, start = null;
+  function finish() {
+    if (run !== state.run) return;
+    state.run++;
+    state.active = false;
+    clearTimeout(state.timer);
+    state.shown = value;
+    el.textContent = state.render(value);
+  }
+  function step(now) {
+    if (run !== state.run) return;
+    if (start === null) start = now;
+    var part = Math.min(1, (now - start) / COUNT_MS);
+    if (part === 1) return finish();
+    state.shown = Math.round(from + (value - from) * (1 - Math.pow(1 - part, 3)));
+    el.textContent = state.render(state.shown);
+    requestAnimationFrame(step);
+  }
+  state.active = true;
+  // Frames stop while the app is in the background; the timer still lands the value.
+  state.timer = setTimeout(finish, COUNT_MS + 400);
+  requestAnimationFrame(step);
+}
+function replayCount(el) {
+  var state = el._count;
+  if (!state || state.active || !state.target) return;
+  state.shown = 0;
+  countTo(el, state.target, state.render);
+}
+function haptic(kind) {
+  try {
+    var app = window.Telegram && window.Telegram.WebApp;
+    if (!app || !app.HapticFeedback || !app.isVersionAtLeast || !app.isVersionAtLeast("6.1")) return;
+    if (kind === "selection") app.HapticFeedback.selectionChanged();
+    else if (kind === "success" || kind === "error") app.HapticFeedback.notificationOccurred(kind);
+    else app.HapticFeedback.impactOccurred(kind);
+  } catch (error) { /* vibration is optional */ }
+}
+/* motion:end */
+document.addEventListener("click", function(event) {
+  var button = event.target.closest && event.target.closest("button");
+  if (!button || button.disabled) return;
+  haptic(button.matches(".nav-btn, .pill, .chip-btn, #seg-expense, #seg-income") ? "selection" : "light");
+}, true);
+function skeletonRows(count) {
+  var row = '<div class="tx-row" aria-hidden="true"><div class="skeleton skeleton-icon"></div><div class="tx-info">' +
+    '<div class="skeleton skeleton-line" style="width:55%"></div><div class="skeleton skeleton-line" style="width:32%"></div></div>' +
+    '<div class="skeleton skeleton-line" style="width:64px"></div></div>';
+  return new Array(count + 1).join(row);
+}
 function toast(text, type) {
+  if (type === "success" || type === "error") haptic(type);
   var el = $("toast");
   el.textContent = friendlyErrorMessage(text);
   el.className = "toast show " + (type || "");
@@ -3653,9 +3739,11 @@ function yangila() {
     else expense += list[i].summa;
   }
   
-  $("balans").textContent = fmt(income - expense);
-  $("kirim-oy").textContent = "+" + fmt(income);
-  $("xarajat-oy").textContent = "−" + fmt(expense);
+  var loading = accountDataPending && !list.length;
+  document.body.classList.toggle("syncing", loading);
+  countTo($("balans"), income - expense, function(n) { return fmt(n).replace("-", "−"); });
+  countTo($("kirim-oy"), income, function(n) { return "+" + fmt(n); });
+  countTo($("xarajat-oy"), expense, function(n) { return "−" + fmt(n); });
 
   var filtered = list; 
   if(currentFilter !== "all") filtered = list.filter(function(x){return x.type === currentFilter});
@@ -3664,8 +3752,8 @@ function yangila() {
   $("ops-count").textContent = filtered.length + (t ? t.itemsCount : " ta");
   var r = $("royxat");
   
-  r.innerHTML = filtered.length ? dayGroupsHtml(filtered, 0, true) : emptyOpsHtml(t);
-  $("home-ops").innerHTML = list.length ? dayGroupsHtml(list, 8, false) : emptyOpsHtml(t);
+  r.innerHTML = filtered.length ? dayGroupsHtml(filtered, 0, true) : loading ? skeletonRows(5) : emptyOpsHtml(t);
+  $("home-ops").innerHTML = list.length ? dayGroupsHtml(list, 8, false) : loading ? skeletonRows(4) : emptyOpsHtml(t);
   $("home-ops-all").classList.toggle("hidden", !list.length);
   renderUmumiy(list);
   renderStats();
@@ -5114,6 +5202,7 @@ var splashHidden = false;
 function hideAppSplash() {
   if (splashHidden) return;
   splashHidden = true;
+  ["balans", "kirim-oy", "xarajat-oy"].forEach(function(id) { replayCount($(id)); });
   var el = document.getElementById("app-splash");
   if (!el) return;
   el.classList.add("hide");
@@ -5157,6 +5246,12 @@ window.onload = function() {
   applyLanguage(initialLang);
 
   if (telegramInitData()) {
+    accountDataPending = true;
+    setTimeout(function() {
+      if (!accountDataPending) return;
+      accountDataPending = false;
+      yangila();
+    }, 20000);
     setAccountSyncStatus("loading", "Telegram hisobingiz va serverdagi moliyaviy ma’lumotlar sinxronlanmoqda…");
   } else {
     setAccountSyncStatus("guest", "");
@@ -5233,6 +5328,7 @@ window.onload = function() {
         try { await loadCategories(8000); }
         catch (categoryError) { console.warn("Kategoriyalar vaqtincha yuklanmadi:", categoryError); }
         await syncTransactions(10000);
+        accountDataPending = false;
         setAccountSyncStatus("ready", "");
         renderProfile();
         yangila();
@@ -5254,6 +5350,7 @@ window.onload = function() {
             expiresAt: fallbackExpiry
           });
         }
+        accountDataPending = false;
         setAccountSyncStatus("ready", "");
         renderProfile();
         yangila();
@@ -5268,6 +5365,7 @@ window.onload = function() {
     if (loader) loader.style.display = "none";
   })().catch(function(error) {
     console.error("Ilovani boshlash xatosi:", error);
+    accountDataPending = false;
     setAccountSyncStatus("ready", "");
     yangila();
     hideLoader();
