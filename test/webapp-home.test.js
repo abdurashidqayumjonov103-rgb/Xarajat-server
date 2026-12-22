@@ -60,3 +60,18 @@ test('the converter lists the official rates that used to be on the home page', 
   assert.match(modal, /id="conv-rates"/);
   assert.match(between('function calcConverter()', '\n}\n'), /renderRates\(\)/);
 });
+
+test('placeholder rates are never listed as official ones', () => {
+  const box = {};
+  const context = { $: () => box, fmt: String, liveCurrencyRates: { USD: { rate: 12850, diff: 0 } }, ratesLoaded: false };
+  vm.runInNewContext(between('function renderRates()', '\n}\n') + '\n}', context);
+  context.renderRates();
+  assert.ok(!box.innerHTML.includes('12850'));
+  context.ratesLoaded = true;
+  context.renderRates();
+  assert.ok(box.innerHTML.includes('12850'));
+});
+
+test('dialog cards have a solid background in both themes', () => {
+  assert.equal((html.match(/--card: #/g) || []).length, 2);
+});

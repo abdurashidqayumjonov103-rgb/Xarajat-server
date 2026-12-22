@@ -184,6 +184,7 @@ body.dark .bottom-nav { background: rgba(17,24,39,0.88); }
 
 :root, body.dark {
   color-scheme: dark;
+  --card: #101C2A;
   --bg: #080F19; --surface: rgba(16, 28, 42, .94); --surface-2: #132337; --surface-3: #24364A;
   --text: #F1F7F3; --text-2: #A2B2C1; --text-3: #718398;
   --border: rgba(159, 182, 203, .14); --border-2: rgba(159, 182, 203, .24);
@@ -197,6 +198,7 @@ body.dark .bottom-nav { background: rgba(17,24,39,0.88); }
 }
 body:not(.dark) {
   color-scheme: light;
+  --card: #FFFFFF;
   --bg: #F3F8F5; --surface: #FFFFFF; --surface-2: #ECF4EF; --surface-3: #DBE9E0;
   --text: #10251B; --text-2: #5B7466; --text-3: #81988A;
   --border: #DCE9E0; --border-2: #C6D9CC;
@@ -1910,6 +1912,7 @@ async function loadCurrencyRates() {
     var data = await apiRequest("/api/currency/rates");
     if (data && data.rates) {
       liveCurrencyRates = data.rates;
+      ratesLoaded = true;
       updateCurrencyPreview();
       calcConverter();
     }
@@ -1932,6 +1935,7 @@ async function loadCurrencyRates() {
           }
           if (Object.keys(map).length > 0) {
             liveCurrencyRates = map;
+            ratesLoaded = true;
             updateCurrencyPreview();
             calcConverter();
           }
@@ -1967,9 +1971,10 @@ function getRateToUzs(ccy) {
   return (liveCurrencyRates && liveCurrencyRates[ccy] && Number(liveCurrencyRates[ccy].rate)) || 1;
 }
 
+var ratesLoaded = false; // liveCurrencyRates holds placeholders until then
 function renderRates() {
   $("conv-rates").innerHTML = ["USD", "EUR", "RUB", "KZT"].map(function(code) {
-    var item = liveCurrencyRates && liveCurrencyRates[code];
+    var item = ratesLoaded && liveCurrencyRates[code];
     var arrow = item && item.diff ? (item.diff > 0 ? " ▲" : " ▼") : "";
     return '<div><span>' + code + '</span><b>' + (item ? fmt(item.rate) + arrow : "…") + '</b></div>';
   }).join("");
@@ -3447,7 +3452,7 @@ function renderHeroBudget(spent, limit) {
   $("hero-budget-value").textContent = limit ? fmt(spent) + " / " + fmt(limit) : t.budgetSet;
   $("hero-budget-track").classList.toggle("hidden", !limit);
   $("hero-budget-fill").style.width = (limit ? Math.min(100, spent / limit * 100) : 0) + "%";
-  $("hero-budget-fill").classList.toggle("over", spent > limit);
+  $("hero-budget-fill").classList.toggle("over", spent >= limit);
 }
 
 function renderBudgetSummary(list) {
