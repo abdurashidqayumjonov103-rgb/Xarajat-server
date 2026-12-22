@@ -24,3 +24,16 @@ test('PRO moves into the profile list and the menu follows the light theme', () 
   assert.equal(i18nValues('settingsPro').length, 3);
   assert.match(html, /body:not\(\.dark\) \.bottom-nav\s*\{[^}]*background/);
 });
+
+test('the add form lives in a bottom sheet opened by the floating button', () => {
+  const sheet = section('<div class="sheet hidden" id="add-sheet"', '<!-- /add-sheet -->');
+  for (const id of ['nomi', 'summa', 'tx-currency', 'kategoriya', 'btn-save', 'seg-expense', 'seg-income', 'category-chips']) {
+    assert.ok(sheet.includes('id="' + id + '"'), id + ' is missing from the sheet');
+    assert.equal(html.split('id="' + id + '"').length, 2, id + ' must exist once');
+  }
+  assert.match(html, /id="fab-add"/);
+  for (const name of ['openAddSheet', 'closeAddSheet', 'renderCategoryChips']) {
+    assert.match(html, new RegExp('function ' + name + '\\('));
+  }
+  for (const key of ['addButton', 'scanReceipt', 'voiceAdd']) assert.equal(i18nValues(key).length, 3, key);
+});

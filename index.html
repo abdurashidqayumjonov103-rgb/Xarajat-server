@@ -260,6 +260,35 @@ body:not(.dark) .bottom-nav { background: rgba(255, 255, 255, .92); }
 .admin-toolbar, .payment-actions { display: flex; gap: 8px; }
 .admin-toolbar > *, .payment-actions > * { flex: 1; }
 .receipt-image { display: block; width: 100%; max-height: 300px; margin: 10px 0; object-fit: contain; border-radius: 10px; background: #050B08; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.fab { position: fixed; right: max(18px, calc(50% - 540px)); bottom: calc(86px + env(safe-area-inset-bottom)); height: 56px; padding: 0 22px 0 18px; border: 0; border-radius: 20px; background: linear-gradient(140deg, #3EE6A0, #16B877); color: #062114; display: flex; align-items: center; gap: 8px; font: inherit; font-size: 16px; font-weight: 800; box-shadow: 0 12px 28px rgba(22, 184, 119, .38); cursor: pointer; z-index: 60; }
+.fab:active { transform: scale(.96); }
+.fab svg { width: 24px; height: 24px; stroke: currentColor; stroke-width: 2.6; fill: none; stroke-linecap: round; }
+.sheet { position: fixed; inset: 0; z-index: 150; display: flex; align-items: flex-end; justify-content: center; background: rgba(2, 6, 12, .62); }
+.sheet-panel { width: 100%; max-width: 520px; max-height: 92vh; max-height: 92dvh; overflow-y: auto; overscroll-behavior: contain; padding: 0 18px calc(20px + env(safe-area-inset-bottom)); border-radius: 28px 28px 0 0; border-top: 1px solid var(--border-2); background: #0E1A28; animation: sheet-up .28s cubic-bezier(.2, .8, .2, 1); }
+.sheet-panel:focus { outline: none; }
+body:not(.dark) .sheet-panel { background: #fff; }
+body.sheet-open { overflow: hidden; }
+@keyframes sheet-up { from { transform: translateY(100%); } }
+.sheet-grab { padding: 10px 0 14px; cursor: pointer; }
+.sheet-grab::before { content: ""; display: block; width: 40px; height: 5px; margin: 0 auto; border-radius: 3px; background: var(--border-2); }
+.segment { display: flex; padding: 4px; border-radius: 14px; background: var(--surface-2); }
+.segment button { flex: 1; padding: 11px; border: 0; border-radius: 11px; background: transparent; color: var(--text-2); font: inherit; font-size: 15px; font-weight: 700; cursor: pointer; }
+.segment #seg-expense.active { background: #FF7181; color: #2A0509; }
+.segment #seg-income.active { background: #38D99A; color: #062114; }
+.sheet-amount { width: 100%; margin-top: 14px; padding: 4px 0; border: 0; background: transparent; color: var(--text); font: inherit; font-size: 44px; font-weight: 800; letter-spacing: -.02em; text-align: center; -moz-appearance: textfield; appearance: textfield; }
+.sheet-amount:focus { outline: none; }
+.sheet-amount::placeholder { color: var(--text-3); }
+.sheet-amount::-webkit-inner-spin-button, .sheet-amount::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+.sheet-currency { margin-bottom: 14px; text-align: center; }
+.sheet-currency select { padding: 7px 12px; border: 0; border-radius: 10px; background: var(--surface-2); color: var(--text-2); font: inherit; font-size: 13px; font-weight: 700; }
+#currency-convert-preview { margin-top: 6px; color: var(--primary); font-size: 12px; font-weight: 600; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 16px; }
+.chip-btn { padding: 10px 12px; border: 1.5px solid transparent; border-radius: 12px; background: var(--surface-2); color: var(--text); font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; }
+.chip-btn.active { border-color: var(--primary); background: var(--primary-soft); color: var(--primary); }
+.sheet-alt { display: flex; gap: 10px; margin-top: 12px; }
+.sheet-alt button { flex: 1; min-width: 0; min-height: 48px; padding: 8px 10px; border: 0; border-radius: 14px; background: var(--surface-2); color: var(--text); display: flex; align-items: center; justify-content: center; gap: 8px; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; }
+.sheet-alt svg { flex-shrink: 0; width: 20px; height: 20px; stroke: currentColor; stroke-width: 2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
 .settings-actions { display: grid; gap: 0; padding-bottom: 6px; }
 .settings-actions .section-title { margin-bottom: 6px; }
 .settings-link { display: flex; align-items: center; gap: 14px; width: 100%; padding: 13px 2px; background: none; border: 0; border-bottom: 1px solid var(--border); color: var(--text); font: inherit; font-size: 15px; font-weight: 600; text-align: left; cursor: pointer; transition: opacity 150ms; }
@@ -276,11 +305,6 @@ body:not(.dark) .bottom-nav { background: rgba(255, 255, 255, .92); }
 .empty { color: var(--text-2); }
 @media (min-width: 760px) {
   body { padding-bottom: calc(140px + env(safe-area-inset-bottom)); }
-  #page-home .container { display: grid; grid-template-columns: 1.3fr 1fr; gap: 0 18px; }
-  #page-home .hero, #page-home .quick-grid, #page-home .dashboard-grid { grid-column: 1 / -1; }
-  #page-home .section:nth-of-type(3) { grid-column: 1; grid-row: 4 / span 2; align-self: start; }
-  #page-home .filter-bar { grid-column: 2; margin-top: 3px; }
-  #page-home .section:last-child { grid-column: 2; }
   #page-home .quick-grid { gap: 12px; margin: 0 0 18px; }
   #page-home .quick-btn { padding: 18px 10px; }
   .pro-plans { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -569,8 +593,8 @@ body:not(.dark) .bottom-nav { background: rgba(255, 255, 255, .92); }
       </article>
     </section>
     <div class="quick-grid" data-account-data>
-      <button class="quick-btn" onclick="quickAdd('expense')"><div class="quick-btn-icon" style="background:var(--danger-soft);color:var(--danger)"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></div><span class="quick-btn-label">Xarajat</span></button>
-      <button class="quick-btn" onclick="quickAdd('income')"><div class="quick-btn-icon" style="background:var(--success-soft);color:var(--success)"><svg viewBox="0 0 24 24"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg></div><span class="quick-btn-label">Kirim</span></button>
+      <button class="quick-btn" onclick="openAddSheet('expense')"><div class="quick-btn-icon" style="background:var(--danger-soft);color:var(--danger)"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></div><span class="quick-btn-label">Xarajat</span></button>
+      <button class="quick-btn" onclick="openAddSheet('income')"><div class="quick-btn-icon" style="background:var(--success-soft);color:var(--success)"><svg viewBox="0 0 24 24"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg></div><span class="quick-btn-label">Kirim</span></button>
       <button class="quick-btn" onclick="sahifa('chek')"><div class="quick-btn-icon" style="background:var(--primary-soft);color:var(--primary)"><svg viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></div><span class="quick-btn-label">Skaner</span></button>
       <button class="quick-btn" onclick="sahifa('family')"><div class="quick-btn-icon" style="background:#f3e8ff;color:#9333ea"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div><span class="quick-btn-label">Oila</span></button>
       <button class="quick-btn" onclick="sahifa('ai')"><div class="quick-btn-icon" style="background:var(--warning-soft);color:var(--warning)"><svg viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></div><span class="quick-btn-label">AI</span></button>
@@ -587,28 +611,6 @@ body:not(.dark) .bottom-nav { background: rgba(255, 255, 255, .92); }
         <span>🇪🇺 EUR: <b id="ticker-eur">...</b></span>
         <span>🇷🇺 RUB: <b id="ticker-rub">...</b></span>
         <span>🇰🇿 KZT: <b id="ticker-kzt">...</b></span>
-      </div>
-    </div>
-    <div class="section" data-account-data>
-      <div class="section-header"><div class="section-title" id="form-title">Yangi xarajat</div><button class="section-action" onclick="toggleFormType()" id="form-type-btn">+ Kirim</button></div>
-      <div class="card">
-        <div class="form-group"><label class="form-label" id="label-nomi">Nomi</label><input id="nomi" class="input" placeholder="Masalan: Non" autocomplete="off" /></div>
-        <div class="form-group">
-          <label class="form-label" id="label-summa">Summa</label>
-          <div style="display:flex;gap:8px;align-items:center">
-            <input id="summa" class="input num" style="flex:1" type="number" inputmode="numeric" placeholder="0" autocomplete="off" oninput="updateCurrencyPreview()" />
-            <select id="tx-currency" class="select" style="width:105px;font-weight:700" onchange="onCurrencyChange()">
-              <option value="UZS" selected>UZS</option>
-              <option value="USD">USD 💵</option>
-              <option value="RUB">RUB ₽</option>
-              <option value="EUR">EUR €</option>
-              <option value="KZT">KZT ₸</option>
-            </select>
-          </div>
-          <div id="currency-convert-preview" style="font-size:12px;color:var(--primary);font-weight:600;margin-top:6px;display:none"></div>
-        </div>
-        <div class="form-group"><label class="form-label">Kategoriya</label><select id="kategoriya" class="select"></select></div>
-        <button class="btn" id="btn-save" onclick="qosh()">Saqlash</button>
       </div>
     </div>
     <div class="filter-bar" data-account-data>
@@ -1190,6 +1192,40 @@ body:not(.dark) .bottom-nav { background: rgba(255, 255, 255, .92); }
   </div>
 </div>
 
+<button class="fab" id="fab-add" type="button" onclick="openAddSheet()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span id="fab-add-label">Qo‘shish</span></button>
+
+<div class="sheet hidden" id="add-sheet" onclick="if(event.target===this)closeAddSheet()">
+  <div class="sheet-panel" id="add-sheet-panel" role="dialog" aria-modal="true" aria-labelledby="fab-add-label" tabindex="-1">
+    <div class="sheet-grab" onclick="closeAddSheet()"></div>
+    <div class="segment">
+      <button type="button" id="seg-expense" class="active" onclick="setType('expense')">Xarajat</button>
+      <button type="button" id="seg-income" onclick="setType('income')">Kirim</button>
+    </div>
+    <label class="sr-only" id="label-summa" for="summa">Summa</label>
+    <input id="summa" class="sheet-amount" type="number" inputmode="numeric" placeholder="0" autocomplete="off" oninput="updateCurrencyPreview()" />
+    <div class="sheet-currency">
+      <select id="tx-currency" aria-label="Valyuta" onchange="onCurrencyChange()">
+              <option value="UZS" selected>UZS</option>
+              <option value="USD">USD 💵</option>
+              <option value="RUB">RUB ₽</option>
+              <option value="EUR">EUR €</option>
+              <option value="KZT">KZT ₸</option>
+      </select>
+      <div id="currency-convert-preview" style="display:none"></div>
+    </div>
+    <label class="sr-only" id="label-nomi" for="nomi">Nomi</label>
+    <input id="nomi" class="input" placeholder="Masalan: Non" autocomplete="off" />
+    <select id="kategoriya" class="hidden" aria-hidden="true" tabindex="-1"></select>
+    <div class="chips" id="category-chips" role="group" aria-label="Kategoriya"></div>
+    <button class="btn" id="btn-save" type="button" onclick="qosh()">Saqlash</button>
+    <div class="sheet-alt">
+      <button type="button" onclick="sahifa('chek')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg><span id="sheet-scan-label">Chekni skanerlash</span></button>
+      <button type="button" onclick="addByVoice()"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4"/></svg><span id="sheet-voice-label">Ovoz bilan</span></button>
+    </div>
+  </div>
+</div>
+<!-- /add-sheet -->
+
 <nav class="bottom-nav">
   <div class="nav-list">
     <button class="nav-btn active" data-page="home" onclick="sahifa('home')"><svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>Bosh</button>
@@ -1217,6 +1253,9 @@ var I18N = {
     navBudjet: "Budjet",
     navAi: "AI",
     navStat: "Hisobot",
+    addButton: "Qo‘shish",
+    scanReceipt: "Chekni skanerlash",
+    voiceAdd: "Ovoz bilan",
     navSettings: "Profil",
     settingsPro: "PRO obuna",
     greetingMorning: "Xayrli tong",
@@ -1362,6 +1401,9 @@ var I18N = {
     navBudjet: "Бюджет",
     navAi: "ИИ",
     navStat: "Отчёты",
+    addButton: "Добавить",
+    scanReceipt: "Сканировать чек",
+    voiceAdd: "Голосом",
     navSettings: "Профиль",
     settingsPro: "PRO подписка",
     greetingMorning: "Доброе утро",
@@ -1507,6 +1549,9 @@ var I18N = {
     navBudjet: "Budget",
     navAi: "AI",
     navStat: "Reports",
+    addButton: "Add",
+    scanReceipt: "Scan receipt",
+    voiceAdd: "By voice",
     navSettings: "Profile",
     settingsPro: "PRO plan",
     greetingMorning: "Good morning",
@@ -1719,14 +1764,13 @@ function applyLanguage(lang) {
     qLabels[4].textContent = t.navAi;
   }
 
-  var formLabels = document.querySelectorAll("#page-home .form-group .form-label");
-  if (formLabels.length >= 3) {
-    formLabels[0].textContent = currentType === "expense" ? t.nameLabel : t.sourceLabel;
-    formLabels[1].textContent = t.amountLabel;
-    formLabels[2].textContent = t.catLabel;
-  }
-  var btnSaveHome = $("btn-save");
-  if (btnSaveHome) btnSaveHome.textContent = currentType === "expense" ? t.saveExpense : t.saveIncome;
+  $("fab-add-label").textContent = t.addButton;
+  $("sheet-scan-label").textContent = t.scanReceipt;
+  $("sheet-voice-label").textContent = t.voiceAdd;
+  $("seg-expense").textContent = t.expense;
+  $("seg-income").textContent = t.income;
+  $("label-summa").textContent = t.amountLabel;
+  $("category-chips").setAttribute("aria-label", t.catLabel);
 
   var filterPills = document.querySelectorAll(".filter-bar .pill");
   if (filterPills.length >= 3) {
@@ -1736,7 +1780,7 @@ function applyLanguage(lang) {
   }
 
   var opsHeaders = document.querySelectorAll("#page-home .section .section-title");
-  if (opsHeaders.length >= 2) opsHeaders[opsHeaders.length - 1].textContent = t.opsTitle;
+  if (opsHeaders.length) opsHeaders[opsHeaders.length - 1].textContent = t.opsTitle;
 
   var chekHeading = document.querySelector("#page-chek h1");
   if (chekHeading) chekHeading.textContent = t.scannerTitle;
@@ -2375,6 +2419,8 @@ async function requestReceiptImagePicker(event) {
 // 4. SAHIFALAR VA TEMA
 // ==========================================
 function sahifa(nom) {
+  closeAddSheet();
+  $("fab-add").classList.toggle("hidden", ["home", "stats", "budjet"].indexOf(nom) < 0);
   var pages = document.querySelectorAll(".page");
   for (var i = 0; i < pages.length; i++) pages[i].classList.add("hidden");
   var target = $("page-" + nom);
@@ -2417,15 +2463,11 @@ function setType(type) {
   currentType = type;
   var t = (typeof I18N !== "undefined" && I18N[currentLang]) ? I18N[currentLang] : (typeof I18N !== "undefined" ? I18N.uz : null);
   if (type === "expense") {
-    $("form-title").textContent = t ? t.newExpense : "Yangi xarajat";
-    $("form-type-btn").textContent = t ? "+ " + t.income : "+ Kirim";
     $("btn-save").textContent = t ? t.saveExpense : "Xarajat qo'shish";
     $("btn-save").className = "btn";
     $("label-nomi").textContent = t ? t.nameLabel : "Nomi";
     $("nomi").placeholder = t ? t.namePlaceholder : "Masalan: Non";
   } else {
-    $("form-title").textContent = t ? t.newIncome : "Yangi kirim";
-    $("form-type-btn").textContent = t ? "+ " + t.expense : "+ Xarajat";
     $("btn-save").textContent = t ? t.saveIncome : "Kirim qo'shish";
     $("btn-save").className = "btn btn-success";
     $("label-nomi").textContent = t ? t.sourceLabel : "Manba";
@@ -2440,12 +2482,51 @@ function setType(type) {
   for (var i = 0; i < list.length; i++) {
     html += '<option value="' + escape(list[i].v) + '">' + escape(list[i].e) + ' ' + escape(list[i].v) + '</option>';
   }
+  var chosen = $("kategoriya").value;
   $("kategoriya").innerHTML = html;
+  if (list.some(function(item) { return item.v === chosen; })) $("kategoriya").value = chosen;
+  $("seg-expense").classList.toggle("active", type === "expense");
+  $("seg-income").classList.toggle("active", type === "income");
+  renderCategoryChips();
   $("chek-kategoriya").innerHTML = html;
 }
 
-function toggleFormType() { setType(currentType === "expense" ? "income" : "expense"); }
-function quickAdd(type) { setType(type); window.scrollTo(0, 300); }
+function renderCategoryChips() {
+  var select = $("kategoriya"), box = $("category-chips");
+  box.textContent = "";
+  Array.prototype.forEach.call(select.options, function(option) {
+    var chip = document.createElement("button");
+    chip.type = "button";
+    chip.className = "chip-btn" + (option.selected ? " active" : "");
+    chip.setAttribute("aria-pressed", String(option.selected));
+    chip.textContent = option.textContent;
+    chip.onclick = function() { select.value = option.value; renderCategoryChips(); };
+    box.appendChild(chip);
+  });
+}
+
+function openAddSheet(type) {
+  setType(type || currentType);
+  $("add-sheet").classList.remove("hidden");
+  document.body.classList.add("sheet-open");
+  $("add-sheet-panel").scrollTop = 0;
+  $("add-sheet-panel").focus();
+}
+
+function closeAddSheet() {
+  $("add-sheet").classList.add("hidden");
+  document.body.classList.remove("sheet-open");
+}
+
+function addByVoice() {
+  sahifa("ai");
+  void aiToggleRecording();
+}
+
+document.addEventListener("keydown", function(event) {
+  if (event.key === "Escape") closeAddSheet();
+});
+
 function setFilter(f, btn) {
   currentFilter = f;
   var pills = document.querySelectorAll(".filter-bar .pill");
@@ -2478,6 +2559,7 @@ async function qosh() {
     return toast("Summa 1 dan 2 147 483 647 so‘m gacha bo‘lishi kerak.", "error");
   }
   var item = { id: Date.now(), nomi: nomi, summa: summa, kategoriya: kategoriya, type: currentType, sana: new Date().toISOString() };
+  $("btn-save").disabled = true;
   try {
     var saved = await persistTransaction(item);
     var list = getTx();
@@ -2486,10 +2568,13 @@ async function qosh() {
     $("nomi").value = ""; $("summa").value = "";
     if ($("currency-convert-preview")) { $("currency-convert-preview").style.display = "none"; $("currency-convert-preview").textContent = ""; }
     if ($("tx-currency")) $("tx-currency").value = "UZS";
+    closeAddSheet();
     yangila();
     toast(saved ? "Hisob serverga saqlandi" : "Qurilmada saqlandi", "success");
   } catch (error) {
     toast("Operatsiya saqlanmadi: " + error.message, "error");
+  } finally {
+    $("btn-save").disabled = false;
   }
 }
 
