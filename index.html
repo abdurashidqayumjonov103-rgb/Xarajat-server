@@ -1662,6 +1662,29 @@ var I18N = {
 /* phrases:start */
 // Uzbek text as written in the page -> [Russian, English]. Apostrophes are plain here.
 var PHRASES = {
+  "Mahsulot nomi": ["Название товара", "Item name"],
+  "Narxi": ["Цена", "Price"],
+  "Mahsulotni o'chirish": ["Удалить товар", "Remove item"],
+  "Mahsulotlar aniqlanmadi. Qo'lda kiriting yoki chekni qayta skanerlang.": ["Товары не распознаны. Введите вручную или отсканируйте чек ещё раз.", "No items found. Enter them by hand or scan the receipt again."],
+  "Chek ma'lumotlari AI orqali aniqlandi. Qiymatlarni tekshirib, tahrirlashingiz mumkin.": ["ИИ распознал чек. Проверьте данные, их можно исправить.", "The AI read the receipt. Check the values and edit them if needed."],
+  "Server AI javob bermadi. Chek brauzerda o'qilmoqda...": ["ИИ не ответил. Читаем чек на устройстве...", "The AI did not answer. Reading the receipt on this device..."],
+  "Matn yetarlicha aniq o'qilmadi. Rasmni tekshiring yoki ma'lumotlarni qo'lda kiriting.": ["Текст прочитан нечётко. Проверьте фото или введите данные вручную.", "The text was not clear enough. Check the photo or enter the details by hand."],
+  "Chek brauzerda o'qildi. Do'kon, mahsulot va summalarni saqlashdan oldin tekshiring.": ["Чек прочитан на устройстве. Перед сохранением проверьте магазин, товары и суммы.", "The receipt was read on this device. Check the store, items and amounts before saving."],
+  "Chekni avtomatik o'qib bo'lmadi. Do'kon va mahsulot ma'lumotlarini qo'lda kiriting.": ["Не удалось прочитать чек. Введите магазин и товары вручную.", "The receipt could not be read. Enter the store and items by hand."],
+  "Mahsulotlar saqlanmoqda…": ["Сохраняем товары…", "Saving items…"],
+  "Mahsulotlar hisobingizga alohida xarajat sifatida saqlandi.": ["Товары сохранены в аккаунте отдельными расходами.", "Items saved to your account as separate expenses."],
+  "Mahsulotlar qurilmaga alohida xarajat sifatida saqlandi.": ["Товары сохранены на устройстве отдельными расходами.", "Items saved on this device as separate expenses."],
+  "Chek saqlanmadi:": ["Чек не сохранён:", "Receipt not saved:"],
+  "Xabar 4000 belgidan oshmasin.": ["Сообщение должно быть не длиннее 4000 символов.", "The message must be 4000 characters or shorter."],
+  "Yuborilmoqda…": ["Отправляем…", "Sending…"],
+  "Chekni yuborish": ["Отправить чек", "Send the receipt"],
+  "So'rovni bajarib bo'lmadi. Ma'lumotlarni tekshirib, qayta urinib ko'ring.": ["Не удалось выполнить запрос. Проверьте данные и попробуйте ещё раз.", "The request failed. Check the details and try again."],
+  "So'rov vaqti tugadi.": ["Время ожидания истекло.", "The request timed out."],
+  "Xizmatdan javob olinmadi. Birozdan so'ng qayta urinib ko'ring.": ["Сервис не ответил. Попробуйте ещё раз чуть позже.", "The service did not respond. Please try again shortly."],
+  "Obuna holati noto'g'ri javob qaytardi.": ["Не удалось получить статус подписки.", "Could not read your plan status."],
+  "Tariflar mavjud emas.": ["Тарифы недоступны.", "No plans are available."],
+  "Yordam uchun bot administratoriga murojaat qiling.": ["За помощью обратитесь к администратору бота.", "Contact the bot administrator for help."],
+  "Oxirgi olti oy kirim va xarajat grafigi": ["График доходов и расходов за полгода", "Income and expenses over the last six months"],
   "Ochish →": ["Открыть →", "Open →"],
   "Administrator bilan bog'lanish": ["Связаться с администратором", "Contact the administrator"],
   "Chek ma'lumotlari": ["Данные чека", "Receipt details"],
@@ -1903,6 +1926,11 @@ var PHRASE_PATTERNS = [
   [/^Kirim ([\d\s]+)$/, ["Доход $1", "Income $1"]],
   [/^Xarajat ([\d\s]+)$/, ["Расход $1", "Expense $1"]],
   [/^(\d+) ta faol$/, ["активных: $1", "$1 active"]],
+  [/^Mahsulot nomi (\d+)$/, ["Название товара $1", "Item name $1"]],
+  [/^Mahsulot narxi (\d+)$/, ["Цена товара $1", "Item price $1"]],
+  [/^Chek matni o'qilmoqda\.\.\. (\d+%)$/, ["Читаем текст чека... $1", "Reading the receipt text... $1"]],
+  [/^(\d+) ta mahsulot saqlandi\. Qolganlarini qayta saqlashga urinib ko'ring\.$/, ["Сохранено товаров: $1. Попробуйте сохранить остальные ещё раз.", "Items saved: $1. Try saving the rest again."]],
+  [/^1 ta a'zo$/, ["участников: 1", "1 member"]],
   [/^(\d+) ta a'zo$/, ["участников: $1", "$1 members"]],
   [/^(\d+) oy$/, ["$1 мес.", "$1 mo"]],
   [/^(\d+) Oylik PRO$/, ["PRO на $1 мес.", "$1-month PRO"]],
@@ -1936,7 +1964,7 @@ function tr(text) {
   var out = trPhrase(parts[2], index);
   if (out === parts[2]) {
     // An icon or sign in front of the words, such as "+ " or an emoji.
-    var lead = /^([^\p{L}\p{N}«(]+)([\s\S]+)$/u.exec(parts[2]);
+    var lead = /^([^A-Za-z\u0400-\u04ff0-9«(]+)([\s\S]+)$/.exec(parts[2]);
     if (lead) out = lead[1] + trPhrase(lead[2], index);
   }
   return parts[1] + out + parts[3];
@@ -1957,22 +1985,24 @@ function trCached(owner, name, current) {
   trDone.set(owner, saved);
   return out;
 }
-function translateTree(root) {
-  var start = root.nodeType === 1 ? root : root.parentElement;
-  if (!start || start.closest(TR_SKIP)) return;
-  if (root.nodeType === 3) {
-    var text = trCached(root, "text", root.nodeValue);
-    if (text !== root.nodeValue) root.nodeValue = text;
+function translateNode(node) {
+  if (node.nodeType === 3) {
+    var text = trCached(node, "text", node.nodeValue);
+    if (text !== node.nodeValue) node.nodeValue = text;
     return;
   }
-  if (root.nodeType !== 1) return;
+  if (node.nodeType !== 1 || node.matches(TR_SKIP)) return;
   TR_ATTRS.forEach(function(name) {
-    var value = root.getAttribute(name);
+    var value = node.getAttribute(name);
     if (!value) return;
-    var out = trCached(root, name, value);
-    if (out !== value) root.setAttribute(name, out);
+    var out = trCached(node, name, value);
+    if (out !== value) node.setAttribute(name, out);
   });
-  Array.prototype.forEach.call(root.childNodes, translateTree);
+  for (var child = node.firstChild; child; child = child.nextSibling) translateNode(child);
+}
+// Ancestors are checked once here, then translateNode only looks downwards.
+function translateTree(root) {
+  if (root.parentElement && !root.parentElement.closest(TR_SKIP)) translateNode(root);
 }
 new MutationObserver(function(changes) {
   if (currentLang === "uz") return;
@@ -2181,6 +2211,8 @@ function applyLanguage(lang) {
   setType(currentType);
   yangila();
   if (typeof aiChat !== "undefined" && aiChat) renderChat();
+  if (proPlans && proPlans.length) renderProPlans();
+  if (currentFamilyWallet) renderFamilyDashboard(currentFamilyWallet);
   translateTree(document.body);
 }
 
@@ -2502,6 +2534,15 @@ function toast(text, type) {
   clearTimeout(el._t);
   el._t = setTimeout(function() { el.className = "toast"; }, 2500);
 }
+/* category-label:start */
+// Built-in categories may be translated; names people made up stay as typed.
+function isBuiltInCategory(name) {
+  return KAT_EXPENSE.concat(KAT_INCOME).some(function(item) { return item.v === name; });
+}
+function categoryHtml(name) {
+  return isBuiltInCategory(name) ? escape(name) : '<span class="user-text">' + escape(name) + '</span>';
+}
+/* category-label:end */
 function emojiOf(k) {
   for(var i=0;i<KAT_EXPENSE.length;i++) if(KAT_EXPENSE[i].v===k) return KAT_EXPENSE[i].e;
   for(var j=0;j<KAT_INCOME.length;j++) if(KAT_INCOME[j].v===k) return KAT_INCOME[j].e;
@@ -2754,7 +2795,7 @@ function fillCategorySelect(select, type) {
   }));
   var html = "";
   for (var i = 0; i < list.length; i++) {
-    html += '<option value="' + escape(list[i].v) + '">' + escape(list[i].e) + ' ' + escape(list[i].v) + '</option>';
+    html += '<option' + (isBuiltInCategory(list[i].v) ? '' : ' class="user-text"') + ' value="' + escape(list[i].v) + '">' + escape(list[i].e) + ' ' + escape(list[i].v) + '</option>';
   }
   var chosen = select.value;
   select.innerHTML = html;
@@ -2767,7 +2808,7 @@ function renderCategoryChips() {
   Array.prototype.forEach.call(select.options, function(option) {
     var chip = document.createElement("button");
     chip.type = "button";
-    chip.className = "chip-btn" + (option.selected ? " active" : "");
+    chip.className = "chip-btn" + (option.selected ? " active" : "") + (option.className ? " " + option.className : "");
     chip.setAttribute("aria-pressed", String(option.selected));
     chip.textContent = option.textContent;
     chip.onclick = function() { select.value = option.value; renderCategoryChips(); };
@@ -3693,7 +3734,7 @@ function renderDashboardInsights(list) {
     return categoryTotals[key];
   }).concat([1]));
   $("dashboard-categories").innerHTML = categories.length ? categories.map(function(key) {
-    return '<div class="category-line"><span>' + escape(key) + '</span><b>' + fmt(categoryTotals[key]) + '</b>' +
+    return '<div class="category-line"><span>' + categoryHtml(key) + '</span><b>' + fmt(categoryTotals[key]) + '</b>' +
       '<div class="category-track"><span style="width:' + Math.max(3, Math.round(categoryTotals[key] / categoryMax * 100)) + '%"></span></div></div>';
   }).join("") : '<div class="empty" style="padding:18px 8px"><div class="empty-title">Hozircha xarajat yo‘q</div><div class="empty-desc">Yozuvlar qo‘shilgach tahlil ko‘rinadi.</div></div>';
   $("dashboard-monthly").innerHTML =
@@ -3739,7 +3780,7 @@ function txRowHtml(x, canDelete) {
   var isInc = x.type === "income";
   return '<div class="tx-row">' +
     '<div class="tx-icon ' + (isInc ? 'income' : 'expense') + '">' + emojiOf(x.kategoriya) + '</div>' +
-    '<div class="tx-info"><div class="tx-name">' + escape(x.nomi) + '</div><div class="tx-meta">' + escape(x.kategoriya) + '</div></div>' +
+    '<div class="tx-info"><div class="tx-name">' + escape(x.nomi) + '</div><div class="tx-meta">' + categoryHtml(x.kategoriya) + '</div></div>' +
     '<div class="tx-amount ' + (isInc ? 'income' : '') + '">' + (isInc ? '+' : '−') + fmt(x.summa) + '</div>' +
     (canDelete ? '<button class="tx-delete" onclick="ochir(' + x.id + ')">✕</button>' : '') + '</div>';
 }
@@ -3967,7 +4008,7 @@ function renderStats() {
   $("report-chart").innerHTML = keys.length ? keys.map(function(key) {
     var percent = Math.max(4, Math.round(categories[key] / max * 100));
     return '<div class="admin-list-item"><div style="display:flex;justify-content:space-between"><span>' +
-      escape(key) + '</span><b>' + money(categories[key]) + '</b></div><div style="height:6px;border-radius:6px;background:var(--surface-3);margin-top:7px"><div style="width:' +
+      categoryHtml(key) + '</span><b>' + money(categories[key]) + '</b></div><div style="height:6px;border-radius:6px;background:var(--surface-3);margin-top:7px"><div style="width:' +
       percent + '%;height:100%;border-radius:6px;background:linear-gradient(90deg,#D8B65D,#A97922)"></div></div></div>';
   }).join("") : '<div class="admin-list-item">Tanlangan davrda xarajatlar yo‘q.</div>';
 
@@ -4692,7 +4733,7 @@ function renderFamilyDashboard(wallet) {
       var tx = recent[j];
       txHtml += '<div class="tx-row">';
       txHtml += '<div class="tx-icon expense">' + emojiOf(tx.category) + '</div>';
-      txHtml += '<div class="tx-info"><div class="tx-name">' + escape(tx.note || tx.category) + '</div><div class="tx-meta">' + escape(tx.memberName) + ' · ' + escape(tx.category) + '</div></div>';
+      txHtml += '<div class="tx-info"><div class="tx-name">' + escape(tx.note || tx.category) + '</div><div class="tx-meta">' + '<span class="user-text">' + escape(tx.memberName) + '</span> · ' + categoryHtml(tx.category) + '</div></div>';
       txHtml += '<div class="tx-amount">−' + fmt(tx.amount) + '</div>';
       txHtml += '</div>';
     }
@@ -4752,7 +4793,10 @@ function shareFamilyInvite() {
   if (!currentFamilyWallet) return;
   var code = currentFamilyWallet.inviteCode;
   var name = currentFamilyWallet.name || "Bizning Oila";
-  var text = "Salom! Men Xarajat AI ilovasida «" + name + "» oilaviy hamyonini ochdim. Birgalikda xarajatlarni hisoblash va tejash uchun quyidagi kod orqali qo‘shiling:\n\n🔑 Taklif kodi: " + code;
+  var text = {
+    ru: "Привет! Я открыл(а) семейный кошелёк «" + name + "» в Xarajat AI. Присоединяйтесь по этому коду, чтобы вместе вести расходы и экономить:\n\n🔑 Код приглашения: " + code,
+    en: "Hi! I opened the family wallet \"" + name + "\" in Xarajat AI. Join with this code to track spending and save together:\n\n🔑 Invite code: " + code
+  }[currentLang] || "Salom! Men Xarajat AI ilovasida «" + name + "» oilaviy hamyonini ochdim. Birgalikda xarajatlarni hisoblash va tejash uchun quyidagi kod orqali qo‘shiling:\n\n🔑 Taklif kodi: " + code;
   if (window.Telegram && window.Telegram.WebApp && window.Telegram.WebApp.openTelegramLink) {
     window.Telegram.WebApp.openTelegramLink("https://t.me/share/url?url=&text=" + encodeURIComponent(text));
   } else {

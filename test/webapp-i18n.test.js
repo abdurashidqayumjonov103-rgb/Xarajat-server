@@ -62,3 +62,37 @@ test('light theme text colours reach 4.5:1 on white and on tinted tiles', () => 
     }
   }
 });
+
+test('every message shown to a user outside the admin page is in the phrase list', () => {
+  const ru = load('ru');
+  const admin = html.slice(html.indexOf('function selectAdminUser'), html.indexOf('function loadFamilyPage'));
+  const code = html.slice(html.indexOf('/* phrases:end */')).replace(admin, '');
+  const missing = [];
+  const calls = /(?:toast\(|setReceiptScanStatus\(|(?:button|status)\.textContent = )(["'])((?:(?!\1).)+)\1/g;
+  for (const [, , text] of code.matchAll(calls)) {
+    const plain = text.replace(/\\u([0-9a-f]{4})/g, (_, hex) => String.fromCharCode(parseInt(hex, 16)));
+    if (!/[a-z]{3}/i.test(plain) || /^Foydalanuvchi /.test(plain)) continue;
+    const sample = /: $/.test(plain) ? plain + 'x' : /\.\.\. $/.test(plain) ? plain + '40%' : plain;
+    if (ru.tr(sample) === sample) missing.push(plain);
+  }
+  assert.deepEqual(missing, []);
+  for (const text of ['Mahsulot nomi', 'Mahsulot nomi 2', 'Mahsulot narxi 2', 'Narxi', 'Mahsulotni o‘chirish',
+    'Mahsulotlar aniqlanmadi. Qo‘lda kiriting yoki chekni qayta skanerlang.', 'Oxirgi olti oy kirim va xarajat grafigi',
+    'So‘rovni bajarib bo‘lmadi. Ma’lumotlarni tekshirib, qayta urinib ko‘ring.', 'So‘rov vaqti tugadi.',
+    'Xizmatdan javob olinmadi. Birozdan so‘ng qayta urinib ko‘ring.', 'Yordam uchun bot administratoriga murojaat qiling.']) {
+    assert.notEqual(ru.tr(text), text);
+  }
+  assert.equal(load('en').tr("1 ta a'zo"), '1 member');
+});
+
+test('only built-in categories may be translated', () => {
+  const context = { escape: x => x, KAT_EXPENSE: [{ v: 'Transport' }], KAT_INCOME: [{ v: 'Biznes' }] };
+  vm.runInNewContext(between('/* category-label:start */', '/* category-label:end */'), context);
+  assert.doesNotMatch(context.categoryHtml('Transport'), /user-text/);
+  assert.match(context.categoryHtml('Mahsulotlar'), /class="user-text">Mahsulotlar</);
+  assert.match(html, /'<span class="user-text">' \+ escape\(tx\.memberName\)/);
+});
+
+test('no regular expression needs a WebView newer than the rest of the page', () => {
+  assert.ok(!html.includes('\\p{'));
+});
