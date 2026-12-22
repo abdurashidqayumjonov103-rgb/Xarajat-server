@@ -53,7 +53,7 @@ test('settings labels carry no stray glyph prefixes', () => {
     assert.equal(values.length, 3, key + ' should exist in uz/ru/en');
     for (const value of values) assert.match(value, /^[\p{L}]/u, key + ' starts with a symbol: ' + value);
   }
-  assert.equal((html.match(/class="settings-link[" ]/g) || []).length, 8);
+  assert.equal((html.match(/class="settings-link[" ]/g) || []).length, 9);
 });
 
 test('app name is written as "Xarajat AI"', () => {

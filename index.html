@@ -136,8 +136,6 @@ body.dark .bottom-nav { background: rgba(17,24,39,0.88); }
 .hidden { display: none !important; }
 .settings-row { display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid var(--border); font-size: 13px; }
 .settings-row:last-child { border-bottom: none; }
-.nav-btn.pro-nav { color: #B98A32; }
-.nav-btn.pro-nav.active { color: #D4AF5A; }
 .pro-hero { position: relative; overflow: hidden; padding: 24px; border-radius: 24px; color: #F7E7B2; background: radial-gradient(circle at 90% 5%, rgba(212,175,90,.25), transparent 34%), linear-gradient(145deg,#111 0%,#1D1A12 55%,#090909 100%); border: 1px solid rgba(212,175,90,.42); box-shadow: 0 18px 42px rgba(0,0,0,.2); }
 .pro-kicker { color: #D4AF5A; font-size: 11px; font-weight: 800; letter-spacing: 1.6px; text-transform: uppercase; }
 .pro-hero h1 { margin: 8px 0; font-size: 28px; line-height: 1.15; }
@@ -226,9 +224,9 @@ body:not(.dark) .card, body:not(.dark) .tx-row, body:not(.dark) .quick-btn { bac
 .btn-ghost { color: var(--text); background: var(--surface-2); border-color: var(--border); box-shadow: none; }
 .section-action, .nav-btn.active { color: var(--primary); }
 .bottom-nav { width: min(100%, 1120px); max-width: 1120px; left: 50%; right: auto; margin: 0; transform: translateX(-50%); background: rgba(7, 19, 15, .84); border-color: var(--border); }
+body:not(.dark) .bottom-nav { background: rgba(255, 255, 255, .92); }
 .nav-list { gap: 5px; }
 .nav-btn { min-width: 0; font-size: 11px; }
-.nav-btn.pro-nav, .nav-btn.pro-nav.active { color: #E6C16B; }
 .pro-hero { min-height: 210px; display: flex; flex-direction: column; justify-content: center; background: radial-gradient(circle at 88% 12%, rgba(71, 218, 145, .2), transparent 33%), linear-gradient(145deg,#12273A,#0A1825 68%,#09131F); border-color: rgba(96, 207, 142, .35); box-shadow: var(--shadow-lg); }
 .pro-kicker { color: #69E2A7; }
 .pro-status { color: #E9F7EE; background: linear-gradient(130deg, #132338, #0D1928); border-color: rgba(72, 206, 136, .25); }
@@ -269,6 +267,7 @@ body:not(.dark) .card, body:not(.dark) .tx-row, body:not(.dark) .quick-btn { bac
 .settings-link:active { opacity: .6; }
 .settings-link-ic { flex: none; width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; background: var(--surface-2); color: var(--primary); }
 .settings-link-ic svg { width: 18px; height: 18px; stroke: currentColor; stroke-width: 2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.settings-link-pro .settings-link-ic { background: var(--warning-soft); color: var(--warning); }
 .settings-link-label { flex: 1; min-width: 0; }
 .settings-link-value { color: var(--text-2); font-weight: 500; font-size: 14px; }
 .settings-link-chev { color: var(--text-2); font-size: 20px; line-height: 1; }
@@ -741,6 +740,7 @@ body:not(.dark) .card, body:not(.dark) .tx-row, body:not(.dark) .quick-btn { bac
     <div class="card" data-account-data><div class="section-title" style="margin-bottom:8px">Umumiy hisob</div><div id="umumiy-stat"></div></div>
     <div class="card settings-actions">
       <div class="section-title">Ilova</div>
+      <button class="settings-link settings-link-pro" id="btn-settings-pro" onclick="sahifa('pro')"><span class="settings-link-ic"><svg viewBox="0 0 24 24"><path d="m12 2 2.5 6.5L21 11l-6.5 2.5L12 20l-2.5-6.5L3 11l6.5-2.5L12 2Z"/></svg></span><span class="settings-link-label">PRO obuna</span><span class="settings-link-chev">›</span></button>
       <button class="settings-link" id="btn-settings-lang" onclick="openLangModal()"><span class="settings-link-ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15 15 0 0 1 0 20a15 15 0 0 1 0-20z"/></svg></span><span class="settings-link-label">Til</span><span class="settings-link-value" id="settings-lang-name">O‘zbekcha</span><span class="settings-link-chev">›</span></button>
       <button class="settings-link" id="btn-settings-theme" onclick="toggleTheme()"><span class="settings-link-ic"><svg viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></span><span class="settings-link-label">Mavzuni o‘zgartirish</span><span class="settings-link-chev">›</span></button>
       <button class="settings-link" id="btn-settings-cat" onclick="manageCategories()"><span class="settings-link-ic"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span><span class="settings-link-label">Kategoriyalarni boshqarish</span><span class="settings-link-chev">›</span></button>
@@ -1193,12 +1193,10 @@ body:not(.dark) .card, body:not(.dark) .tx-row, body:not(.dark) .quick-btn { bac
 <nav class="bottom-nav">
   <div class="nav-list">
     <button class="nav-btn active" data-page="home" onclick="sahifa('home')"><svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>Bosh</button>
-    <button class="nav-btn" data-page="chek" onclick="sahifa('chek')"><svg viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>Chek</button>
+    <button class="nav-btn" data-page="stats" onclick="sahifa('stats')"><svg viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>Hisobot</button>
     <button class="nav-btn" data-page="budjet" onclick="sahifa('budjet')"><svg viewBox="0 0 24 24"><path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"/><path d="M3 5v14a2 2 0 0 0 2 2h16v-5"/><path d="M18 12a2 2 0 0 0 0 4h4v-4z"/></svg>Budjet</button>
     <button class="nav-btn" data-page="ai" onclick="sahifa('ai')"><svg viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>AI</button>
-    <button class="nav-btn" data-page="stats" onclick="sahifa('stats')"><svg viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>Stat</button>
-    <button class="nav-btn pro-nav" data-page="pro" onclick="sahifa('pro')"><svg viewBox="0 0 24 24"><path d="m12 2 2.5 6.5L21 11l-6.5 2.5L12 20l-2.5-6.5L3 11l6.5-2.5L12 2Z"/></svg>PRO</button>
-    <button class="nav-btn" data-page="settings" onclick="sahifa('settings')"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>Sozlama</button>
+    <button class="nav-btn" data-page="settings" onclick="sahifa('settings')"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Profil</button>
   </div>
 </nav>
 
@@ -1216,12 +1214,11 @@ var I18N = {
     code: "UZ",
     name: "O‘zbekcha",
     navHome: "Bosh",
-    navChek: "Chek",
     navBudjet: "Budjet",
     navAi: "AI",
-    navStat: "Stat",
-    navPro: "PRO",
-    navSettings: "Sozlama",
+    navStat: "Hisobot",
+    navSettings: "Profil",
+    settingsPro: "PRO obuna",
     greetingMorning: "Xayrli tong",
     greetingAfternoon: "Xayrli kun",
     greetingEvening: "Xayrli kech",
@@ -1362,12 +1359,11 @@ var I18N = {
     code: "RU",
     name: "Русский",
     navHome: "Главная",
-    navChek: "Чек",
     navBudjet: "Бюджет",
     navAi: "ИИ",
-    navStat: "Стат",
-    navPro: "PRO",
-    navSettings: "Настройки",
+    navStat: "Отчёты",
+    navSettings: "Профиль",
+    settingsPro: "PRO подписка",
     greetingMorning: "Доброе утро",
     greetingAfternoon: "Добрый день",
     greetingEvening: "Добрый вечер",
@@ -1508,12 +1504,11 @@ var I18N = {
     code: "EN",
     name: "English",
     navHome: "Home",
-    navChek: "Receipt",
     navBudjet: "Budget",
     navAi: "AI",
-    navStat: "Stats",
-    navPro: "PRO",
-    navSettings: "Settings",
+    navStat: "Reports",
+    navSettings: "Profile",
+    settingsPro: "PRO plan",
     greetingMorning: "Good morning",
     greetingAfternoon: "Good afternoon",
     greetingEvening: "Good evening",
@@ -1664,6 +1659,7 @@ function applyLanguage(lang) {
   var setLangEl = $("settings-lang-name");
   if (setLangEl) setLangEl.textContent = t.name;
   setSettingsLabel($("btn-settings-lang"), t.settingsLangPrefix);
+  setSettingsLabel($("btn-settings-pro"), t.settingsPro);
 
   ["uz", "ru", "en"].forEach(function(l) {
     var check = $("lang-check-" + l);
@@ -1678,11 +1674,9 @@ function applyLanguage(lang) {
     var svg = btn.querySelector("svg");
     var svgHtml = svg ? svg.outerHTML : "";
     if (page === "home") btn.innerHTML = svgHtml + t.navHome;
-    else if (page === "chek") btn.innerHTML = svgHtml + t.navChek;
     else if (page === "budjet") btn.innerHTML = svgHtml + t.navBudjet;
     else if (page === "ai") btn.innerHTML = svgHtml + t.navAi;
     else if (page === "stats") btn.innerHTML = svgHtml + t.navStat;
-    else if (page === "pro") btn.innerHTML = svgHtml + t.navPro;
     else if (page === "settings") btn.innerHTML = svgHtml + t.navSettings;
   });
 
@@ -2387,7 +2381,7 @@ function sahifa(nom) {
   if (target) target.classList.remove("hidden");
   
   var navs = document.querySelectorAll(".nav-btn");
-  var activeNav = ["admin", "notifications", "help", "family", "debts"].indexOf(nom) >= 0 ? "settings" : nom;
+  var activeNav = ["admin", "notifications", "help", "family", "debts", "pro"].indexOf(nom) >= 0 ? "settings" : nom === "chek" ? "home" : nom;
   for (var j = 0; j < navs.length; j++) {
     navs[j].classList.remove("active");
     if (navs[j].getAttribute("data-page") === activeNav) navs[j].classList.add("active");
