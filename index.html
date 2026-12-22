@@ -281,6 +281,8 @@ body:not(.dark) .ai-bubble.user { color: #fff; }
 .skeleton-block { height: 72px; margin-bottom: 12px; border-radius: 14px; }
 @keyframes skeleton-move { from { background-position: 200% 0; } to { background-position: 0 0; } }
 .syncing #balans, .syncing .hero-stat-value { color: transparent; border-radius: 8px; background: rgba(255, 255, 255, .14); }
+.syncing #dashboard-monthly b, .syncing #umumiy-stat .value { min-width: 56px; color: transparent !important; border-radius: 6px; background: var(--surface-3); }
+@media (prefers-reduced-motion: reduce) { .skeleton { animation: none !important; } }
 .syncing #balans { display: inline-block; min-width: 150px; }
 .syncing .hero-stat-value { width: 84px; }
 #balans, .hero-stat-value { font-variant-numeric: tabular-nums; }
@@ -2591,7 +2593,14 @@ function replayCount(el) {
   state.shown = 0;
   countTo(el, state.target, state.render);
 }
+var tapTimer = 0;
+// A tap waits a moment, so an instant error or success replaces it instead of doubling it.
+function hapticTap(kind) {
+  clearTimeout(tapTimer);
+  tapTimer = setTimeout(function() { haptic(kind); }, 30);
+}
 function haptic(kind) {
+  if (kind === "success" || kind === "error") clearTimeout(tapTimer);
   try {
     var app = window.Telegram && window.Telegram.WebApp;
     if (!app || !app.HapticFeedback || !app.isVersionAtLeast || !app.isVersionAtLeast("6.1")) return;
@@ -2604,8 +2613,11 @@ function haptic(kind) {
 document.addEventListener("click", function(event) {
   var button = event.target.closest && event.target.closest("button");
   if (!button || button.disabled) return;
-  haptic(button.matches(".nav-btn, .pill, .chip-btn, #seg-expense, #seg-income") ? "selection" : "light");
+  hapticTap(button.matches(".nav-btn, .pill, .chip-btn, #seg-expense, #seg-income") ? "selection" : "light");
 }, true);
+function skeletonLines(count) {
+  return new Array(count + 1).join('<div class="skeleton skeleton-line" style="margin:14px 0" aria-hidden="true"></div>');
+}
 function skeletonRows(count) {
   var row = '<div class="tx-row" aria-hidden="true"><div class="skeleton skeleton-icon"></div><div class="tx-info">' +
     '<div class="skeleton skeleton-line" style="width:55%"></div><div class="skeleton skeleton-line" style="width:32%"></div></div>' +
@@ -3741,6 +3753,7 @@ function yangila() {
   
   var loading = accountDataPending && !list.length;
   document.body.classList.toggle("syncing", loading);
+  ["page-home", "page-ops", "page-stats"].forEach(function(id) { $(id).setAttribute("aria-busy", String(loading)); });
   countTo($("balans"), income - expense, function(n) { return fmt(n).replace("-", "−"); });
   countTo($("kirim-oy"), income, function(n) { return "+" + fmt(n); });
   countTo($("xarajat-oy"), expense, function(n) { return "−" + fmt(n); });
@@ -3749,7 +3762,7 @@ function yangila() {
   if(currentFilter !== "all") filtered = list.filter(function(x){return x.type === currentFilter});
   
   var t = (typeof I18N !== "undefined" && I18N[currentLang]) ? I18N[currentLang] : (typeof I18N !== "undefined" ? I18N.uz : null);
-  $("ops-count").textContent = filtered.length + (t ? t.itemsCount : " ta");
+  $("ops-count").textContent = loading ? "" : filtered.length + (t ? t.itemsCount : " ta");
   var r = $("royxat");
   
   r.innerHTML = filtered.length ? dayGroupsHtml(filtered, 0, true) : loading ? skeletonRows(5) : emptyOpsHtml(t);
@@ -3824,7 +3837,7 @@ function renderDashboardInsights(list) {
   $("dashboard-categories").innerHTML = categories.length ? categories.map(function(key) {
     return '<div class="category-line"><span>' + categoryHtml(key) + '</span><b>' + fmt(categoryTotals[key]) + '</b>' +
       '<div class="category-track"><span style="width:' + Math.max(3, Math.round(categoryTotals[key] / categoryMax * 100)) + '%"></span></div></div>';
-  }).join("") : '<div class="empty" style="padding:18px 8px"><div class="empty-title">Hozircha xarajat yo‘q</div><div class="empty-desc">Yozuvlar qo‘shilgach tahlil ko‘rinadi.</div></div>';
+  }).join("") : accountDataPending ? skeletonLines(3) : '<div class="empty" style="padding:18px 8px"><div class="empty-title">Hozircha xarajat yo‘q</div><div class="empty-desc">Yozuvlar qo‘shilgach tahlil ko‘rinadi.</div></div>';
   $("dashboard-monthly").innerHTML =
     '<div class="settings-row"><span>Kirim</span><b style="color:var(--success)">+' + fmt(monthIncome) + '</b></div>' +
     '<div class="settings-row"><span>Xarajat</span><b style="color:var(--warning)">−' + fmt(monthExpense) + '</b></div>' +
@@ -4070,7 +4083,7 @@ function renderStats() {
       '<div class="settings-row"><span>' + (t ? t.totalExpense : "Jami xarajat") + '</span><b>−' + fmt(basicExpense) + ' ' + curr + '</b></div>' +
       '<div class="settings-row"><span>' + (t ? t.totalBalance : "Balans") + '</span><b>' + fmt(basicIncome - basicExpense) + ' ' + curr + '</b></div>' +
       '<div class="settings-row"><span>' + (t ? t.totalOps : "Operatsiyalar") + '</span><b>' + list.length + '</b></div>'
-    : '<div class="empty"><div class="empty-title">' + (t ? t.noStatsTitle : "Statistika uchun ma’lumot yo‘q") + '</div><div class="empty-desc">' + (t ? t.noStatsDesc : "Kirim yoki xarajat qo‘shganingizdan so‘ng tahlil shu yerda ko‘rinadi.") + '</div></div>';
+    : accountDataPending ? skeletonLines(4) : '<div class="empty"><div class="empty-title">' + (t ? t.noStatsTitle : "Statistika uchun ma’lumot yo‘q") + '</div><div class="empty-desc">' + (t ? t.noStatsDesc : "Kirim yoki xarajat qo‘shganingizdan so‘ng tahlil shu yerda ko‘rinadi.") + '</div></div>';
 
   var activePro = clientProIsActive();
   $("stats-pro").classList.toggle("hidden", !activePro);
@@ -5251,7 +5264,7 @@ window.onload = function() {
       if (!accountDataPending) return;
       accountDataPending = false;
       yangila();
-    }, 20000);
+    }, 45000);
     setAccountSyncStatus("loading", "Telegram hisobingiz va serverdagi moliyaviy ma’lumotlar sinxronlanmoqda…");
   } else {
     setAccountSyncStatus("guest", "");

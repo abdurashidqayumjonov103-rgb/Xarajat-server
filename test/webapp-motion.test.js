@@ -78,5 +78,26 @@ test('an empty list shows a skeleton until the account data arrives, fails or ti
   assert.match(start, /accountDataPending = true;/);
   assert.equal(start.match(/setAccountSyncStatus\("ready", ""\);/g).length, 3);
   assert.equal(start.match(/accountDataPending = false;\s+setAccountSyncStatus\("ready", ""\);/g).length, 3);
-  assert.match(start, /if \(!accountDataPending\) return;\s+accountDataPending = false;\s+yangila\(\);\s+\}, 20000\)/);
+  assert.match(start, /if \(!accountDataPending\) return;\s+accountDataPending = false;\s+yangila\(\);\s+\}, 45000\)/);
+});
+
+test('a tap that fails at once vibrates only with the error', () => {
+  const calls = [], timers = new Map();
+  let id = 0;
+  const app = { isVersionAtLeast: () => true, HapticFeedback: { impactOccurred: s => calls.push(s), notificationOccurred: s => calls.push(s), selectionChanged: () => calls.push('sel') } };
+  const { context } = load({
+    window: { matchMedia: () => ({ matches: false }), Telegram: { WebApp: app } },
+    setTimeout: fn => { timers.set(++id, fn); return id; }, clearTimeout: t => timers.delete(t)
+  });
+  const flush = () => { for (const [t, fn] of [...timers]) { timers.delete(t); fn(); } };
+  context.hapticTap('light'); context.haptic('error'); flush();
+  context.hapticTap('light'); flush();
+  assert.deepEqual(calls, ['error', 'light']);
+});
+
+test('reports do not claim there is no data while it is loading', () => {
+  assert.match(html, /accountDataPending \? skeletonLines\(3\)/);
+  assert.match(html, /accountDataPending \? skeletonLines\(4\)/);
+  assert.match(html, /\.skeleton \{ animation: none !important; \}/);
+  assert.match(html, /setAttribute\("aria-busy", String\(loading\)\)/);
 });
