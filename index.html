@@ -7,7 +7,7 @@
 <meta name="api-base-url" content="https://xarajat-server-yni2.onrender.com">
 <meta name="supabase-url" content="https://mthvyudkbfbwbjnjwlfa.supabase.co">
 <meta name="supabase-anon-key" content="sb_publishable_vUz7Z2X2fNPQbJC8XuceJQ_Nv-E_oLe">
-<title>XARAJAT AI</title>
+<title>Xarajat AI</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <script>
 if (window.Telegram && window.Telegram.WebApp) {
@@ -93,7 +93,7 @@ body {
 .quick-btn { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px 6px; display: flex; flex-direction: column; align-items: center; gap: 6px; cursor: pointer; transition: all 150ms; box-shadow: var(--shadow-sm); color: var(--text); font-family: inherit; }
 .quick-btn:active { transform: scale(0.94); }
 .quick-btn-icon { width: 36px; height: 36px; border-radius: 10px; display: flex; align-items: center; justify-content: center; }
-.quick-btn-icon svg { width: 20px; height: 20px; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; fill: none; }
+.quick-btn-icon svg { width: 20px; height: 20px; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; fill: none; }
 .quick-btn-label { font-size: 11px; font-weight: 600; color: var(--text-2); }
 .card { background: var(--surface); border-radius: var(--radius-lg); padding: 18px; border: 1px solid var(--border); box-shadow: var(--shadow-sm); margin-bottom: 12px; }
 .form-group { margin-bottom: 14px; }
@@ -262,7 +262,16 @@ body:not(.dark) .card, body:not(.dark) .tx-row, body:not(.dark) .quick-btn { bac
 .admin-toolbar, .payment-actions { display: flex; gap: 8px; }
 .admin-toolbar > *, .payment-actions > * { flex: 1; }
 .receipt-image { display: block; width: 100%; max-height: 300px; margin: 10px 0; object-fit: contain; border-radius: 10px; background: #050B08; }
-.settings-actions { display: grid; gap: 9px; }
+.settings-actions { display: grid; gap: 0; padding-bottom: 6px; }
+.settings-actions .section-title { margin-bottom: 6px; }
+.settings-link { display: flex; align-items: center; gap: 14px; width: 100%; padding: 13px 2px; background: none; border: 0; border-bottom: 1px solid var(--border); color: var(--text); font: inherit; font-size: 15px; font-weight: 600; text-align: left; cursor: pointer; transition: opacity 150ms; }
+.settings-link:last-child, .settings-link:nth-last-child(2):has(+ .settings-link.hidden) { border-bottom: 0; }
+.settings-link:active { opacity: .6; }
+.settings-link-ic { flex: none; width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; background: var(--surface-2); color: var(--primary); }
+.settings-link-ic svg { width: 18px; height: 18px; stroke: currentColor; stroke-width: 2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.settings-link-label { flex: 1; min-width: 0; }
+.settings-link-value { color: var(--text-2); font-weight: 500; font-size: 14px; }
+.settings-link-chev { color: var(--text-2); font-size: 20px; line-height: 1; }
 .status-chip { display: inline-flex; align-items: center; gap: 5px; padding: 5px 9px; border-radius: 99px; background: var(--primary-soft); color: var(--primary); font-size: 11px; font-weight: 700; }
 .status-chip.pro-chip { background: linear-gradient(135deg,#f59e0b,#d97706); color: #fff; font-weight: 700; }
 .empty { color: var(--text-2); }
@@ -509,7 +518,7 @@ body:not(.dark) .card, body:not(.dark) .tx-row, body:not(.dark) .quick-btn { bac
   <header class="header">
     <div class="greeting">
       <div class="greeting-hello" id="greeting">Xayrli kun</div>
-      <div class="greeting-name" id="header-app-name">XARAJAT AI</div>
+      <div class="greeting-name" id="header-app-name">Xarajat AI</div>
     </div>
     <div class="header-actions">
       <button class="pill" id="header-lang-btn" style="background:var(--card);color:var(--text);border:1px solid var(--border);font-weight:700;font-size:11px;padding:6px 10px;cursor:pointer;border-radius:14px;display:flex;align-items:center;gap:4px" onclick="openLangModal()">🌐 <span id="current-lang-code">UZ</span></button>
@@ -732,14 +741,14 @@ body:not(.dark) .card, body:not(.dark) .tx-row, body:not(.dark) .quick-btn { bac
     <div class="card" data-account-data><div class="section-title" style="margin-bottom:8px">Umumiy hisob</div><div id="umumiy-stat"></div></div>
     <div class="card settings-actions">
       <div class="section-title">Ilova</div>
-      <button class="btn btn-ghost" id="btn-settings-lang" onclick="openLangModal()">🌐 Til: <b id="settings-lang-name">O‘zbekcha</b></button>
-      <button class="btn btn-ghost" id="btn-settings-theme" onclick="toggleTheme()">◐ Mavzuni o‘zgartirish</button>
-      <button class="btn btn-ghost" id="btn-settings-cat" onclick="manageCategories()">▦ Kategoriyalarni boshqarish</button>
-      <button class="btn btn-ghost" id="btn-settings-fam" onclick="sahifa('family')">👨‍👩‍👧‍👦 Oilaviy hamyon va musobaqa</button>
-      <button class="btn btn-ghost" id="btn-settings-debts" onclick="sahifa('debts')">🤝 Qarzlar va kreditlar daftari</button>
-      <button class="btn btn-ghost" id="btn-settings-notif" onclick="sahifa('notifications')">◉ Bildirishnomalar va to‘lovlar</button>
-      <button class="btn btn-ghost" id="btn-settings-help" onclick="sahifa('help')">? Yordam va qo‘llab-quvvatlash</button>
-      <button class="btn btn-ghost hidden" id="open-admin" onclick="sahifa('admin')">▤ Administrator paneli</button>
+      <button class="settings-link" id="btn-settings-lang" onclick="openLangModal()"><span class="settings-link-ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15 15 0 0 1 0 20a15 15 0 0 1 0-20z"/></svg></span><span class="settings-link-label">Til</span><span class="settings-link-value" id="settings-lang-name">O‘zbekcha</span><span class="settings-link-chev">›</span></button>
+      <button class="settings-link" id="btn-settings-theme" onclick="toggleTheme()"><span class="settings-link-ic"><svg viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></span><span class="settings-link-label">Mavzuni o‘zgartirish</span><span class="settings-link-chev">›</span></button>
+      <button class="settings-link" id="btn-settings-cat" onclick="manageCategories()"><span class="settings-link-ic"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span><span class="settings-link-label">Kategoriyalarni boshqarish</span><span class="settings-link-chev">›</span></button>
+      <button class="settings-link" id="btn-settings-fam" onclick="sahifa('family')"><span class="settings-link-ic"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.9"/><path d="M16 3.1a4 4 0 0 1 0 7.8"/></svg></span><span class="settings-link-label">Oilaviy hamyon va musobaqa</span><span class="settings-link-chev">›</span></button>
+      <button class="settings-link" id="btn-settings-debts" onclick="sahifa('debts')"><span class="settings-link-ic"><svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><path d="M9 7h7M9 11h5"/></svg></span><span class="settings-link-label">Qarzlar va kreditlar daftari</span><span class="settings-link-chev">›</span></button>
+      <button class="settings-link" id="btn-settings-notif" onclick="sahifa('notifications')"><span class="settings-link-ic"><svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg></span><span class="settings-link-label">Bildirishnomalar va to‘lovlar</span><span class="settings-link-chev">›</span></button>
+      <button class="settings-link" id="btn-settings-help" onclick="sahifa('help')"><span class="settings-link-ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg></span><span class="settings-link-label">Yordam va qo‘llab-quvvatlash</span><span class="settings-link-chev">›</span></button>
+      <button class="settings-link hidden" id="open-admin" onclick="sahifa('admin')"><span class="settings-link-ic"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span><span class="settings-link-label">Administrator paneli</span><span class="settings-link-chev">›</span></button>
     </div>
   </div>
 </div>
@@ -1270,13 +1279,13 @@ var I18N = {
     profileIdHint: "Telegram profilingiz",
     settingsOverall: "Umumiy hisob",
     settingsApp: "Ilova",
-    settingsTheme: "◐ Mavzuni o‘zgartirish",
-    settingsLangPrefix: "🌐 Til: ",
-    settingsCat: "▦ Kategoriyalarni boshqarish",
-    settingsFamily: "👨‍👩‍👧‍👦 Oilaviy hamyon va musobaqa",
-    settingsNotif: "◉ Bildirishnomalar va to‘lovlar",
-    settingsHelp: "? Yordam va qo‘llab-quvvatlash",
-    adminPanel: "▤ Administrator paneli",
+    settingsTheme: "Mavzuni o‘zgartirish",
+    settingsLangPrefix: "Til",
+    settingsCat: "Kategoriyalarni boshqarish",
+    settingsFamily: "Oilaviy hamyon va musobaqa",
+    settingsNotif: "Bildirishnomalar va to‘lovlar",
+    settingsHelp: "Yordam va qo‘llab-quvvatlash",
+    adminPanel: "Administrator paneli",
     notifTitle: "Bildirishnomalar",
     refreshBtn: "Yangilash",
     notifPayments: "PRO to‘lovlari",
@@ -1320,7 +1329,7 @@ var I18N = {
     convOpen: "Konvertor ➔",
     approxInUzs: "so‘m",
     debtsQuick: "Qarzlar",
-    debtsNav: "🤝 Qarzlar va kreditlar daftari",
+    debtsNav: "Qarzlar va kreditlar daftari",
     debtsTitle: "Qarzlar va kreditlar",
     debtsLentKpi: "Menga berishlari kerak",
     debtsBorrowedKpi: "Men to‘lashim kerak",
@@ -1416,13 +1425,13 @@ var I18N = {
     profileIdHint: "Ваш профиль Telegram",
     settingsOverall: "Общий баланс",
     settingsApp: "Приложение",
-    settingsTheme: "◐ Сменить тему",
-    settingsLangPrefix: "🌐 Язык: ",
-    settingsCat: "▦ Управление категориями",
-    settingsFamily: "👨‍👩‍👧‍👦 Семейный кошелек и турнир",
-    settingsNotif: "◉ Уведомления и платежи",
-    settingsHelp: "? Помощь и поддержка",
-    adminPanel: "▤ Панель администратора",
+    settingsTheme: "Сменить тему",
+    settingsLangPrefix: "Язык",
+    settingsCat: "Управление категориями",
+    settingsFamily: "Семейный кошелек и турнир",
+    settingsNotif: "Уведомления и платежи",
+    settingsHelp: "Помощь и поддержка",
+    adminPanel: "Панель администратора",
     notifTitle: "Уведомления",
     refreshBtn: "Обновить",
     notifPayments: "Платежи PRO",
@@ -1466,7 +1475,7 @@ var I18N = {
     convOpen: "Конвертер ➔",
     approxInUzs: "сум",
     debtsQuick: "Долги",
-    debtsNav: "🤝 Учёт долгов и кредитов",
+    debtsNav: "Учёт долгов и кредитов",
     debtsTitle: "Долги и кредиты",
     debtsLentKpi: "Мне должны",
     debtsBorrowedKpi: "Я должен (долги/кредиты)",
@@ -1562,13 +1571,13 @@ var I18N = {
     profileIdHint: "Your Telegram profile",
     settingsOverall: "Total summary",
     settingsApp: "Application",
-    settingsTheme: "◐ Toggle theme",
-    settingsLangPrefix: "🌐 Language: ",
-    settingsCat: "▦ Manage categories",
-    settingsFamily: "👨‍👩‍👧‍👦 Family wallet & league",
-    settingsNotif: "◉ Notifications & payments",
-    settingsHelp: "? Help & support",
-    adminPanel: "▤ Admin panel",
+    settingsTheme: "Toggle theme",
+    settingsLangPrefix: "Language",
+    settingsCat: "Manage categories",
+    settingsFamily: "Family wallet & league",
+    settingsNotif: "Notifications & payments",
+    settingsHelp: "Help & support",
+    adminPanel: "Admin panel",
     notifTitle: "Notifications",
     refreshBtn: "Refresh",
     notifPayments: "PRO payments",
@@ -1612,7 +1621,7 @@ var I18N = {
     convOpen: "Converter ➔",
     approxInUzs: "UZS",
     debtsQuick: "Debts",
-    debtsNav: "🤝 Debts & Loans Ledger",
+    debtsNav: "Debts & Loans Ledger",
     debtsTitle: "Debts & Loans",
     debtsLentKpi: "Owed to me",
     debtsBorrowedKpi: "I owe (debts/loans)",
@@ -1654,6 +1663,7 @@ function applyLanguage(lang) {
 
   var setLangEl = $("settings-lang-name");
   if (setLangEl) setLangEl.textContent = t.name;
+  setSettingsLabel($("btn-settings-lang"), t.settingsLangPrefix);
 
   ["uz", "ru", "en"].forEach(function(l) {
     var check = $("lang-check-" + l);
@@ -1787,17 +1797,17 @@ function applyLanguage(lang) {
   if (settingsApp) settingsApp.textContent = t.settingsApp;
 
   var btnTheme = $("btn-settings-theme");
-  if (btnTheme) btnTheme.textContent = t.settingsTheme;
+  setSettingsLabel(btnTheme, t.settingsTheme);
   var btnCat = $("btn-settings-cat");
-  if (btnCat) btnCat.textContent = t.settingsCat;
+  setSettingsLabel(btnCat, t.settingsCat);
   var btnFam = $("btn-settings-fam");
-  if (btnFam) btnFam.textContent = t.settingsFamily;
+  setSettingsLabel(btnFam, t.settingsFamily);
   var btnNotif = $("btn-settings-notif");
-  if (btnNotif) btnNotif.textContent = t.settingsNotif;
+  setSettingsLabel(btnNotif, t.settingsNotif);
   var btnHelp = $("btn-settings-help");
-  if (btnHelp) btnHelp.textContent = t.settingsHelp;
+  setSettingsLabel(btnHelp, t.settingsHelp);
   var btnAdmin = $("open-admin");
-  if (btnAdmin) btnAdmin.textContent = t.adminPanel;
+  setSettingsLabel(btnAdmin, t.adminPanel);
 
   var proKicker = document.querySelector(".pro-kicker");
   if (proKicker) proKicker.textContent = t.proKicker;
@@ -1835,7 +1845,7 @@ function applyLanguage(lang) {
   var qDebts = $("quick-lbl-debts");
   if (qDebts) qDebts.textContent = t.debtsQuick;
   var btnSetDebts = $("btn-settings-debts");
-  if (btnSetDebts) btnSetDebts.textContent = t.debtsNav;
+  setSettingsLabel(btnSetDebts, t.debtsNav);
   var debtsTitle = $("debts-main-title");
   if (debtsTitle) debtsTitle.innerHTML = '<span>🤝</span> ' + t.debtsTitle;
   var debtsLentTitle = $("debts-kpi-lent-title");
@@ -2054,6 +2064,11 @@ var KAT_INCOME = [{v:"Ish haqi",e:"💰"},{v:"Biznes",e:"💼"},{v:"Sovg'a",e:"�
 // 2. YORDAMCHI FUNKSIYALAR
 // ==========================================
 function $(id) { return document.getElementById(id); }
+function setSettingsLabel(button, text) {
+  if (!button) return;
+  var label = button.querySelector(".settings-link-label");
+  if (label) label.textContent = text; else button.textContent = text;
+}
 /* format-helpers:start */
 function fmt(n) {
   var value = Math.round(Number(n) || 0);

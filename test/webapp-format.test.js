@@ -39,3 +39,24 @@ test('visible amounts no longer end with a bare UZS code', () => {
   // Faqat konvertor natijasi, kurs ko‘rinishi va chet el valyutasidagi qarz ostidagi "≈ … UZS" qoladi.
   assert.ok(lines.length <= 3, 'unexpected UZS amounts:\n' + lines.join('\n'));
 });
+
+test('quick action SVG icons are stroked with the icon colour', () => {
+  const rule = html.match(/\.quick-btn-icon svg \{([^}]*)\}/);
+  assert.ok(rule, '.quick-btn-icon svg rule missing');
+  assert.match(rule[1], /stroke:\s*currentColor/);
+});
+
+test('settings labels carry no stray glyph prefixes', () => {
+  const keys = ['settingsTheme', 'settingsCat', 'settingsFamily', 'settingsNotif', 'settingsHelp', 'settingsLangPrefix', 'adminPanel', 'debtsNav'];
+  for (const key of keys) {
+    const values = [...html.matchAll(new RegExp(key + ': "([^"]*)"', 'g'))].map(m => m[1]);
+    assert.equal(values.length, 3, key + ' should exist in uz/ru/en');
+    for (const value of values) assert.match(value, /^[\p{L}]/u, key + ' starts with a symbol: ' + value);
+  }
+  assert.equal((html.match(/class="settings-link[" ]/g) || []).length, 8);
+});
+
+test('app name is written as "Xarajat AI"', () => {
+  assert.match(html, /<title>Xarajat AI<\/title>/);
+  assert.match(html, /id="header-app-name">Xarajat AI</);
+});
