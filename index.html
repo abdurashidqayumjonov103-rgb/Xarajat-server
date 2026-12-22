@@ -643,7 +643,7 @@ body:not(.dark) .card, body:not(.dark) .tx-row, body:not(.dark) .quick-btn { bac
       <div class="form-group"><label class="form-label" for="chek-sana">Sana</label><input id="chek-sana" class="input" type="date" /></div>
       <div class="section-header" style="margin-top:4px"><div><div class="section-title">Mahsulotlar</div><div class="tx-meta">Har bir mahsulot alohida xarajat bo‘ladi</div></div><button class="section-action" type="button" onclick="addReceiptItem()">+ Qo‘shish</button></div>
       <div id="receipt-products" class="receipt-product-list"></div>
-      <div class="receipt-total-row"><label for="chek-summa">Jami summa · UZS</label><input id="chek-summa" class="input num" type="number" min="0" inputmode="numeric" placeholder="0" /></div>
+      <div class="receipt-total-row"><label for="chek-summa">Jami summa · so‘m</label><input id="chek-summa" class="input num" type="number" min="0" inputmode="numeric" placeholder="0" /></div>
       <div class="form-group"><label class="form-label">Kategoriya</label><select id="chek-kategoriya" class="select"></select></div>
       <button class="btn btn-success" id="save-receipt-button" onclick="chekSaqlash()">✓ Barchasini xarajatga saqlash</button>
     </div>
@@ -656,7 +656,7 @@ body:not(.dark) .card, body:not(.dark) .tx-row, body:not(.dark) .quick-btn { bac
   <div class="container" style="padding-top:16px">
     <h1 style="font-size:22px;font-weight:800;margin-bottom:16px">Oylik budjet</h1>
     <div class="card">
-      <div class="form-group"><label class="form-label" for="budget-limit">Oy uchun xarajat limiti · UZS</label><input id="budget-limit" class="input num" type="number" min="0" inputmode="numeric" placeholder="Masalan: 2 000 000"></div>
+      <div class="form-group"><label class="form-label" for="budget-limit">Oy uchun xarajat limiti · so‘m</label><input id="budget-limit" class="input num" type="number" min="0" inputmode="numeric" placeholder="Masalan: 2 000 000"></div>
       <button class="btn" onclick="saveBudget()">Budjetni saqlash</button>
     </div>
     <div class="card"><div class="section-title">Joriy oy holati</div><div id="budget-summary" style="margin-top:10px"></div></div>
@@ -917,7 +917,7 @@ body:not(.dark) .card, body:not(.dark) .tx-row, body:not(.dark) .quick-btn { bac
             <input id="family-create-name" class="input" placeholder="Masalan: Bizning Oila" value="Bizning Oila" maxlength="60" />
           </div>
           <div class="form-group">
-            <label class="form-label">Oylik umumiy byudjet limiti · UZS</label>
+            <label class="form-label">Oylik umumiy byudjet limiti · so‘m</label>
             <input id="family-create-budget" class="input num" type="number" inputmode="numeric" placeholder="5 000 000" value="5000000" />
           </div>
           <button class="btn" style="background:#9333ea" onclick="createFamilyWallet()">Hamyonni yaratish</button>
@@ -954,15 +954,15 @@ body:not(.dark) .card, body:not(.dark) .tx-row, body:not(.dark) .quick-btn { bac
           <!-- Progress Bar & Budget Overview -->
           <div style="margin-top:18px">
             <div style="display:flex;justify-content:space-between;font-size:13px;font-weight:700;margin-bottom:6px">
-              <span>Sarflandi: <b id="fam-spent">0 UZS</b></span>
+              <span>Sarflandi: <b id="fam-spent">0 so‘m</b></span>
               <span id="fam-percent">0%</span>
             </div>
             <div style="height:10px;background:var(--surface-3);border-radius:99px;overflow:hidden">
               <div id="fam-bar" style="height:100%;width:0%;background:#9333ea;border-radius:99px;transition:width 0.4s ease"></div>
             </div>
             <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--text-muted);margin-top:6px">
-              <span>Limit: <b id="fam-budget">0 UZS</b></span>
-              <span>Qoldi: <b id="fam-remaining" style="color:var(--success)">0 UZS</b></span>
+              <span>Limit: <b id="fam-budget">0 so‘m</b></span>
+              <span>Qoldi: <b id="fam-remaining" style="color:var(--success)">0 so‘m</b></span>
             </div>
           </div>
         </div>
@@ -1034,19 +1034,19 @@ body:not(.dark) .card, body:not(.dark) .tx-row, body:not(.dark) .quick-btn { bac
     <div class="dashboard-grid" style="grid-template-columns:repeat(2,1fr);margin-bottom:12px">
       <div class="card" style="padding:14px;border-left:4px solid var(--success)">
         <div style="font-size:11px;font-weight:600;color:var(--text-2)" id="debts-kpi-lent-title">Menga berishlari kerak</div>
-        <div style="font-size:18px;font-weight:800;color:var(--success);margin-top:4px" id="debts-kpi-lent">0 UZS</div>
+        <div style="font-size:18px;font-weight:800;color:var(--success);margin-top:4px" id="debts-kpi-lent">0 so‘m</div>
         <div style="font-size:11px;color:var(--text-2);margin-top:2px" id="debts-kpi-lent-count">0 ta faol</div>
       </div>
       <div class="card" style="padding:14px;border-left:4px solid var(--danger)">
         <div style="font-size:11px;font-weight:600;color:var(--text-2)" id="debts-kpi-borrowed-title">Men to‘lashim kerak</div>
-        <div style="font-size:18px;font-weight:800;color:var(--danger);margin-top:4px" id="debts-kpi-borrowed">0 UZS</div>
+        <div style="font-size:18px;font-weight:800;color:var(--danger);margin-top:4px" id="debts-kpi-borrowed">0 so‘m</div>
         <div style="font-size:11px;color:var(--text-2);margin-top:2px" id="debts-kpi-borrowed-count">0 ta faol</div>
       </div>
     </div>
 
     <div class="card" style="margin-bottom:14px;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;background:var(--surface-2)">
       <span style="font-weight:700;font-size:13px" id="debts-kpi-net-title">Sof qarz balansi:</span>
-      <b style="font-size:16px;font-weight:800" id="debts-kpi-net">0 UZS</b>
+      <b style="font-size:16px;font-weight:800" id="debts-kpi-net">0 so‘m</b>
     </div>
 
     <!-- ACTION BUTTON -->
@@ -1218,7 +1218,7 @@ var I18N = {
     greetingEvening: "Xayrli kech",
     greetingNight: "Xayrli tun",
     balanceLabel: "Joriy balans",
-    currency: "so'm",
+    currency: "so‘m",
     income: "Kirim",
     expense: "Xarajat",
     all: "Hammasi",
@@ -1252,7 +1252,7 @@ var I18N = {
     receiptScanning: "Chek AI orqali o‘qilmoqda...",
     saveReceiptAll: "✓ Barchasini xarajatga saqlash",
     budgetTitle: "Oylik budjet",
-    budgetLimitLabel: "Oy uchun xarajat limiti · UZS",
+    budgetLimitLabel: "Oy uchun xarajat limiti · so‘m",
     budgetLimitPlaceholder: "Masalan: 2 000 000",
     saveBudgetBtn: "Budjetni saqlash",
     budgetStatusTitle: "Joriy oy holati",
@@ -1398,7 +1398,7 @@ var I18N = {
     receiptScanning: "Чек распознается с помощью ИИ...",
     saveReceiptAll: "✓ Сохранить все расходы",
     budgetTitle: "Ежемесячный бюджет",
-    budgetLimitLabel: "Лимит расходов на месяц · UZS",
+    budgetLimitLabel: "Лимит расходов на месяц · сум",
     budgetLimitPlaceholder: "Например: 2 000 000",
     saveBudgetBtn: "Сохранить бюджет",
     budgetStatusTitle: "Статус текущего месяца",
@@ -2054,7 +2054,18 @@ var KAT_INCOME = [{v:"Ish haqi",e:"💰"},{v:"Biznes",e:"💼"},{v:"Sovg'a",e:"�
 // 2. YORDAMCHI FUNKSIYALAR
 // ==========================================
 function $(id) { return document.getElementById(id); }
-function fmt(n) { return Math.round(n || 0).toLocaleString("uz-UZ"); }
+/* format-helpers:start */
+function fmt(n) {
+  var value = Math.round(Number(n) || 0);
+  var sign = value < 0 ? "-" : "";
+  return sign + String(Math.abs(value)).replace(/\B(?=(\d{3})+(?!\d))/g, "\u00a0");
+}
+function currencyLabel() {
+  var pack = (typeof I18N !== "undefined" && I18N[currentLang]) || null;
+  return (pack && pack.currency) || "so‘m";
+}
+function money(n) { return fmt(n) + " " + currencyLabel(); }
+/* format-helpers:end */
 function escape(s) { var d=document.createElement("div"); d.textContent=s; return d.innerHTML; }
 function telegramInitData() {
   var webApp = window.Telegram && window.Telegram.WebApp;
@@ -2455,7 +2466,7 @@ async function qosh() {
   }
   var kategoriya = $("kategoriya").value;
   if (!Number.isSafeInteger(summa) || summa <= 0 || summa > 2147483647) {
-    return toast("Summa 1 dan 2 147 483 647 UZS gacha bo‘lishi kerak.", "error");
+    return toast("Summa 1 dan 2 147 483 647 so‘m gacha bo‘lishi kerak.", "error");
   }
   var item = { id: Date.now(), nomi: nomi, summa: summa, kategoriya: kategoriya, type: currentType, sana: new Date().toISOString() };
   try {
@@ -3192,12 +3203,12 @@ function offlineFinancialAdvice(question) {
   var balance = income - expense;
   var savingsSuggestion = Math.round(monthExpense * 0.1);
   var summary = "Hisobingizdagi yozuvlar asosida: joriy oyda " + fmt(monthIncome) +
-    " UZS kirim va " + fmt(monthExpense) + " UZS xarajat qayd etilgan. " +
+    " so‘m kirim va " + fmt(monthExpense) + " so‘m xarajat qayd etilgan. " +
     "Shu oy uchun kunlik o‘rtacha xarajat " + fmt(dailyAverage) +
-    " UZS, umumiy balans esa " + fmt(balance) + " UZS.";
+    " so‘m, umumiy balans esa " + fmt(balance) + " so‘m.";
   if (topCategory) {
     summary += " Eng katta xarajat toifasi — “" + topCategory + "”: " +
-      fmt(categoryTotals[topCategory]) + " UZS" +
+      fmt(categoryTotals[topCategory]) + " so‘m" +
       (monthExpense ? " (joriy oyda)" : " (saqlangan tarix bo‘yicha)") + ".";
   } else {
     summary += " Joriy oyda xarajat qayd etilmagan, shuning uchun yetakchi toifa hali aniqlanmadi.";
@@ -3207,19 +3218,19 @@ function offlineFinancialAdvice(question) {
   }
   if (balance < 0) {
     summary += " Hozirgi yozuvlarda jami xarajat kirimdan " + fmt(Math.abs(balance)) +
-      " UZS ko‘p; avval zarur xarajatlarni ajratib, qolganlarini haftalik limit bilan boshqarishni tavsiya qilaman.";
+      " so‘m ko‘p; avval zarur xarajatlarni ajratib, qolganlarini haftalik limit bilan boshqarishni tavsiya qilaman.";
   } else if (monthExpense > 0) {
     summary += " Xarajatlarni 10% kamaytirish shu oy hisobida taxminan " +
-      fmt(savingsSuggestion) + " UZS tejashi mumkin.";
+      fmt(savingsSuggestion) + " so‘m tejashi mumkin.";
   } else {
     summary += " Xarajatlarni muntazam qayd etib boring — shunda oylik sarf va tejash imkonini solishtirish mumkin.";
   }
   if (/balans|qoldiq/i.test(String(question || ""))) {
-    return "Umumiy balans: " + fmt(balance) + " UZS. " + summary;
+    return "Umumiy balans: " + fmt(balance) + " so‘m. " + summary;
   }
   if (/toif|kategoriya/i.test(String(question || "")) && topCategory) {
     return "Sizda eng ko‘p xarajat “" + topCategory + "” toifasida: " +
-      fmt(categoryTotals[topCategory]) + " UZS. " + summary;
+      fmt(categoryTotals[topCategory]) + " so‘m. " + summary;
   }
   return summary;
 }
@@ -3356,9 +3367,9 @@ function renderBudgetSummary(list) {
     return;
   }
   var percent = Math.min(100, Math.round(spent / limit * 100));
-  var curr = t ? t.currency : "UZS";
-  summary.innerHTML = '<div class="settings-row"><span>' + (t ? t.budgetSpent : "Sarflangan") + '</span><b>' + fmt(spent) + ' ' + curr + '</b></div>' +
-    '<div class="settings-row"><span>' + (t ? t.budgetRemaining : "Qolgan") + '</span><b>' + fmt(Math.max(0, limit - spent)) + ' ' + curr + '</b></div>' +
+  var curr = currencyLabel();
+  summary.innerHTML = '<div class="settings-row"><span>' + (t ? t.budgetSpent : "Sarflangan") + '</span><b>' + money(spent) + '</b></div>' +
+    '<div class="settings-row"><span>' + (t ? t.budgetRemaining : "Qolgan") + '</span><b>' + money(Math.max(0, limit - spent)) + '</b></div>' +
     '<div class="category-track" style="height:9px;margin-top:12px"><span style="width:' + percent + '%;background:' +
     (percent >= 100 ? 'var(--danger)' : 'linear-gradient(90deg,#44D698,#148253)') + '"></span></div>' +
     '<div class="tx-meta" style="margin-top:7px">' + percent + (t ? t.budgetUsed : '% ishlatildi · Limit ') + fmt(limit) + ' ' + curr + '</div>';
@@ -3483,7 +3494,7 @@ function renderUmumiy(list) {
     else exp += list[i].summa;
   }
   var t = (typeof I18N !== "undefined" && I18N[currentLang]) ? I18N[currentLang] : (typeof I18N !== "undefined" ? I18N.uz : null);
-  var curr = t ? t.currency : "so'm";
+  var curr = currencyLabel();
   el.innerHTML = '<div class="settings-row"><span class="label">' + (t ? t.totalIncome : "Jami kirim") + '</span><span class="value" style="color:var(--success)">+' + fmt(inc) + ' ' + curr + '</span></div>' +
     '<div class="settings-row"><span class="label">' + (t ? t.totalExpense : "Jami xarajat") + '</span><span class="value">−' + fmt(exp) + ' ' + curr + '</span></div>' +
     '<div class="settings-row"><span class="label"><b>' + (t ? t.totalBalance : "Balans") + '</b></span><span class="value" style="color:var(--primary)">' + fmt(inc - exp) + ' ' + curr + '</span></div>' +
@@ -3508,7 +3519,7 @@ function renderStats() {
     else basicExpense += Number(list[i].summa) || 0;
   }
   var t = (typeof I18N !== "undefined" && I18N[currentLang]) ? I18N[currentLang] : (typeof I18N !== "undefined" ? I18N.uz : null);
-  var curr = t ? t.currency : "UZS";
+  var curr = currencyLabel();
   $("stats-basic").innerHTML = list.length
     ? '<div class="section-title" style="margin-bottom:8px">' + (t ? t.basicStats : "Asosiy statistika") + '</div>' +
       '<div class="settings-row"><span>' + (t ? t.totalIncome : "Jami kirim") + '</span><b style="color:var(--success)">+' + fmt(basicIncome) + ' ' + curr + '</b></div>' +
@@ -3541,7 +3552,7 @@ function renderStats() {
   $("report-chart").innerHTML = keys.length ? keys.map(function(key) {
     var percent = Math.max(4, Math.round(categories[key] / max * 100));
     return '<div class="admin-list-item"><div style="display:flex;justify-content:space-between"><span>' +
-      escape(key) + '</span><b>' + fmt(categories[key]) + ' UZS</b></div><div style="height:6px;border-radius:6px;background:var(--surface-3);margin-top:7px"><div style="width:' +
+      escape(key) + '</span><b>' + money(categories[key]) + '</b></div><div style="height:6px;border-radius:6px;background:var(--surface-3);margin-top:7px"><div style="width:' +
       percent + '%;height:100%;border-radius:6px;background:linear-gradient(90deg,#D8B65D,#A97922)"></div></div></div>';
   }).join("") : '<div class="admin-list-item">Tanlangan davrda xarajatlar yo‘q.</div>';
 
@@ -3561,7 +3572,7 @@ async function generateAiAdvice() {
     else expense += Number(rows[i].summa) || 0;
   }
   var question = "Shu davrdagi moliyaviy natijam bo‘yicha qisqa, amaliy tavsiya bering. Kirim: " +
-    income + " UZS; xarajat: " + expense + " UZS; balans: " + (income - expense) + " UZS.";
+    income + " so‘m; xarajat: " + expense + " so‘m; balans: " + (income - expense) + " so‘m.";
   try {
     var result = await apiRequest("/api/ai/chat", {
       method: "POST",
@@ -3780,13 +3791,13 @@ async function buyPro(planId) {
   var amount = payment.amountUzs || payment.amount || planPrice;
   var cardNumber = payment.card_number || "";
   var cardHolder = payment.card_holder || "XARAJAT AI";
-  $("payment-plan-summary").textContent = plan.name + " · " + fmt(amount) + " UZS · " + durationMonths + " oy";
+  $("payment-plan-summary").textContent = plan.name + " · " + money(amount) + " · " + durationMonths + " oy";
   $("payment-details").innerHTML = (cardNumber && !cardNumber.includes("*")
     ? '<div><b>' + escape(payment.bank || "Admin kartasi") + '</b></div><div style="font-size:20px;font-weight:800;letter-spacing:.5px;margin:6px 0;display:flex;align-items:center;gap:10px"><span style="cursor:pointer;user-select:all" onclick="copyCardNumber(\'' + escape(cardNumber) + '\')">' +
       escape(cardNumber) + '</span><button class="pill" type="button" style="cursor:pointer;font-size:12px;padding:4px 10px" onclick="copyCardNumber(\'' + escape(cardNumber) + '\')">Nusxalash</button></div><div>Karta egasi: ' + escape(cardHolder) + '</div>' +
       (payment.instructions ? '<p style="margin-top:8px">' + escape(payment.instructions) + '</p>' : '')
     : '<div>Karta rekvizitlari hozircha mavjud emas. Bot orqali administrator bilan bog‘laning.</div>') +
-    '<p style="margin-top:8px">To‘lov summasi: <b>' + fmt(amount) + ' UZS</b></p>' +
+    '<p style="margin-top:8px">To‘lov summasi: <b>' + money(amount) + '</b></p>' +
     (requestFailed
       ? '<p style="margin-top:8px">Server so‘rovni qayd etmadi. To‘lovni amalga oshirgach, chekni botga yuboring.</p>'
       : '<p style="margin-top:8px">' + escape(payment.message || "To‘lovni amalga oshirib, chekni botga yuboring") + '</p>');
@@ -4011,7 +4022,7 @@ async function loadAdminPanel() {
         ? '<a href="' + escape(item.receiptUrl) + '" target="_blank" rel="noopener noreferrer">Chek rasmini ko‘rish</a>'
         : "";
       return '<article class="admin-list-item"><div style="display:flex;justify-content:space-between;gap:8px"><b>' +
-        fmt(item.amount_uzs) + ' UZS · ' + Number(item.duration_months) + ' oy</b><span class="status-chip">' +
+        money(item.amount_uzs) + ' · ' + Number(item.duration_months) + ' oy</b><span class="status-chip">' +
         statusText + '</span></div><div class="tx-meta">ID ' + Number(item.user_telegram_id) + ' · ' +
         formatDate(item.created_at) + ' · ' + escape(item.provider.toUpperCase()) + '</div>' +
         (item.receipt_reference ? '<div class="tx-meta">To‘lov raqami: ' + escape(item.receipt_reference) + '</div>' : '') +
@@ -4151,7 +4162,7 @@ async function loadNotifications() {
           item.status === "rejected" ? "Rad etilgan" :
             item.status === "pending" ? "To‘lov cheki yuborilmagan" : item.status;
       return '<div class="admin-list-item"><div style="display:flex;justify-content:space-between;gap:8px"><b>' +
-        fmt(item.amount_uzs) + ' UZS · ' + Number(item.duration_months) + ' oy</b><span class="status-chip">' +
+        money(item.amount_uzs) + ' · ' + Number(item.duration_months) + ' oy</b><span class="status-chip">' +
         escape(state) + '</span></div><div class="tx-meta">' + formatDate(item.created_at) + '</div></div>';
     }).join("") : '<div class="empty"><div class="empty-title">Hozircha to‘lovlar yo‘q</div><div class="empty-desc">PRO xarid so‘rovlari shu yerda ko‘rinadi.</div></div>';
   } catch (error) {
@@ -4220,9 +4231,9 @@ function renderFamilyDashboard(wallet) {
   var remaining = Number(wallet.budgetRemaining) || 0;
   var percent = Number(wallet.spentPercent) || 0;
 
-  $("fam-spent").textContent = fmt(spent) + " UZS";
-  $("fam-budget").textContent = fmt(budget) + " UZS";
-  $("fam-remaining").textContent = fmt(remaining) + " UZS";
+  $("fam-spent").textContent = money(spent);
+  $("fam-budget").textContent = money(budget);
+  $("fam-remaining").textContent = money(remaining);
   $("fam-percent").textContent = percent + "%";
 
   var bar = $("fam-bar");
@@ -4235,7 +4246,7 @@ function renderFamilyDashboard(wallet) {
   var champCard = $("fam-champion-card");
   if (champion && spent > 0) {
     champCard.classList.remove("hidden");
-    $("fam-champion-text").innerHTML = "Bu oy <b>" + escape(champion.name) + "</b> eng kam (" + fmt(champion.spent) + " UZS) xarajat qilib, oila byudjetini eng ko‘p tejamoqda! 👏";
+    $("fam-champion-text").innerHTML = "Bu oy <b>" + escape(champion.name) + "</b> eng kam (" + money(champion.spent) + ") xarajat qilib, oila byudjetini eng ko‘p tejamoqda! 👏";
   } else {
     champCard.classList.add("hidden");
   }
@@ -4254,7 +4265,7 @@ function renderFamilyDashboard(wallet) {
     membersHtml += '</div></div>';
     membersHtml += '<div style="text-align:right;flex-shrink:0">';
     membersHtml += '<div style="font-weight:800;font-size:14px;color:var(--danger)">−' + fmt(m.spent) + '</div>';
-    membersHtml += '<div class="tx-meta">UZS</div>';
+    membersHtml += '<div class="tx-meta">' + currencyLabel() + '</div>';
     membersHtml += '</div></div>';
   }
   $("fam-members-list").innerHTML = membersHtml || '<div class="admin-list-item">A’zolar yo‘q</div>';
@@ -4339,7 +4350,7 @@ function shareFamilyInvite() {
 async function promptUpdateFamilyBudget() {
   if (!currentFamilyWallet) return;
   var current = currentFamilyWallet.budgetMonthly || 5000000;
-  var val = prompt("Yangi oylik byudjet limitini kiriting (UZS):", current);
+  var val = prompt("Yangi oylik byudjet limitini kiriting (so‘m):", current);
   if (!val) return;
   var num = Number(val);
   if (!Number.isSafeInteger(num) || num <= 0) return toast("Noto‘g‘ri summa kiritildi.", "error");
@@ -4553,13 +4564,13 @@ function renderDebts() {
     }
   });
 
-  if ($("debts-kpi-lent")) $("debts-kpi-lent").textContent = fmt(totalLent) + " UZS";
+  if ($("debts-kpi-lent")) $("debts-kpi-lent").textContent = money(totalLent);
   if ($("debts-kpi-lent-count")) $("debts-kpi-lent-count").textContent = countLent + " ta faol";
-  if ($("debts-kpi-borrowed")) $("debts-kpi-borrowed").textContent = fmt(totalBorrowed) + " UZS";
+  if ($("debts-kpi-borrowed")) $("debts-kpi-borrowed").textContent = money(totalBorrowed);
   if ($("debts-kpi-borrowed-count")) $("debts-kpi-borrowed-count").textContent = countBorrowed + " ta faol";
   var net = totalLent - totalBorrowed;
   if ($("debts-kpi-net")) {
-    $("debts-kpi-net").textContent = (net >= 0 ? "+" : "−") + fmt(Math.abs(net)) + " UZS";
+    $("debts-kpi-net").textContent = (net >= 0 ? "+" : "−") + money(Math.abs(net));
     $("debts-kpi-net").style.color = net >= 0 ? "var(--success)" : "var(--danger)";
   }
 
@@ -4607,7 +4618,7 @@ function renderDebts() {
     html += '</div>';
     html += '<div style="text-align:right">';
     html += '<div style="font-size:16px;font-weight:800;color:' + (isPaid ? 'var(--text-2)' : (isLent ? 'var(--success)' : 'var(--danger)')) + '">';
-    html += (isLent ? '+' : '−') + fmt(d.amount) + ' ' + (d.currency || 'UZS');
+    html += (isLent ? '+' : '−') + (!d.currency || d.currency === 'UZS' ? money(d.amount) : fmt(d.amount) + ' ' + d.currency);
     html += '</div>';
     if (d.currency && d.currency !== 'UZS' && d.amountUzs) {
       html += '<div style="font-size:11px;color:var(--text-2)">≈ ' + fmt(d.amountUzs) + ' UZS</div>';
