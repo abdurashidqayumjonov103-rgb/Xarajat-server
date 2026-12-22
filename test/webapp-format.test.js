@@ -40,20 +40,14 @@ test('visible amounts no longer end with a bare UZS code', () => {
   assert.ok(lines.length <= 3, 'unexpected UZS amounts:\n' + lines.join('\n'));
 });
 
-test('quick action SVG icons are stroked with the icon colour', () => {
-  const rule = html.match(/\.quick-btn-icon svg \{([^}]*)\}/);
-  assert.ok(rule, '.quick-btn-icon svg rule missing');
-  assert.match(rule[1], /stroke:\s*currentColor/);
-});
-
 test('settings labels carry no stray glyph prefixes', () => {
-  const keys = ['settingsTheme', 'settingsCat', 'settingsFamily', 'settingsNotif', 'settingsHelp', 'settingsLangPrefix', 'adminPanel', 'debtsNav'];
+  const keys = ['settingsTheme', 'settingsCat', 'settingsFamily', 'settingsNotif', 'settingsHelp', 'settingsLangPrefix', 'adminPanel', 'debtsNav', 'settingsRates'];
   for (const key of keys) {
     const values = [...html.matchAll(new RegExp(key + ': "([^"]*)"', 'g'))].map(m => m[1]);
     assert.equal(values.length, 3, key + ' should exist in uz/ru/en');
     for (const value of values) assert.match(value, /^[\p{L}]/u, key + ' starts with a symbol: ' + value);
   }
-  assert.equal((html.match(/class="settings-link[" ]/g) || []).length, 9);
+  assert.equal((html.match(/class="settings-link[" ]/g) || []).length, 10);
 });
 
 test('app name is written as "Xarajat AI"', () => {

@@ -89,12 +89,6 @@ body {
 .section-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; padding: 0 4px; }
 .section-title { font-size: 15px; font-weight: 700; letter-spacing: -0.2px; }
 .section-action { font-size: 13px; font-weight: 600; color: var(--primary); background: transparent; border: none; cursor: pointer; padding: 4px 8px; border-radius: 8px; font-family: inherit; }
-.quick-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(70px, 1fr)); gap: 8px; margin-bottom: 16px; }
-.quick-btn { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px 6px; display: flex; flex-direction: column; align-items: center; gap: 6px; cursor: pointer; transition: all 150ms; box-shadow: var(--shadow-sm); color: var(--text); font-family: inherit; }
-.quick-btn:active { transform: scale(0.94); }
-.quick-btn-icon { width: 36px; height: 36px; border-radius: 10px; display: flex; align-items: center; justify-content: center; }
-.quick-btn-icon svg { width: 20px; height: 20px; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; fill: none; }
-.quick-btn-label { font-size: 11px; font-weight: 600; color: var(--text-2); }
 .card { background: var(--surface); border-radius: var(--radius-lg); padding: 18px; border: 1px solid var(--border); box-shadow: var(--shadow-sm); margin-bottom: 12px; }
 .form-group { margin-bottom: 14px; }
 .form-label { display: block; font-size: 12px; font-weight: 600; color: var(--text-2); margin-bottom: 6px; }
@@ -216,8 +210,8 @@ body { background: radial-gradient(ellipse at 50% -18%, rgba(32, 132, 87, .17), 
 body.dark .bottom-nav { background: rgba(7, 19, 15, .84); }
 .container { max-width: 1120px; }
 .hero { background: radial-gradient(circle at 85% 4%, rgba(73, 226, 151, .22), transparent 31%), linear-gradient(140deg, #123B2B, #09231A 60%, #08170F); border: 1px solid rgba(95, 209, 147, .22); box-shadow: 0 22px 54px rgba(3, 24, 14, .38); }
-.card, .tx-row, .quick-btn { background: linear-gradient(145deg, rgba(19, 34, 51, .96), rgba(12, 23, 36, .96)); border-color: var(--border); box-shadow: var(--shadow-sm); backdrop-filter: blur(18px); }
-body:not(.dark) .card, body:not(.dark) .tx-row, body:not(.dark) .quick-btn { background: var(--surface); }
+.card, .tx-row { background: linear-gradient(145deg, rgba(19, 34, 51, .96), rgba(12, 23, 36, .96)); border-color: var(--border); box-shadow: var(--shadow-sm); backdrop-filter: blur(18px); }
+body:not(.dark) .card, body:not(.dark) .tx-row { background: var(--surface); }
 .input, .select { color: var(--text); background: var(--surface-2); border-color: var(--border); }
 .btn { color: #042017; background: linear-gradient(135deg, #48E2A0, #17B777); box-shadow: 0 9px 24px rgba(21, 166, 105, .2); }
 .btn:active { background: var(--primary-hover); }
@@ -260,6 +254,19 @@ body:not(.dark) .bottom-nav { background: rgba(255, 255, 255, .92); }
 .admin-toolbar, .payment-actions { display: flex; gap: 8px; }
 .admin-toolbar > *, .payment-actions > * { flex: 1; }
 .receipt-image { display: block; width: 100%; max-height: 300px; margin: 10px 0; object-fit: contain; border-radius: 10px; background: #050B08; }
+.hero-budget { display: block; width: 100%; margin-top: 16px; padding: 14px 0 0; border: 0; border-top: 1px solid rgba(255, 255, 255, .15); background: transparent; color: rgba(255, 255, 255, .85); font: inherit; font-size: 13px; text-align: left; cursor: pointer; position: relative; z-index: 1; }
+.hero-budget-row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 12px; }
+.hero-budget-row b { color: #fff; }
+.hero-budget-track { display: block; height: 8px; margin-top: 9px; border-radius: 5px; background: rgba(255, 255, 255, .16); overflow: hidden; }
+.hero-budget-track span { display: block; height: 100%; border-radius: 5px; background: #3EE6A0; }
+.hero-budget-track .over { background: #FF7181; }
+.rates { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 14px; }
+.rates div { display: flex; justify-content: space-between; padding: 9px 12px; border-radius: 11px; background: var(--surface-2); font-size: 13px; }
+.rates span { color: var(--text-2); font-weight: 600; }
+.day-head { display: flex; justify-content: space-between; padding: 4px 6px 7px; color: var(--text-2); font-size: 12px; font-weight: 700; }
+.day-list { margin-bottom: 14px; padding: 0 12px; border: 1px solid var(--border); border-radius: 18px; background: var(--surface); }
+body .day-list .tx-row { padding: 11px 0; border: 0; border-radius: 0; background: none; box-shadow: none; backdrop-filter: none; }
+body .day-list .tx-row + .tx-row { border-top: 1px solid var(--border); }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .fab { position: fixed; right: max(18px, calc(50% - 540px)); bottom: calc(86px + env(safe-area-inset-bottom)); height: 56px; padding: 0 22px 0 18px; border: 0; border-radius: 20px; background: linear-gradient(140deg, #3EE6A0, #16B877); color: #062114; display: flex; align-items: center; gap: 8px; font: inherit; font-size: 16px; font-weight: 800; box-shadow: 0 12px 28px rgba(22, 184, 119, .38); cursor: pointer; z-index: 60; }
 .fab:active { transform: scale(.96); }
@@ -306,8 +313,6 @@ body.sheet-open .toast { bottom: auto; top: calc(16px + env(safe-area-inset-top)
 .empty { color: var(--text-2); }
 @media (min-width: 760px) {
   body { padding-bottom: calc(140px + env(safe-area-inset-bottom)); }
-  #page-home .quick-grid { gap: 12px; margin: 0 0 18px; }
-  #page-home .quick-btn { padding: 18px 10px; }
   .pro-plans { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   #page-admin .admin-layout { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 14px; }
   #page-admin .admin-wide { grid-column: 1 / -1; }
@@ -567,52 +572,23 @@ body.sheet-open .toast { bottom: auto; top: calc(16px + env(safe-area-inset-top)
         <div><div class="hero-stat-label"><span class="dot" style="background:#34D399"></span>Kirim</div><div class="hero-stat-value" id="kirim-oy">+0</div></div>
         <div><div class="hero-stat-label"><span class="dot" style="background:#FB7185"></span>Xarajat</div><div class="hero-stat-value" id="xarajat-oy">−0</div></div>
       </div>
+      <button class="hero-budget" id="hero-budget" type="button" onclick="sahifa('budjet')">
+        <span class="hero-budget-row"><span id="hero-budget-label">Oylik budjet</span><b id="hero-budget-value"></b></span>
+        <span class="hero-budget-track" id="hero-budget-track"><span id="hero-budget-fill"></span></span>
+      </button>
     </div>
-    <div class="card" style="margin-top:12px;background:linear-gradient(135deg, rgba(147,51,234,0.14), rgba(124,58,237,0.06));border:1.5px solid rgba(147,51,234,0.35);cursor:pointer;display:flex;align-items:center;justify-content:space-between;padding:14px 16px;border-radius:16px" onclick="sahifa('family')">
-      <div style="display:flex;align-items:center;gap:12px">
-        <div style="width:42px;height:42px;border-radius:12px;background:linear-gradient(135deg,#9333ea,#7c3aed);color:#fff;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0;box-shadow:0 4px 12px rgba(147,51,234,0.3)">👨‍👩‍👧‍👦</div>
-        <div>
-          <div id="fam-banner-title" style="font-weight:700;font-size:15px;color:var(--text)">Oilaviy hamyon va musobaqa</div>
-          <div id="fam-banner-desc" class="tx-meta" style="font-size:12px">Oila a’zolari bilan birgalikda byudjet va tejamkorlik</div>
-        </div>
-      </div>
-      <button class="pill" id="fam-banner-btn" type="button" style="background:#9333ea;color:#fff;border:none;padding:8px 14px;font-size:12px;font-weight:700;flex-shrink:0;cursor:pointer">Kirish ➔</button>
+    <div class="section" data-account-data>
+      <div class="section-header"><div class="section-title" id="home-ops-title">So‘nggi operatsiyalar</div><button class="section-action" id="home-ops-all" type="button" onclick="sahifa('ops')">Hammasi ›</button></div>
+      <div id="home-ops"></div>
     </div>
-    <section class="dashboard-grid" data-account-data>
-      <article class="card dashboard-card dashboard-wide">
-        <div class="section-header"><div><div class="section-title">Moliyaviy ko‘rinish</div><div class="tx-meta">Daromad va xarajatlar · oxirgi 6 oy</div></div><span class="status-chip">JONLI</span></div>
-        <div class="mini-chart" id="dashboard-trend" role="img" aria-label="Oxirgi olti oy kirim va xarajat grafigi"></div>
-        <div class="tx-meta" style="display:flex;gap:14px;margin-top:8px"><span><span style="color:var(--primary)">●</span> Kirim</span><span><span style="color:#E5C36F">●</span> Xarajat</span></div>
-      </article>
-      <article class="card dashboard-card">
-        <div class="section-title">Xarajat toifalari</div>
-        <div id="dashboard-categories" class="tx-meta" style="margin-top:12px"></div>
-      </article>
-      <article class="card dashboard-card">
-        <div class="section-title">Oylik sarhisob</div>
-        <div id="dashboard-monthly" style="margin-top:8px"></div>
-      </article>
-    </section>
-    <div class="quick-grid" data-account-data>
-      <button class="quick-btn" onclick="openAddSheet('expense')"><div class="quick-btn-icon" style="background:var(--danger-soft);color:var(--danger)"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></div><span class="quick-btn-label">Xarajat</span></button>
-      <button class="quick-btn" onclick="openAddSheet('income')"><div class="quick-btn-icon" style="background:var(--success-soft);color:var(--success)"><svg viewBox="0 0 24 24"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg></div><span class="quick-btn-label">Kirim</span></button>
-      <button class="quick-btn" onclick="sahifa('chek')"><div class="quick-btn-icon" style="background:var(--primary-soft);color:var(--primary)"><svg viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></div><span class="quick-btn-label">Skaner</span></button>
-      <button class="quick-btn" onclick="sahifa('family')"><div class="quick-btn-icon" style="background:#f3e8ff;color:#9333ea"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div><span class="quick-btn-label">Oila</span></button>
-      <button class="quick-btn" onclick="sahifa('ai')"><div class="quick-btn-icon" style="background:var(--warning-soft);color:var(--warning)"><svg viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></div><span class="quick-btn-label">AI</span></button>
-      <button class="quick-btn" onclick="sahifa('debts')"><div class="quick-btn-icon" style="background:#fef3c7;color:#d97706">🤝</div><span class="quick-btn-label" id="quick-lbl-debts">Qarzlar</span></button>
-      <button class="quick-btn" onclick="openConverterModal()"><div class="quick-btn-icon" style="background:#e0f2fe;color:#0284c7">💱</div><span class="quick-btn-label" id="quick-lbl-kurs">Kurslar</span></button>
-    </div>
-    <div id="live-currency-bar" class="card" style="margin-bottom:12px;padding:10px 14px;cursor:pointer;background:linear-gradient(135deg,rgba(16,185,129,0.08),rgba(2,132,199,0.08));border:1px solid rgba(16,185,129,0.2)" onclick="openConverterModal()">
-      <div style="display:flex;justify-content:space-between;align-items:center;font-size:12px">
-        <span style="font-weight:700;display:flex;align-items:center;gap:6px">💱 <span id="lbl-cbu-rates">MB Rasmiy kurslari:</span></span>
-        <span style="color:var(--primary);font-size:11px;font-weight:600" id="lbl-cbu-open">Konvertor ➔</span>
-      </div>
-      <div id="cbu-rates-ticker" style="display:flex;justify-content:space-between;margin-top:6px;font-size:12px;font-weight:600;flex-wrap:wrap;gap:6px">
-        <span>🇺🇸 USD: <b id="ticker-usd">...</b></span>
-        <span>🇪🇺 EUR: <b id="ticker-eur">...</b></span>
-        <span>🇷🇺 RUB: <b id="ticker-rub">...</b></span>
-        <span>🇰🇿 KZT: <b id="ticker-kzt">...</b></span>
-      </div>
+  </div>
+</div>
+<!-- OPERATSIYALAR -->
+<div id="page-ops" class="page hidden">
+  <div class="container" style="padding-top:16px">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px">
+      <h1 style="font-size:22px;font-weight:800" id="ops-title">Operatsiyalar</h1>
+      <button class="btn btn-ghost" style="padding:6px 14px;border-radius:12px;font-size:13px;width:auto" id="ops-back" onclick="sahifa('home')">← Ortga</button>
     </div>
     <div class="filter-bar" data-account-data>
       <button class="pill active" onclick="setFilter('all',this)">Hammasi</button>
@@ -620,7 +596,7 @@ body.sheet-open .toast { bottom: auto; top: calc(16px + env(safe-area-inset-top)
       <button class="pill" onclick="setFilter('income',this)">Kirim</button>
     </div>
     <div class="section" data-account-data>
-      <div class="section-header"><div class="section-title">Operatsiyalar</div><span style="font-size:12px;color:var(--text-2)" id="ops-count"></span></div>
+      <div class="section-header"><div></div><span style="font-size:12px;color:var(--text-2)" id="ops-count"></span></div>
       <div class="tx-list" id="royxat"></div>
     </div>
   </div>
@@ -686,6 +662,21 @@ body.sheet-open .toast { bottom: auto; top: calc(16px + env(safe-area-inset-top)
 <div id="page-stats" class="page hidden">
   <div class="container" style="padding-top:16px">
     <h1 style="font-size:22px;font-weight:800;margin-bottom:16px">Statistika</h1>
+    <section class="dashboard-grid" data-account-data>
+      <article class="card dashboard-card dashboard-wide">
+        <div class="section-header"><div><div class="section-title">Moliyaviy ko‘rinish</div><div class="tx-meta">Daromad va xarajatlar · oxirgi 6 oy</div></div><span class="status-chip">JONLI</span></div>
+        <div class="mini-chart" id="dashboard-trend" role="img" aria-label="Oxirgi olti oy kirim va xarajat grafigi"></div>
+        <div class="tx-meta" style="display:flex;gap:14px;margin-top:8px"><span><span style="color:var(--primary)">●</span> Kirim</span><span><span style="color:#E5C36F">●</span> Xarajat</span></div>
+      </article>
+      <article class="card dashboard-card">
+        <div class="section-title">Xarajat toifalari</div>
+        <div id="dashboard-categories" class="tx-meta" style="margin-top:12px"></div>
+      </article>
+      <article class="card dashboard-card">
+        <div class="section-title">Oylik sarhisob</div>
+        <div id="dashboard-monthly" style="margin-top:8px"></div>
+      </article>
+    </section>
     <div class="card" id="stats-basic" data-account-data></div>
     <div class="card hidden" id="stats-pro" data-account-data>
       <div class="section-header"><div class="section-title">Kengaytirilgan tahlil</div>
@@ -749,6 +740,7 @@ body.sheet-open .toast { bottom: auto; top: calc(16px + env(safe-area-inset-top)
       <button class="settings-link" id="btn-settings-cat" onclick="manageCategories()"><span class="settings-link-ic"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span><span class="settings-link-label">Kategoriyalarni boshqarish</span><span class="settings-link-chev">›</span></button>
       <button class="settings-link" id="btn-settings-fam" onclick="sahifa('family')"><span class="settings-link-ic"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.9"/><path d="M16 3.1a4 4 0 0 1 0 7.8"/></svg></span><span class="settings-link-label">Oilaviy hamyon va musobaqa</span><span class="settings-link-chev">›</span></button>
       <button class="settings-link" id="btn-settings-debts" onclick="sahifa('debts')"><span class="settings-link-ic"><svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><path d="M9 7h7M9 11h5"/></svg></span><span class="settings-link-label">Qarzlar va kreditlar daftari</span><span class="settings-link-chev">›</span></button>
+      <button class="settings-link" id="btn-settings-rates" onclick="openConverterModal()"><span class="settings-link-ic"><svg viewBox="0 0 24 24"><path d="M17 3l4 4-4 4M21 7H7M7 21l-4-4 4-4M3 17h14"/></svg></span><span class="settings-link-label">Valyuta kurslari</span><span class="settings-link-chev">›</span></button>
       <button class="settings-link" id="btn-settings-notif" onclick="sahifa('notifications')"><span class="settings-link-ic"><svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg></span><span class="settings-link-label">Bildirishnomalar va to‘lovlar</span><span class="settings-link-chev">›</span></button>
       <button class="settings-link" id="btn-settings-help" onclick="sahifa('help')"><span class="settings-link-ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg></span><span class="settings-link-label">Yordam va qo‘llab-quvvatlash</span><span class="settings-link-chev">›</span></button>
       <button class="settings-link hidden" id="open-admin" onclick="sahifa('admin')"><span class="settings-link-ic"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span><span class="settings-link-label">Administrator paneli</span><span class="settings-link-chev">›</span></button>
@@ -889,7 +881,7 @@ body.sheet-open .toast { bottom: auto; top: calc(16px + env(safe-area-inset-top)
       <h1 style="font-size:22px;font-weight:800;display:flex;align-items:center;gap:8px">
         <span>👨‍👩‍👧‍👦</span> Oilaviy hamyon
       </h1>
-      <button class="btn btn-ghost" style="padding:6px 14px;border-radius:12px;font-size:13px;width:auto" onclick="sahifa('home')">← Ortga</button>
+      <button class="btn btn-ghost" style="padding:6px 14px;border-radius:12px;font-size:13px;width:auto" onclick="sahifa('settings')">← Ortga</button>
     </div>
 
     <!-- Unsupported outside Telegram -->
@@ -1039,7 +1031,7 @@ body.sheet-open .toast { bottom: auto; top: calc(16px + env(safe-area-inset-top)
       <h1 style="font-size:22px;font-weight:800;display:flex;align-items:center;gap:8px" id="debts-main-title">
         <span>🤝</span> Qarzlar va kreditlar
       </h1>
-      <button class="btn btn-ghost" style="padding:6px 14px;border-radius:12px;font-size:13px;width:auto" onclick="sahifa('home')">← Ortga</button>
+      <button class="btn btn-ghost" style="padding:6px 14px;border-radius:12px;font-size:13px;width:auto" onclick="sahifa('settings')">← Ortga</button>
     </div>
 
     <!-- KPI DASHBOARD -->
@@ -1110,6 +1102,7 @@ body.sheet-open .toast { bottom: auto; top: calc(16px + env(safe-area-inset-top)
       <div class="section-title" id="conv-modal-title">💱 Valyuta konvertori</div>
       <button class="section-action" onclick="closeConverterModal()">✕</button>
     </div>
+    <div class="rates" id="conv-rates"></div>
     <div style="display:flex;flex-direction:column;gap:12px">
       <div class="form-group">
         <label class="form-label" id="conv-lbl-amount">Miqdor</label>
@@ -1257,6 +1250,11 @@ var I18N = {
     addButton: "Qo‘shish",
     scanReceipt: "Chekni skanerlash",
     voiceAdd: "Ovoz bilan",
+    recentOps: "So‘nggi operatsiyalar",
+    seeAll: "Hammasi ›",
+    backBtn: "← Ortga",
+    budgetSet: "Belgilash ›",
+    settingsRates: "Valyuta kurslari",
     navSettings: "Profil",
     settingsPro: "PRO obuna",
     greetingMorning: "Xayrli tong",
@@ -1268,13 +1266,6 @@ var I18N = {
     income: "Kirim",
     expense: "Xarajat",
     all: "Hammasi",
-    familyBannerTitle: "Oilaviy hamyon va musobaqa",
-    familyBannerDesc: "Oila a’zolari bilan birgalikda byudjet va tejamkorlik",
-    familyBannerBtn: "Kirish ➔",
-    scanner: "Skaner",
-    family: "Oila",
-    newExpense: "Yangi xarajat",
-    newIncome: "Yangi kirim",
     saveExpense: "Xarajat qo'shish",
     saveIncome: "Kirim qo'shish",
     nameLabel: "Nomi",
@@ -1355,17 +1346,13 @@ var I18N = {
     budgetSpent: "Sarflangan",
     budgetRemaining: "Qolgan",
     budgetUsed: "% ishlatildi · Limit ",
-    ratesTitle: "MB Rasmiy kurslari:",
-    quickRates: "Kurslar",
     convTitle: "Valyuta konvertori",
     convAmount: "Miqdor",
     convFrom: "Qaysi valyutadan",
     convTo: "Qaysi valyutaga",
     convResult: "Natija:",
     convDisclaimer: "O‘zbekiston Respublikasi Markaziy Banki rasmiy kursi asosida",
-    convOpen: "Konvertor ➔",
     approxInUzs: "so‘m",
-    debtsQuick: "Qarzlar",
     debtsNav: "Qarzlar va kreditlar daftari",
     debtsTitle: "Qarzlar va kreditlar",
     debtsLentKpi: "Menga berishlari kerak",
@@ -1405,6 +1392,11 @@ var I18N = {
     addButton: "Добавить",
     scanReceipt: "Сканировать чек",
     voiceAdd: "Голосом",
+    recentOps: "Последние операции",
+    seeAll: "Все ›",
+    backBtn: "← Назад",
+    budgetSet: "Указать ›",
+    settingsRates: "Курсы валют",
     navSettings: "Профиль",
     settingsPro: "PRO подписка",
     greetingMorning: "Доброе утро",
@@ -1416,13 +1408,6 @@ var I18N = {
     income: "Доход",
     expense: "Расход",
     all: "Все",
-    familyBannerTitle: "Семейный кошелек и турнир",
-    familyBannerDesc: "Совместный бюджет и экономия с членами семьи",
-    familyBannerBtn: "Войти ➔",
-    scanner: "Сканер",
-    family: "Семья",
-    newExpense: "Новый расход",
-    newIncome: "Новый доход",
     saveExpense: "Добавить расход",
     saveIncome: "Добавить доход",
     nameLabel: "Название",
@@ -1503,17 +1488,13 @@ var I18N = {
     budgetSpent: "Потрачено",
     budgetRemaining: "Остаток",
     budgetUsed: "% израсходовано · Лимит ",
-    ratesTitle: "Курсы ЦБ РУз:",
-    quickRates: "Курсы",
     convTitle: "Конвертер валют",
     convAmount: "Сумма",
     convFrom: "Из валюты",
     convTo: "В валюту",
     convResult: "Результат:",
     convDisclaimer: "По официальному курсу Центрального Банка Республики Узбекистан",
-    convOpen: "Конвертер ➔",
     approxInUzs: "сум",
-    debtsQuick: "Долги",
     debtsNav: "Учёт долгов и кредитов",
     debtsTitle: "Долги и кредиты",
     debtsLentKpi: "Мне должны",
@@ -1553,6 +1534,11 @@ var I18N = {
     addButton: "Add",
     scanReceipt: "Scan receipt",
     voiceAdd: "By voice",
+    recentOps: "Recent transactions",
+    seeAll: "See all ›",
+    backBtn: "← Back",
+    budgetSet: "Set ›",
+    settingsRates: "Exchange rates",
     navSettings: "Profile",
     settingsPro: "PRO plan",
     greetingMorning: "Good morning",
@@ -1564,13 +1550,6 @@ var I18N = {
     income: "Income",
     expense: "Expense",
     all: "All",
-    familyBannerTitle: "Family Wallet & League",
-    familyBannerDesc: "Budget together and compete for best savings",
-    familyBannerBtn: "Enter ➔",
-    scanner: "Scanner",
-    family: "Family",
-    newExpense: "New expense",
-    newIncome: "New income",
     saveExpense: "Add expense",
     saveIncome: "Add income",
     nameLabel: "Name",
@@ -1651,17 +1630,13 @@ var I18N = {
     budgetSpent: "Spent",
     budgetRemaining: "Remaining",
     budgetUsed: "% used · Limit ",
-    ratesTitle: "Official CBU rates:",
-    quickRates: "Rates",
     convTitle: "Currency converter",
     convAmount: "Amount",
     convFrom: "From currency",
     convTo: "To currency",
     convResult: "Result:",
     convDisclaimer: "Based on official Central Bank of Uzbekistan exchange rates",
-    convOpen: "Converter ➔",
     approxInUzs: "UZS",
-    debtsQuick: "Debts",
     debtsNav: "Debts & Loans Ledger",
     debtsTitle: "Debts & Loans",
     debtsLentKpi: "Owed to me",
@@ -1737,13 +1712,6 @@ function applyLanguage(lang) {
     statLabels[1].innerHTML = '<span class="dot" style="background:#FB7185"></span>' + t.expense;
   }
 
-  var famTitle = $("fam-banner-title");
-  if (famTitle) famTitle.textContent = t.familyBannerTitle;
-  var famDesc = $("fam-banner-desc");
-  if (famDesc) famDesc.textContent = t.familyBannerDesc;
-  var famBtn = $("fam-banner-btn");
-  if (famBtn) famBtn.textContent = t.familyBannerBtn;
-
   var dashSecHeader = document.querySelector(".dashboard-wide .section-header .section-title");
   if (dashSecHeader) dashSecHeader.textContent = t.dashOverviewTitle;
   var dashSecMeta = document.querySelector(".dashboard-wide .section-header .tx-meta");
@@ -1756,15 +1724,6 @@ function applyLanguage(lang) {
     dashCardTitles[2].textContent = t.dashMonthlyTitle;
   }
 
-  var qLabels = document.querySelectorAll(".quick-grid .quick-btn-label");
-  if (qLabels.length >= 5) {
-    qLabels[0].textContent = t.expense;
-    qLabels[1].textContent = t.income;
-    qLabels[2].textContent = t.scanner;
-    qLabels[3].textContent = t.family;
-    qLabels[4].textContent = t.navAi;
-  }
-
   $("fab-add-label").textContent = t.addButton;
   $("sheet-scan-label").textContent = t.scanReceipt;
   $("sheet-voice-label").textContent = t.voiceAdd;
@@ -1773,15 +1732,19 @@ function applyLanguage(lang) {
   $("label-summa").textContent = t.amountLabel;
   $("category-chips").setAttribute("aria-label", t.catLabel);
 
-  var filterPills = document.querySelectorAll(".filter-bar .pill");
+  var filterPills = document.querySelectorAll("#page-ops .filter-bar .pill");
   if (filterPills.length >= 3) {
     filterPills[0].textContent = t.all;
     filterPills[1].textContent = t.expense;
     filterPills[2].textContent = t.income;
   }
 
-  var opsHeaders = document.querySelectorAll("#page-home .section .section-title");
-  if (opsHeaders.length) opsHeaders[opsHeaders.length - 1].textContent = t.opsTitle;
+  $("ops-title").textContent = t.opsTitle;
+  $("ops-back").textContent = t.backBtn;
+  $("home-ops-title").textContent = t.recentOps;
+  $("home-ops-all").textContent = t.seeAll;
+  $("hero-budget-label").textContent = t.budgetTitle;
+  setSettingsLabel($("btn-settings-rates"), t.settingsRates);
 
   var chekHeading = document.querySelector("#page-chek h1");
   if (chekHeading) chekHeading.textContent = t.scannerTitle;
@@ -1860,12 +1823,6 @@ function applyLanguage(lang) {
   var greetEl = $("greeting");
   if (greetEl) greetEl.textContent = greet;
 
-  var lblCbu = $("lbl-cbu-rates");
-  if (lblCbu) lblCbu.textContent = t.ratesTitle;
-  var lblCbuOpen = $("lbl-cbu-open");
-  if (lblCbuOpen) lblCbuOpen.textContent = t.convOpen;
-  var quickKurs = $("quick-lbl-kurs");
-  if (quickKurs) quickKurs.textContent = t.quickRates;
   var convModalTitle = $("conv-modal-title");
   if (convModalTitle) convModalTitle.textContent = "💱 " + t.convTitle;
   var convLblAmount = $("conv-lbl-amount");
@@ -1881,8 +1838,6 @@ function applyLanguage(lang) {
   if (typeof updateCurrencyPreview === "function") updateCurrencyPreview();
   if (typeof calcConverter === "function") calcConverter();
 
-  var qDebts = $("quick-lbl-debts");
-  if (qDebts) qDebts.textContent = t.debtsQuick;
   var btnSetDebts = $("btn-settings-debts");
   setSettingsLabel(btnSetDebts, t.debtsNav);
   var debtsTitle = $("debts-main-title");
@@ -1950,24 +1905,11 @@ var liveCurrencyRates = {
   KZT: { rate: 26, diff: 0 }
 };
 
-function renderCurrencyTicker() {
-  if (!liveCurrencyRates) return;
-  var u = liveCurrencyRates.USD;
-  var e = liveCurrencyRates.EUR;
-  var r = liveCurrencyRates.RUB;
-  var k = liveCurrencyRates.KZT;
-  if ($("ticker-usd") && u) $("ticker-usd").textContent = fmt(Math.round(u.rate)) + (u.diff > 0 ? " ▲" : u.diff < 0 ? " ▼" : "");
-  if ($("ticker-eur") && e) $("ticker-eur").textContent = fmt(Math.round(e.rate)) + (e.diff > 0 ? " ▲" : e.diff < 0 ? " ▼" : "");
-  if ($("ticker-rub") && r) $("ticker-rub").textContent = fmt(Math.round(r.rate)) + (r.diff > 0 ? " ▲" : r.diff < 0 ? " ▼" : "");
-  if ($("ticker-kzt") && k) $("ticker-kzt").textContent = fmt(Math.round(k.rate)) + (k.diff > 0 ? " ▲" : k.diff < 0 ? " ▼" : "");
-}
-
 async function loadCurrencyRates() {
   try {
     var data = await apiRequest("/api/currency/rates");
     if (data && data.rates) {
       liveCurrencyRates = data.rates;
-      renderCurrencyTicker();
       updateCurrencyPreview();
       calcConverter();
     }
@@ -1990,7 +1932,6 @@ async function loadCurrencyRates() {
           }
           if (Object.keys(map).length > 0) {
             liveCurrencyRates = map;
-            renderCurrencyTicker();
             updateCurrencyPreview();
             calcConverter();
           }
@@ -2026,7 +1967,16 @@ function getRateToUzs(ccy) {
   return (liveCurrencyRates && liveCurrencyRates[ccy] && Number(liveCurrencyRates[ccy].rate)) || 1;
 }
 
+function renderRates() {
+  $("conv-rates").innerHTML = ["USD", "EUR", "RUB", "KZT"].map(function(code) {
+    var item = liveCurrencyRates && liveCurrencyRates[code];
+    var arrow = item && item.diff ? (item.diff > 0 ? " ▲" : " ▼") : "";
+    return '<div><span>' + code + '</span><b>' + (item ? fmt(item.rate) + arrow : "…") + '</b></div>';
+  }).join("");
+}
+
 function calcConverter() {
+  renderRates();
   var amount = parseFloat($("conv-amount") ? $("conv-amount").value : 0) || 0;
   var fromCcy = $("conv-from") ? $("conv-from").value : "USD";
   var toCcy = $("conv-to") ? $("conv-to").value : "UZS";
@@ -2422,14 +2372,14 @@ async function requestReceiptImagePicker(event) {
 // ==========================================
 function sahifa(nom) {
   closeAddSheet();
-  $("fab-add").classList.toggle("hidden", ["home", "stats", "budjet"].indexOf(nom) < 0);
+  $("fab-add").classList.toggle("hidden", ["home", "ops", "stats", "budjet"].indexOf(nom) < 0);
   var pages = document.querySelectorAll(".page");
   for (var i = 0; i < pages.length; i++) pages[i].classList.add("hidden");
   var target = $("page-" + nom);
   if (target) target.classList.remove("hidden");
   
   var navs = document.querySelectorAll(".nav-btn");
-  var activeNav = ["admin", "notifications", "help", "family", "debts", "pro"].indexOf(nom) >= 0 ? "settings" : nom === "chek" ? "home" : nom;
+  var activeNav = ["admin", "notifications", "help", "family", "debts", "pro"].indexOf(nom) >= 0 ? "settings" : nom === "chek" || nom === "ops" ? "home" : nom;
   for (var j = 0; j < navs.length; j++) {
     navs[j].classList.remove("active");
     if (navs[j].getAttribute("data-page") === activeNav) navs[j].classList.add("active");
@@ -2537,7 +2487,7 @@ document.addEventListener("keydown", function(event) {
 
 function setFilter(f, btn) {
   currentFilter = f;
-  var pills = document.querySelectorAll(".filter-bar .pill");
+  var pills = document.querySelectorAll("#page-ops .filter-bar .pill");
   for (var i = 0; i < pills.length; i++) pills[i].classList.remove("active");
   btn.classList.add("active");
   yangila();
@@ -3360,22 +3310,9 @@ function yangila() {
   $("ops-count").textContent = filtered.length + (t ? t.itemsCount : " ta");
   var r = $("royxat");
   
-  if (filtered.length === 0) {
-    r.innerHTML = '<div class="empty"><div class="empty-icon">📭</div><div class="empty-title">' + (t ? t.emptyTitle : "Hali yo'q") + '</div><div class="empty-desc">' + (t ? t.emptyDesc : "Birinchi operatsiyani qo'shing") + '</div></div>';
-  } else {
-    var html = "";
-    for (var j = 0; j < filtered.length; j++) {
-      var x = filtered[j];
-      var isInc = x.type === "income";
-      html += '<div class="tx-row">';
-      html += '<div class="tx-icon ' + (isInc ? 'income' : 'expense') + '">' + emojiOf(x.kategoriya) + '</div>';
-      html += '<div class="tx-info"><div class="tx-name">' + escape(x.nomi) + '</div><div class="tx-meta">' + escape(x.kategoriya) + '</div></div>';
-      html += '<div class="tx-amount ' + (isInc ? 'income' : '') + '">' + (isInc ? '+' : '−') + fmt(x.summa) + '</div>';
-      html += '<button class="tx-delete" onclick="ochir(' + x.id + ')">✕</button>';
-      html += '</div>';
-    }
-    r.innerHTML = html;
-  }
+  r.innerHTML = filtered.length ? dayGroupsHtml(filtered, 0, true) : emptyOpsHtml(t);
+  $("home-ops").innerHTML = list.length ? dayGroupsHtml(list, 8, false) : emptyOpsHtml(t);
+  $("home-ops-all").classList.toggle("hidden", !list.length);
   renderUmumiy(list);
   renderStats();
   renderDashboardInsights(list);
@@ -3452,6 +3389,67 @@ function renderDashboardInsights(list) {
     '<div class="settings-row"><span>Natija</span><b>' + fmt(monthIncome - monthExpense) + '</b></div>';
 }
 
+/* day-groups:start */
+var DAY_WORDS = {
+  uz: { today: "Bugun", yesterday: "Kecha", months: ["yanvar", "fevral", "mart", "aprel", "may", "iyun", "iyul", "avgust", "sentabr", "oktabr", "noyabr", "dekabr"] },
+  ru: { today: "Сегодня", yesterday: "Вчера", months: ["января", "февраля", "марта", "апреля", "мая", "июня", "июля", "августа", "сентября", "октября", "ноября", "декабря"] },
+  en: { today: "Today", yesterday: "Yesterday", months: ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"] }
+};
+function dayLabel(date, now, lang) {
+  var words = DAY_WORDS[lang] || DAY_WORDS.uz;
+  if (date.toDateString() === now.toDateString()) return words.today;
+  if (date.toDateString() === new Date(now.getFullYear(), now.getMonth(), now.getDate() - 1).toDateString()) return words.yesterday;
+  var month = words.months[date.getMonth()], day = date.getDate();
+  var label = lang === "en" ? month + " " + day : lang === "ru" ? day + " " + month : day + "-" + month;
+  return date.getFullYear() === now.getFullYear() ? label : label + " " + date.getFullYear();
+}
+// Newest day first. The limit cuts rows only; each total covers its whole day.
+function groupByDay(list, now, lang, limit) {
+  var rows = list.map(function(item) { return { item: item, time: new Date(item.sana).getTime() || 0 }; });
+  rows.sort(function(a, b) { return b.time - a.time; });
+  var groups = [], byKey = {}, shown = 0;
+  rows.forEach(function(row) {
+    var date = new Date(row.time), key = row.time ? date.toDateString() : "none";
+    if (!byKey[key]) {
+      byKey[key] = { label: row.time ? dayLabel(date, now, lang) : "—", total: 0, items: [] };
+      groups.push(byKey[key]);
+    }
+    var amount = Number(row.item.summa) || 0;
+    byKey[key].total += row.item.type === "income" ? amount : -amount;
+    if (!limit || shown < limit) { byKey[key].items.push(row.item); shown++; }
+  });
+  return groups.filter(function(group) { return group.items.length; });
+}
+/* day-groups:end */
+
+function txRowHtml(x, canDelete) {
+  var isInc = x.type === "income";
+  return '<div class="tx-row">' +
+    '<div class="tx-icon ' + (isInc ? 'income' : 'expense') + '">' + emojiOf(x.kategoriya) + '</div>' +
+    '<div class="tx-info"><div class="tx-name">' + escape(x.nomi) + '</div><div class="tx-meta">' + escape(x.kategoriya) + '</div></div>' +
+    '<div class="tx-amount ' + (isInc ? 'income' : '') + '">' + (isInc ? '+' : '−') + fmt(x.summa) + '</div>' +
+    (canDelete ? '<button class="tx-delete" onclick="ochir(' + x.id + ')">✕</button>' : '') + '</div>';
+}
+
+function dayGroupsHtml(list, limit, canDelete) {
+  return groupByDay(list, new Date(), currentLang, limit).map(function(group) {
+    return '<div class="day-head"><span>' + group.label + '</span><span>' + (group.total < 0 ? '−' : '+') + fmt(Math.abs(group.total)) + '</span></div>' +
+      '<div class="day-list">' + group.items.map(function(x) { return txRowHtml(x, canDelete); }).join("") + '</div>';
+  }).join("");
+}
+
+function emptyOpsHtml(t) {
+  return '<div class="empty"><div class="empty-icon">📭</div><div class="empty-title">' + (t ? t.emptyTitle : "Hali yo'q") + '</div><div class="empty-desc">' + (t ? t.emptyDesc : "Birinchi operatsiyani qo'shing") + '</div></div>';
+}
+
+function renderHeroBudget(spent, limit) {
+  var t = I18N[currentLang] || I18N.uz;
+  $("hero-budget-value").textContent = limit ? fmt(spent) + " / " + fmt(limit) : t.budgetSet;
+  $("hero-budget-track").classList.toggle("hidden", !limit);
+  $("hero-budget-fill").style.width = (limit ? Math.min(100, spent / limit * 100) : 0) + "%";
+  $("hero-budget-fill").classList.toggle("over", spent > limit);
+}
+
 function renderBudgetSummary(list) {
   var input = $("budget-limit");
   if (!input) return;
@@ -3463,6 +3461,7 @@ function renderBudgetSummary(list) {
     return item.type !== "income" && date.getFullYear() === month.getFullYear() &&
       date.getMonth() === month.getMonth() ? total + (Number(item.summa) || 0) : total;
   }, 0);
+  renderHeroBudget(spent, limit);
   var summary = $("budget-summary");
   var t = (typeof I18N !== "undefined" && I18N[currentLang]) ? I18N[currentLang] : (typeof I18N !== "undefined" ? I18N.uz : null);
   if (!limit) {
