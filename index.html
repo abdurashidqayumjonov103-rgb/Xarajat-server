@@ -269,6 +269,7 @@ body:not(.dark) .bottom-nav { background: rgba(255, 255, 255, .92); }
 .sheet-panel:focus { outline: none; }
 body:not(.dark) .sheet-panel { background: #fff; }
 body.sheet-open { overflow: hidden; }
+body.sheet-open .toast { bottom: auto; top: calc(16px + env(safe-area-inset-top)); }
 @keyframes sheet-up { from { transform: translateY(100%); } }
 .sheet-grab { padding: 10px 0 14px; cursor: pointer; }
 .sheet-grab::before { content: ""; display: block; width: 40px; height: 5px; margin: 0 auto; border-radius: 3px; background: var(--border-2); }
@@ -2158,7 +2159,8 @@ function hideLoader() {
     status.textContent = "";
     status.classList.add("hidden");
   }
-  sahifa("home");
+  // A slow server can finish loading after the user has started an entry.
+  if ($("add-sheet").classList.contains("hidden")) sahifa("home");
 }
 function friendlyErrorMessage(error) {
   var text = typeof error === "string" ? error : error && error.message || "";
@@ -2473,6 +2475,15 @@ function setType(type) {
     $("label-nomi").textContent = t ? t.sourceLabel : "Manba";
     $("nomi").placeholder = t ? t.nameIncomePlaceholder : "Masalan: Oylik maosh";
   }
+  fillCategorySelect($("kategoriya"), type);
+  // Receipts are always saved as expenses.
+  fillCategorySelect($("chek-kategoriya"), "expense");
+  $("seg-expense").classList.toggle("active", type === "expense");
+  $("seg-income").classList.toggle("active", type === "income");
+  renderCategoryChips();
+}
+
+function fillCategorySelect(select, type) {
   var list = (type === "income") ? KAT_INCOME : KAT_EXPENSE;
   var custom = loadCustomCategories()[type] || [];
   list = list.concat(custom.filter(function(item) {
@@ -2482,13 +2493,9 @@ function setType(type) {
   for (var i = 0; i < list.length; i++) {
     html += '<option value="' + escape(list[i].v) + '">' + escape(list[i].e) + ' ' + escape(list[i].v) + '</option>';
   }
-  var chosen = $("kategoriya").value;
-  $("kategoriya").innerHTML = html;
-  if (list.some(function(item) { return item.v === chosen; })) $("kategoriya").value = chosen;
-  $("seg-expense").classList.toggle("active", type === "expense");
-  $("seg-income").classList.toggle("active", type === "income");
-  renderCategoryChips();
-  $("chek-kategoriya").innerHTML = html;
+  var chosen = select.value;
+  select.innerHTML = html;
+  if (list.some(function(item) { return item.v === chosen; })) select.value = chosen;
 }
 
 function renderCategoryChips() {
@@ -2514,6 +2521,7 @@ function openAddSheet(type) {
 }
 
 function closeAddSheet() {
+  if ($("btn-save").disabled) return; // a save is running; its result decides
   $("add-sheet").classList.add("hidden");
   document.body.classList.remove("sheet-open");
 }
@@ -2568,6 +2576,7 @@ async function qosh() {
     $("nomi").value = ""; $("summa").value = "";
     if ($("currency-convert-preview")) { $("currency-convert-preview").style.display = "none"; $("currency-convert-preview").textContent = ""; }
     if ($("tx-currency")) $("tx-currency").value = "UZS";
+    $("btn-save").disabled = false;
     closeAddSheet();
     yangila();
     toast(saved ? "Hisob serverga saqlandi" : "Qurilmada saqlandi", "success");
