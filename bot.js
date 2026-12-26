@@ -227,9 +227,9 @@ const TRANSLATIONS = {
 };
 for (const lang of Object.keys(TRANSLATIONS)) {
   TRANSLATIONS[lang].help += '\n' + {
-    uz: '🔹 /hisobot — Bugungi hisobot. Har kuni soat 21:00 da o‘zi ham keladi',
-    ru: '🔹 /hisobot — Отчёт за сегодня. Каждый день в 21:00 приходит сам',
-    en: '🔹 /hisobot — Today’s report. It also arrives every day at 21:00'
+    uz: '🔹 /hisobot — Bugungi hisobot. Yozuv kiritgan kuningiz soat 21:00 da o‘zi ham keladi',
+    ru: '🔹 /hisobot — Отчёт за сегодня. В дни с записями приходит сам в 21:00',
+    en: '🔹 /hisobot — Today’s report. It also arrives at 21:00 on days you record something'
   }[lang] + '\n\n' + TRANSLATIONS[lang].voiceGuide;
 }
 
@@ -307,7 +307,11 @@ async function telegram(method, payload) {
     body: JSON.stringify(payload)
   });
   const data = await response.json();
-  if (!response.ok || !data.ok) throw new Error(data.description || 'Telegram API xatosi');
+  if (!response.ok || !data.ok) {
+    const error = new Error(data.description || 'Telegram API xatosi');
+    error.retryAfter = data.parameters && data.parameters.retry_after;
+    throw error;
+  }
   return data.result;
 }
 
@@ -823,6 +827,12 @@ function reportKeyboard(lang, enabled) {
   return { inline_keyboard: buttons };
 }
 
+// Til ilovada ham o‘zgaradi, shuning uchun hisobot oldidan bazadan qayta o‘qiladi.
+function getReportLanguage(userId, database = supabase) {
+  userLanguages.delete(String(userId));
+  return getUserLanguage(userId, database);
+}
+
 async function sendDailyReport(chatId, text, lang) {
   await telegram('sendMessage', { chat_id: chatId, text, parse_mode: 'HTML', reply_markup: reportKeyboard(lang, true) });
 }
@@ -830,7 +840,7 @@ async function sendDailyReport(chatId, text, lang) {
 async function handleReportCommand(message, database = supabase) {
   const chatId = message.chat.id;
   if (message.chat.type && message.chat.type !== 'private') return;
-  const lang = await getUserLanguage(chatId, database);
+  const lang = await getReportLanguage(chatId, database);
   const r = dailyReport.textsFor(lang);
   try {
     const enabled = await dailyReport.isReportEnabled(database, chatId);
@@ -1537,7 +1547,7 @@ async function startBot() {
   }
   console.log('Xarajat AI Telegram bot ishga tushdi.');
   if (supabase) {
-    dailyReport.startDailyReports({ db: supabase, send: sendDailyReport, getLanguage: id => getUserLanguage(id, supabase) });
+    dailyReport.startDailyReports({ db: supabase, send: sendDailyReport, getLanguage: id => getReportLanguage(id, supabase) });
   }
   let offset = 0;
 
@@ -1615,6 +1625,7 @@ module.exports = {
   handleCurrencyCommand,
   handleDebtsCommand,
   handleReportCommand,
+  getReportLanguage,
   handleAdminCommand,
   isAdmin,
   startBot

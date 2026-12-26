@@ -82,7 +82,8 @@ test('Sunday adds the week against the previous one', () => {
   const sunday = new Date('2026-12-27T16:05:00Z');
   const text = buildDailyReport([
     row('a', 30000, 'Transport', '2026-12-27T08:00:00Z'), row('a', 50000, 'Transport', '2026-12-21T08:00:00Z'),
-    row('a', 100000, 'Transport', '2026-12-20T08:00:00Z')
+    row('a', 40000, 'Transport', '2026-12-20T08:00:00Z'), row('a', 30000, 'Transport', '2026-12-18T08:00:00Z'),
+    row('a', 30000, 'Transport', '2026-12-16T08:00:00Z')
   ], 'uz', sunday);
   assert.match(text, /Shu hafta: 80 000 so‘m/);
   assert.match(text, /20% kam/);
@@ -126,4 +127,43 @@ test('more than a thousand entries are all counted', async () => {
   for (let i = 0; i < 1500; i++) db.tables.transactions.push(row('a', 1000, 'Transport', '2026-12-25T07:00:00Z'));
   const { sent } = await run(db);
   assert.match(sent.find(x => x.id === 1).text, /1 555 000 so‘m/);
+});
+
+test('both apostrophe spellings are one category', () => {
+  const text = buildDailyReport([row('a', 7000, "Sog'liq", '2026-12-25T08:00:00Z'), row('a', 5000, 'Sog‘liq', '2026-12-25T09:00:00Z')], 'ru', NOW);
+  assert.match(text, /💊 Здоровье · 12 000/);
+  assert.doesNotMatch(text, /liq/);
+});
+
+test('a new user is compared with the days they have used the app', () => {
+  const rows = [22, 23, 24, 25].map(d => row('a', 100000, 'Transport', '2026-12-' + d + 'T08:00:00Z'));
+  assert.doesNotMatch(buildDailyReport(rows, 'uz', NOW), /Odatdagi/);
+  rows[3].amount = 40000;
+  assert.match(buildDailyReport(rows, 'uz', NOW), /kam\. O‘rtacha kunlik xarajat: 100 000/);
+});
+
+test('a nearly empty last week gives no percentage', () => {
+  const text = buildDailyReport([row('a', 50000, 'Transport', '2026-12-27T08:00:00Z'), row('a', 1000, 'Transport', '2026-12-16T08:00:00Z')], 'uz', new Date('2026-12-27T16:05:00Z'));
+  assert.match(text, /Shu hafta: 50 000 so‘m/);
+  assert.doesNotMatch(text, /%/);
+});
+
+test('a rate limit is waited out, any other failure is not repeated', async () => {
+  let limited = 0, broken = 0;
+  await run(setup(), { sleep: async () => {}, send: async id => {
+    if (id === 1 && ++limited === 1) throw Object.assign(new Error('Too Many Requests'), { retryAfter: 3 });
+    if (id === 2) { broken++; throw new Error('timeout'); }
+  } });
+  assert.deepEqual([limited, broken], [2, 1]);
+});
+
+test('nothing goes out after 23:00, even if the run started earlier', async () => {
+  assert.equal((await run(setup(), { now: new Date('2026-12-25T18:01:00Z') })).sent.length, 0);
+  let calls = 0;
+  const late = await run(setup(), { clock: () => (++calls > 1 ? new Date('2026-12-25T18:01:00Z') : NOW) });
+  assert.equal(late.sent.length, 1);
+});
+
+test('odd category names do not break the report', () => {
+  assert.match(buildDailyReport([row('a', 5000, 'constructor', '2026-12-25T08:00:00Z')], 'en', NOW), /📦 constructor · 5 000/);
 });

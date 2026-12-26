@@ -682,3 +682,12 @@ test('/hisobot sends the day and its button turns the daily report off', async (
   assert.equal(settings.get('daily_report_off:777'), 'true');
   assert.equal(messages[2].reply_markup.inline_keyboard.at(-1)[0].callback_data, 'report_on');
 });
+
+test('the report language is read fresh, not from the cache', async () => {
+  const { getReportLanguage } = require('../bot');
+  let saved = 'uz';
+  const database = { from: () => ({ select() { return this; }, eq() { return this; }, maybeSingle: async () => ({ data: { value: saved } }) }) };
+  assert.equal(await getReportLanguage(778, database), 'uz');
+  saved = 'ru';
+  assert.equal(await getReportLanguage(778, database), 'ru');
+});
