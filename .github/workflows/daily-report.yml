@@ -1,0 +1,15 @@
+# Render serveri uxlab qolgan bo'lsa, soat 21:00 (Toshkent) dagi hisobot uchun uyg'otadi.
+# Ikkinchi urinish birinchisi kechiksa yoki o'tib ketsa kerak; hisobot baribir kuniga bir marta ketadi.
+name: Kunlik hisobot uchun serverni uyg'otish
+on:
+  schedule:
+    - cron: '3 16 * * *'
+    - cron: '33 16 * * *'
+  workflow_dispatch:
+permissions: {}
+jobs:
+  wake:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - run: curl -fsS --retry 4 --retry-delay 15 --retry-all-errors --max-time 60 -o /dev/null https://xarajat-server-yni2.onrender.com/

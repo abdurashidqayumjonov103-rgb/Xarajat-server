@@ -655,3 +655,30 @@ test('assistant backend call carries a timeout signal', async () => {
   });
   assert.ok(signal instanceof AbortSignal);
 });
+
+test('/hisobot sends the day and its button turns the daily report off', async () => {
+  const { handleReportCommand } = require('../bot');
+  const settings = new Map(), messages = [];
+  const database = { from(table) {
+    let key;
+    const query = {
+      select() { return this; }, order() { return this; }, gte() { return this; }, lt() { return this; },
+      eq(column, value) { if (column === 'key') key = value; return this; },
+      range: async () => ({ data: [{ id: 1, type: 'expense', amount: 20000, category: 'Transport', date: new Date().toISOString() }], error: null }),
+      maybeSingle: async () => ({ data: table === 'users' ? { id: 'u' } : settings.has(key) ? { value: settings.get(key) } : null, error: null }),
+      upsert: async row => { settings.set(row.key, row.value); return { error: null }; }
+    };
+    return query;
+  } };
+  const originalFetch = global.fetch;
+  global.fetch = async (url, options) => { if (/sendMessage$/.test(url)) messages.push(JSON.parse(options.body)); return jsonResponse({ ok: true, result: {} }); };
+  try {
+    await handleReportCommand({ chat: { id: 777, type: 'private' } }, database);
+    await handleCallbackQuery({ id: 'x', from: { id: 777 }, data: 'report_off' }, database);
+    await handleReportCommand({ chat: { id: 777, type: 'private' } }, database);
+  } finally { global.fetch = originalFetch; }
+  assert.match(messages[0].text, /20 000 so‘m/);
+  assert.equal(messages[0].reply_markup.inline_keyboard.at(-1)[0].callback_data, 'report_off');
+  assert.equal(settings.get('daily_report_off:777'), 'true');
+  assert.equal(messages[2].reply_markup.inline_keyboard.at(-1)[0].callback_data, 'report_on');
+});

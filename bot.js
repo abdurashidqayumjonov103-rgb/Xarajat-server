@@ -1,5 +1,6 @@
 require('dotenv').config();
 const { createClient } = require('@supabase/supabase-js');
+const dailyReport = require('./daily-report');
 
 const TOKEN = process.env.BOT_TOKEN || process.env.TELEGRAM_BOT_TOKEN || '';
 const DEFAULT_WEBAPP_URL = 'https://xarajat-server-yni2.onrender.com';
@@ -225,7 +226,11 @@ const TRANSLATIONS = {
   }
 };
 for (const lang of Object.keys(TRANSLATIONS)) {
-  TRANSLATIONS[lang].help += '\n\n' + TRANSLATIONS[lang].voiceGuide;
+  TRANSLATIONS[lang].help += '\n' + {
+    uz: '🔹 /hisobot — Bugungi hisobot. Har kuni soat 21:00 da o‘zi ham keladi',
+    ru: '🔹 /hisobot — Отчёт за сегодня. Каждый день в 21:00 приходит сам',
+    en: '🔹 /hisobot — Today’s report. It also arrives every day at 21:00'
+  }[lang] + '\n\n' + TRANSLATIONS[lang].voiceGuide;
 }
 
 const userLanguages = new Map();
@@ -808,6 +813,51 @@ async function handleDebtsCommand(message, database = supabase) {
   }
 }
 
+function reportKeyboard(lang, enabled) {
+  const t = TRANSLATIONS[lang] || TRANSLATIONS.uz, r = dailyReport.textsFor(lang);
+  const buttons = [];
+  if (WEBAPP_URL) {
+    buttons.push([{ text: t.openApp, web_app: { url: WEBAPP_URL + (WEBAPP_URL.includes('?') ? '&' : '?') + 'lang=' + encodeURIComponent(lang) } }]);
+  }
+  buttons.push([enabled ? { text: r.turnOff, callback_data: 'report_off' } : { text: r.turnOn, callback_data: 'report_on' }]);
+  return { inline_keyboard: buttons };
+}
+
+async function sendDailyReport(chatId, text, lang) {
+  await telegram('sendMessage', { chat_id: chatId, text, parse_mode: 'HTML', reply_markup: reportKeyboard(lang, true) });
+}
+
+async function handleReportCommand(message, database = supabase) {
+  const chatId = message.chat.id;
+  if (message.chat.type && message.chat.type !== 'private') return;
+  const lang = await getUserLanguage(chatId, database);
+  const r = dailyReport.textsFor(lang);
+  try {
+    const enabled = await dailyReport.isReportEnabled(database, chatId);
+    const { data: user, error } = await database.from('users').select('id').eq('telegram_id', chatId).maybeSingle();
+    if (error) throw new Error(error.message);
+    const now = new Date();
+    const text = user && dailyReport.buildDailyReport(await dailyReport.loadReportRows(database, user.id, now), lang, now);
+    await telegram('sendMessage', { chat_id: chatId, text: text || r.empty, parse_mode: 'HTML', reply_markup: reportKeyboard(lang, enabled) });
+  } catch (error) {
+    console.error('Hisobot buyrug‘i xatosi:', error.message);
+    await telegram('sendMessage', { chat_id: chatId, text: r.failed });
+  }
+}
+
+async function handleReportToggle(query, database = supabase) {
+  const chatId = query.from.id, enabled = query.data === 'report_on';
+  const lang = await getUserLanguage(chatId, database);
+  const r = dailyReport.textsFor(lang);
+  try {
+    await dailyReport.setReportEnabled(database, chatId, enabled);
+    await telegram('sendMessage', { chat_id: chatId, text: enabled ? r.on : r.off });
+  } catch (error) {
+    console.error('Hisobot sozlamasi xatosi:', error.message);
+    await telegram('sendMessage', { chat_id: chatId, text: r.failed });
+  }
+}
+
 function planDurationMonths(planId) {
   const explicitMonths = String(planId || '').match(/^months_(\d{1,2})$/);
   if (explicitMonths) {
@@ -1082,6 +1132,11 @@ async function handleCallbackQuery(query, database = supabase) {
 
   if (data.startsWith('aiundo:')) {
     await handleAssistantUndo(query);
+    return;
+  }
+
+  if (data === 'report_on' || data === 'report_off') {
+    await handleReportToggle(query, database);
     return;
   }
 
@@ -1481,6 +1536,9 @@ async function startBot() {
     throw new Error('BOT_TOKEN, ADMIN_ID, BOT_INTERNAL_SECRET va WEBAPP_URL muhit o‘zgaruvchilarini sozlang.');
   }
   console.log('Xarajat AI Telegram bot ishga tushdi.');
+  if (supabase) {
+    dailyReport.startDailyReports({ db: supabase, send: sendDailyReport, getLanguage: id => getUserLanguage(id, supabase) });
+  }
   let offset = 0;
 
   while (true) {
@@ -1517,6 +1575,8 @@ async function startBot() {
           await handleCurrencyCommand(update.message);
         } else if (/^\/(?:qarz(?:lar)?|debts?|kredit)(?:@\w+)?(?:\s|$)/i.test(update.message.text)) {
           await handleDebtsCommand(update.message);
+        } else if (/^\/(?:hisobot|report|otchet)(?:@\w+)?(?:\s|$)/i.test(update.message.text)) {
+          await handleReportCommand(update.message);
         } else if (update.message.text.startsWith('/')) {
           await handleAdminCommand(update.message);
         } else if (isPrivateChat) {
@@ -1554,6 +1614,7 @@ module.exports = {
   handleHelpCommand,
   handleCurrencyCommand,
   handleDebtsCommand,
+  handleReportCommand,
   handleAdminCommand,
   isAdmin,
   startBot
