@@ -533,6 +533,8 @@ app.get(['/', '/index.html'], (req, res) => {
   res.sendFile(path.join(__dirname, 'index.html'));
 });
 
+app.get('/ping', (req, res) => res.type('text').send('ok'));
+
 app.get('/health', async (req, res) => {
   const checks = {
     databaseConfigured: Boolean(supabase),
@@ -2802,4 +2804,7 @@ module.exports = {
 };
 if (require.main === module) {
   require('./bot.js').startBot().catch(err => console.error('Bot xatosi:', err));
+  if (process.env.KEEP_AWAKE !== 'false') {
+    require('./keep-awake').startKeepAwake({ url: process.env.RENDER_EXTERNAL_URL });
+  }
 }
