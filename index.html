@@ -179,11 +179,6 @@ body.dark .bottom-nav { background: rgba(17,24,39,0.88); }
 .receipt-pro-lock h2 { margin-bottom: 8px; font-size: 19px; line-height: 1.3; }
 .receipt-pro-lock p { margin-bottom: 16px; color: #C8C0AA; font-size: 13px; line-height: 1.6; }
 .receipt-pro-lock .btn { color: #15120B; background: linear-gradient(135deg,#D8B65D,#A97922); box-shadow: none; }
-@media (max-width: 380px) {
-  .nav-btn { font-size: 9px; }
-  .nav-btn svg { width: 20px; height: 20px; }
-  .pro-hero { padding: 20px; }
-}
 
 :root, body.dark {
   color-scheme: dark;
@@ -238,10 +233,13 @@ body:not(.dark) .bottom-nav { background: rgba(255, 255, 255, .92); }
 .page-back.icon { display: grid; place-items: center; width: 38px; height: 38px; padding: 0; font-size: 16px; }
 .page-head { min-height: 38px; }
 .hero-stats { align-items: end; }
+.hero-amount .currency { white-space: nowrap; }
 .hero-stat-value b, .hero-amount b { font-weight: inherit; }
+.page-head > :last-child:not(h1) { flex-shrink: 0; }
+#fam-bar { background: #3EE6A0; }
 .hero-note { position: relative; z-index: 1; margin-top: 8px; color: rgba(255, 255, 255, .78); font-size: 13px; }
 .hero .hero-budget-track { position: relative; z-index: 1; margin-top: 16px; }
-.hero-title { position: relative; z-index: 1; color: #fff; font-size: 20px; font-weight: 800; line-height: 1.25; }
+.hero-title { overflow-wrap: anywhere; position: relative; z-index: 1; color: #fff; font-size: 20px; font-weight: 800; line-height: 1.25; }
 .hero .status-chip:not(.pro-chip) { background: rgba(255, 255, 255, .14); color: #fff; }
 .hero-top { position: relative; z-index: 1; display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
 .hero-top.center { align-items: center; }
@@ -254,7 +252,7 @@ body:not(.dark) .bottom-nav { background: rgba(255, 255, 255, .92); }
 .status-chip.warn { background: var(--warning-soft); color: var(--warning); }
 .status-chip.bad { background: var(--danger-soft); color: var(--danger); }
 .status-chip.muted { background: var(--surface-3); color: var(--text-2); }
-.list-row { display: flex; align-items: center; gap: 12px; width: 100%; padding: 12px 0; border: 0; border-bottom: 1px solid var(--border); background: none; color: var(--text); font: inherit; text-align: left; }
+.list-row { overflow-wrap: anywhere; display: flex; align-items: center; gap: 12px; width: 100%; padding: 12px 0; border: 0; border-bottom: 1px solid var(--border); background: none; color: var(--text); font: inherit; text-align: left; }
 button.list-row { cursor: pointer; }
 .list-row:last-child { border-bottom: 0; }
 .card .list-row:last-child { padding-bottom: 2px; }
@@ -343,11 +341,14 @@ body:not(.dark) .ai-bubble.user { color: #fff; }
 .skeleton-icon { flex-shrink: 0; width: 40px; height: 40px; border-radius: 12px; }
 .skeleton-block { height: 72px; margin-bottom: 12px; border-radius: 14px; }
 @keyframes skeleton-move { from { background-position: 200% 0; } to { background-position: 0 0; } }
-.syncing #balans, .syncing .hero-stat-value { color: transparent; border-radius: 8px; background: rgba(255, 255, 255, .14); }
+.syncing #balans, .syncing [data-account-data] .hero-stat-value { color: transparent; border-radius: 8px; background: rgba(255, 255, 255, .14); }
 .syncing #dashboard-monthly .hero-amount b { color: transparent; border-radius: 8px; background: rgba(255, 255, 255, .14); }
 @media (prefers-reduced-motion: reduce) { .skeleton { animation: none !important; } }
 .syncing #balans { display: inline-block; min-width: 150px; }
-.syncing .hero-stat-value { width: 84px; }
+.syncing [data-account-data] .hero-stat-value { width: 84px; }
+.syncing #budget-summary .hero-amount, .syncing #budget-summary .hero-note { width: 60%; color: transparent; border-radius: 8px; background: rgba(255, 255, 255, .14); }
+.syncing #budget-summary .currency { opacity: 0; }
+.syncing #budget-summary .hero-budget-track span { visibility: hidden; }
 #balans, .hero-stat-value { font-variant-numeric: tabular-nums; }
 .nav-btn, .pill, .chip-btn, .page-back, .section-action { transition: transform .12s ease, background-color .15s ease, color .15s ease; }
 .nav-btn:active, .pill:active, .chip-btn:active, .page-back:active, .section-action:active { transform: scale(.95); }
@@ -385,6 +386,14 @@ body.sheet-open .toast { bottom: auto; top: calc(16px + env(safe-area-inset-top)
 .sheet-alt { display: flex; gap: 10px; margin-top: 12px; }
 .sheet-alt button { flex: 1; min-width: 0; min-height: 48px; padding: 8px 10px; border: 0; border-radius: 14px; background: var(--surface-2); color: var(--text); display: flex; align-items: center; justify-content: center; gap: 8px; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; }
 .sheet-alt svg { flex-shrink: 0; width: 20px; height: 20px; stroke: currentColor; stroke-width: 2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+@media (max-width: 380px) {
+  .hero-amount { font-size: 28px; overflow-wrap: anywhere; }
+  .page-head { gap: 8px; }
+  .page-head h1 { font-size: 20px; }
+  .nav-btn { font-size: 9px; }
+  .nav-btn svg { width: 20px; height: 20px; }
+  .pro-hero { padding: 20px; }
+}
 .settings-actions { display: grid; gap: 0; padding-bottom: 6px; }
 .settings-actions .section-title { margin-bottom: 6px; }
 .settings-link { display: flex; align-items: center; gap: 14px; width: 100%; padding: 13px 2px; background: none; border: 0; border-bottom: 1px solid var(--border); color: var(--text); font: inherit; font-size: 15px; font-weight: 600; text-align: left; cursor: pointer; transition: opacity 150ms; }
@@ -878,13 +887,13 @@ if (isWinterSeason(new Date())) document.body.classList.add("winter");
       </div>
     </div>
     <div class="segment admin-tabs" role="tablist">
-      <button type="button" class="active" id="admin-tab-overview" onclick="adminTab('overview')" role="tab" aria-selected="true">Umumiy</button>
-      <button type="button" id="admin-tab-payments" onclick="adminTab('payments')" role="tab" aria-selected="false">To‘lovlar</button>
-      <button type="button" id="admin-tab-subs" onclick="adminTab('subs')" role="tab" aria-selected="false">Obunalar</button>
-      <button type="button" id="admin-tab-settings" onclick="adminTab('settings')" role="tab" aria-selected="false">Sozlamalar</button>
+      <button type="button" class="active" id="admin-tab-overview" aria-controls="admin-panel-overview" onclick="adminTab('overview')" role="tab" aria-selected="true">Umumiy</button>
+      <button type="button" id="admin-tab-payments" aria-controls="admin-panel-payments" onclick="adminTab('payments')" role="tab" aria-selected="false">To‘lovlar</button>
+      <button type="button" id="admin-tab-subs" aria-controls="admin-panel-subs" onclick="adminTab('subs')" role="tab" aria-selected="false">Obunalar</button>
+      <button type="button" id="admin-tab-settings" aria-controls="admin-panel-settings" onclick="adminTab('settings')" role="tab" aria-selected="false">Sozlamalar</button>
     </div>
 
-    <div data-admin-tab="overview">
+    <div id="admin-panel-overview" role="tabpanel" aria-labelledby="admin-tab-overview" data-admin-tab="overview">
       <section class="hero">
         <div class="hero-label">Jami daromad</div>
         <div class="hero-amount"><span id="admin-revenue">—</span><span class="currency">so‘m</span></div>
@@ -901,7 +910,7 @@ if (isWinterSeason(new Date())) document.body.classList.add("winter");
       </section>
     </div>
 
-    <div class="hidden" data-admin-tab="payments">
+    <div class="hidden" id="admin-panel-payments" role="tabpanel" aria-labelledby="admin-tab-payments" data-admin-tab="payments">
       <div class="admin-kpis" style="grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:12px">
         <div class="admin-kpi"><span>Tekshiruvda</span><b id="admin-review-count" style="color:var(--warning)">—</b></div>
         <div class="admin-kpi"><span>Chek kutilmoqda</span><b id="admin-pending-count">—</b></div>
@@ -911,7 +920,7 @@ if (isWinterSeason(new Date())) document.body.classList.add("winter");
       <div id="admin-payments"><div class="card tx-meta">Yuklanmoqda…</div></div>
     </div>
 
-    <div class="hidden" data-admin-tab="subs">
+    <div class="hidden" id="admin-panel-subs" role="tabpanel" aria-labelledby="admin-tab-subs" data-admin-tab="subs">
       <div class="admin-layout">
         <section class="card">
           <div class="section-title">Obunani boshqarish</div>
@@ -932,7 +941,7 @@ if (isWinterSeason(new Date())) document.body.classList.add("winter");
       </div>
     </div>
 
-    <div class="hidden" data-admin-tab="settings">
+    <div class="hidden" id="admin-panel-settings" role="tabpanel" aria-labelledby="admin-tab-settings" data-admin-tab="settings">
       <details class="card faq" open>
         <summary class="section-title">Foydalanuvchilarga xabar yuborish</summary>
         <div class="form-group"><label class="form-label" for="admin-broadcast">Xabar matni</label><textarea id="admin-broadcast" class="input" rows="4" maxlength="4000" placeholder="Xabaringiz..."></textarea></div>
@@ -1005,8 +1014,8 @@ if (isWinterSeason(new Date())) document.body.classList.add("winter");
             Barcha oila a’zolari xarajatlarini bitta hamyonda jamlang, oylik byudjet limitini belgilang va kim eng ko‘p tejaganini aniqlang!
           </p>
           <div class="segment" style="position:relative;z-index:1;background:rgba(0,0,0,.25)">
-            <button type="button" class="active" onclick="toggleFamilyAction('create')" id="btn-tab-create">+ Oila yaratish</button>
-            <button type="button" onclick="toggleFamilyAction('join')" id="btn-tab-join">Qo‘shilish</button>
+            <button type="button" class="active" aria-pressed="true" onclick="toggleFamilyAction('create')" id="btn-tab-create">+ Oila yaratish</button>
+            <button type="button" aria-pressed="false" onclick="toggleFamilyAction('join')" id="btn-tab-join">Qo‘shilish</button>
           </div>
         </section>
 
@@ -2493,7 +2502,9 @@ function currencyLabel() {
 }
 function money(n) { return fmt(n) + " " + currencyLabel(); }
 /* format-helpers:end */
-function escape(s) { var d=document.createElement("div"); d.textContent=s; return d.innerHTML; }
+function escape(s) {
+  return s == null ? "" : String(s).replace(/[&<>"']/g, function(c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; });
+}
 function telegramInitData() {
   var webApp = window.Telegram && window.Telegram.WebApp;
   if (webApp && typeof webApp.initData === "string" && webApp.initData) {
@@ -2885,7 +2896,7 @@ async function requestReceiptImagePicker(event) {
 // ==========================================
 function sahifa(nom) {
   closeAddSheet();
-  $("fab-add").classList.toggle("hidden", ["home", "ops", "stats", "budjet"].indexOf(nom) < 0);
+  $("fab-add").classList.toggle("hidden", ["home", "ops", "stats"].indexOf(nom) < 0);
   var pages = document.querySelectorAll(".page");
   for (var i = 0; i < pages.length; i++) pages[i].classList.add("hidden");
   var target = $("page-" + nom);
@@ -3513,7 +3524,7 @@ function renderChat() {
     if (actions.children.length) bubble.appendChild(actions);
     box.appendChild(bubble);
   });
-  box.scrollTop = box.scrollHeight;
+  box.scrollTop = aiChat.length ? box.scrollHeight : 0;
 }
 
 function aiPush(item) {
@@ -3976,11 +3987,16 @@ function paymentTone(status) {
 function budgetState(spent, limit, now) {
   var daysLeft = new Date(now.getFullYear(), now.getMonth() + 1, 0).getDate() - now.getDate() + 1;
   var left = limit - spent;
-  return { left: left, percent: Math.round(spent / limit * 100), over: left < 0, perDay: left > 0 ? Math.floor(left / daysLeft) : 0 };
+  return { left: left, percent: spent < limit ? Math.min(99, Math.round(spent / limit * 100)) : Math.round(spent / limit * 100), over: left < 0, perDay: left > 0 ? Math.floor(left / daysLeft) : 0 };
 }
 function reviewFirst(list) {
   var waiting = function(item) { return item.status === "review"; };
   return list.filter(waiting).concat(list.filter(function(item) { return !waiting(item); }));
+}
+// Emoji ikki belgidan iborat, charAt(0) uni buzadi.
+function firstLetter(name) {
+  var match = String(name || "").trim().match(/^(?:[\uD800-\uDBFF][\uDC00-\uDFFF]|[\s\S])/);
+  return match ? match[0].toUpperCase() : "?";
 }
 /* page-helpers:end */
 
@@ -4043,9 +4059,7 @@ function renderProfile() {
   var name = webAppUser && webAppUser.first_name ||
     currentUser && currentUser.first_name || "Abdurashid";
   profileName.textContent = name;
-  $("profile-avatar").textContent = name.split(/\s+/).slice(0, 2).map(function(part) {
-    return part.charAt(0).toUpperCase();
-  }).join("") || "XA";
+  $("profile-avatar").textContent = name.split(/\s+/).slice(0, 2).map(firstLetter).join("") || "XA";
   var userId = currentUser && currentUser.telegram_id || telegramUserId();
   $("profile-id").textContent = userId ? "Telegram ID · " + userId : "Telegram profilingiz";
   var activePro = clientProIsActive();
@@ -4637,7 +4651,7 @@ async function loadAdminPanel() {
     $("admin-plans").innerHTML = planHtml || '<div class="list-row">Faol tarif yo‘q</div>';
 
     var userRow = function(telegramId, name, meta, chip) {
-      return '<button class="list-row" type="button" onclick="selectAdminUser(' + telegramId + ')"><span class="list-avatar">' + escape(String(name).charAt(0).toUpperCase()) +
+      return '<button class="list-row" type="button" onclick="selectAdminUser(' + telegramId + ')"><span class="list-avatar">' + escape(firstLetter(name)) +
         '</span><span class="list-main"><b>' + escape(name) + '</b><span class="tx-meta" style="display:block">' + meta + '</span></span>' + chip + '<span class="settings-link-chev">›</span></button>';
     };
     $("admin-users").innerHTML = users.length ? users.map(function(item) {
@@ -4825,6 +4839,8 @@ function toggleFamilyAction(mode) {
   if (btnCreate && btnJoin) {
     btnCreate.className = isCreate ? "active" : "";
     btnJoin.className = isCreate ? "" : "active";
+    btnCreate.setAttribute("aria-pressed", String(isCreate));
+    btnJoin.setAttribute("aria-pressed", String(!isCreate));
   }
 }
 
@@ -4878,8 +4894,8 @@ function renderFamilyDashboard(wallet) {
 
   var bar = $("fam-bar");
   bar.style.width = Math.min(100, Math.max(0, percent)) + "%";
-  if (percent >= 90) bar.style.background = "var(--danger)";
-  else if (percent >= 75) bar.style.background = "var(--warning)";
+  if (percent >= 90) bar.style.background = "#FF7181";
+  else if (percent >= 75) bar.style.background = "#E5BE66";
   else bar.style.background = "";
 
   var champion = (wallet.members || []).find(function(m) { return m.isChampion; });
@@ -4895,7 +4911,7 @@ function renderFamilyDashboard(wallet) {
   for (var i = 0; i < (wallet.members || []).length; i++) {
     var m = wallet.members[i];
     var isOwner = m.role === "owner";
-    var initials = (m.name || "OA").split(/\s+/).slice(0, 2).map(function(p) { return p.charAt(0).toUpperCase(); }).join("") || "OA";
+    var initials = (m.name || "OA").split(/\s+/).slice(0, 2).map(firstLetter).join("") || "OA";
     membersHtml += '<div class="list-row" style="justify-content:space-between">';
     membersHtml += '<div style="display:flex;align-items:center;gap:10px;min-width:0">';
     membersHtml += '<div class="profile-avatar" style="width:38px;height:38px;font-size:14px;background:var(--primary-soft);color:var(--primary);flex-shrink:0">' + escape(initials) + '</div>';

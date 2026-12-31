@@ -74,3 +74,26 @@ test('new words on the pages are translated', () => {
     assert.notEqual(context.tr(text), text, text);
   }
 });
+
+test('loading hides only figures that come from the account data, and the whole budget card', () => {
+  assert.doesNotMatch(html, /\.syncing \.hero-stat-value/);
+  assert.match(html, /\.syncing \[data-account-data\] \.hero-stat-value/);
+  assert.match(html, /\.syncing #budget-summary \.hero-amount/);
+});
+
+test('a budget that is almost spent is not shown as fully spent', () => {
+  const { budgetState } = helpers();
+  assert.equal(budgetState(995, 1000, new Date(2026, 11, 1)).percent, 99);
+  assert.equal(budgetState(1000, 1000, new Date(2026, 11, 1)).percent, 100);
+});
+
+test('an initial may be an emoji', () => {
+  const { firstLetter } = helpers();
+  assert.deepEqual(['😎 Ali', 'malika', ''].map(firstLetter), ['😎', 'M', '?']);
+});
+
+test('escaped text cannot close an HTML attribute', () => {
+  const context = {};
+  vm.runInNewContext(between('function escape(', '\n}\n') + '\n}\nthis.f = escape;', context);
+  assert.equal(context.f('a" onerror=\'x\'<b>&'), 'a&quot; onerror=&#39;x&#39;&lt;b&gt;&amp;');
+});
