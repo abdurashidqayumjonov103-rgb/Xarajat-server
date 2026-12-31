@@ -174,7 +174,7 @@ body.dark .bottom-nav { background: rgba(17,24,39,0.88); }
 .ai-bubble.pending { opacity: .7; font-style: italic; }
 .ai-bubble-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
 .ai-bubble-actions button { width: auto; padding: 6px 10px; font-size: 13px; }
-.receipt-pro-lock { margin: 14px 0; padding: 22px; border: 1px solid rgba(212,175,90,.42); border-radius: 20px; background: radial-gradient(circle at 90% 0,rgba(212,175,90,.16),transparent 42%),linear-gradient(145deg,#171717,#111827); color: #F7E7B2; box-shadow: var(--shadow-lg); }
+.receipt-pro-lock { margin: 14px 0; padding: 22px; border: 1px solid rgba(212,175,90,.42); border-radius: 20px; background: radial-gradient(circle at 90% 0,rgba(212,175,90,.16),transparent 42%),linear-gradient(145deg,#1D2412,#0A1E17); color: #F7E7B2; box-shadow: var(--shadow-lg); }
 .receipt-pro-lock-icon { display: grid; place-items: center; width: 48px; height: 48px; margin-bottom: 14px; border-radius: 15px; background: rgba(212,175,90,.14); font-size: 23px; }
 .receipt-pro-lock h2 { margin-bottom: 8px; font-size: 19px; line-height: 1.3; }
 .receipt-pro-lock p { margin-bottom: 16px; color: #C8C0AA; font-size: 13px; line-height: 1.6; }
@@ -187,10 +187,10 @@ body.dark .bottom-nav { background: rgba(17,24,39,0.88); }
 
 :root, body.dark {
   color-scheme: dark;
-  --card: #101C2A;
-  --bg: #080F19; --surface: rgba(16, 28, 42, .94); --surface-2: #132337; --surface-3: #24364A;
-  --text: #F1F7F3; --text-2: #A2B2C1; --text-3: #718398;
-  --border: rgba(159, 182, 203, .14); --border-2: rgba(159, 182, 203, .24);
+  --card: #0D251D;
+  --bg: #05110D; --surface: rgba(13, 35, 27, .94); --surface-2: #143127; --surface-3: #25483B;
+  --text: #F1F7F3; --text-2: #A3BDB1; --text-3: #7F9C8F;
+  --border: rgba(151, 214, 185, .13); --border-2: rgba(151, 214, 185, .25);
   --info: #6CC1F5; --primary: #2DD28D; --primary-hover: #20B879; --primary-soft: rgba(45, 210, 141, .12);
   --success: #38D99A; --success-soft: rgba(56, 217, 154, .12);
   --danger: #FF7181; --danger-soft: rgba(255, 113, 129, .12);
@@ -214,7 +214,7 @@ body { background: radial-gradient(ellipse at 50% -18%, rgba(32, 132, 87, .17), 
 body.dark .bottom-nav { background: rgba(7, 19, 15, .84); }
 .container { max-width: 1120px; }
 .hero { background: radial-gradient(circle at 85% 4%, rgba(73, 226, 151, .22), transparent 31%), linear-gradient(140deg, #123B2B, #09231A 60%, #08170F); border: 1px solid rgba(95, 209, 147, .22); box-shadow: 0 22px 54px rgba(3, 24, 14, .38); }
-.card, .tx-row { background: linear-gradient(145deg, rgba(19, 34, 51, .96), rgba(12, 23, 36, .96)); border-color: var(--border); box-shadow: var(--shadow-sm); backdrop-filter: blur(18px); }
+.card, .tx-row { background: linear-gradient(160deg, #0F2B21, #0A1E17); border-color: var(--border); box-shadow: var(--shadow-sm); backdrop-filter: blur(18px); }
 body:not(.dark) .card, body:not(.dark) .tx-row { background: var(--surface); }
 .input, .select { color: var(--text); background: var(--surface-2); border-color: var(--border); }
 .btn { color: #042017; background: linear-gradient(135deg, #48E2A0, #17B777); box-shadow: 0 9px 24px rgba(21, 166, 105, .2); }
@@ -225,14 +225,77 @@ body:not(.dark) .card, body:not(.dark) .tx-row { background: var(--surface); }
 body:not(.dark) .bottom-nav { background: rgba(255, 255, 255, .92); }
 .nav-list { gap: 5px; }
 .nav-btn { min-width: 0; font-size: 11px; }
-.pro-hero { min-height: 210px; display: flex; flex-direction: column; justify-content: center; background: radial-gradient(circle at 88% 12%, rgba(71, 218, 145, .2), transparent 33%), linear-gradient(145deg,#12273A,#0A1825 68%,#09131F); border-color: rgba(96, 207, 142, .35); box-shadow: var(--shadow-lg); }
+.pro-hero { min-height: 210px; display: flex; flex-direction: column; justify-content: center; background: radial-gradient(circle at 88% 12%, rgba(71, 218, 145, .2), transparent 33%), linear-gradient(145deg,#14402F,#0A251B 62%,#081811); border-color: rgba(96, 207, 142, .35); box-shadow: var(--shadow-lg); }
 .pro-kicker { color: #69E2A7; }
-.pro-status { color: #E9F7EE; background: linear-gradient(130deg, #132338, #0D1928); border-color: rgba(72, 206, 136, .25); }
+.pro-status { color: #E9F7EE; background: linear-gradient(130deg, #123226, #0B2119); border-color: rgba(72, 206, 136, .25); }
 .pro-status strong, .pro-plan-price { color: #E5C36F; }
-.pro-plan { background: linear-gradient(145deg, #14263A, #0E1B2A); border-color: rgba(72, 206, 136, .2); }
+.pro-plan { background: linear-gradient(160deg, #0F2B21, #0A1E17); border-color: rgba(72, 206, 136, .2); }
 .pro-plan button { color: #042017; background: linear-gradient(135deg, #56E5A4, #20B879); }
 .pro-provider .pill.active { background: #10271C; color: #70E2A7; border-color: #31B67B; }
 .page:not(.hidden) { animation: page-in .22s ease-out; }
+/* Ichki sahifalar: bosh sahifadagi balans kartasi uslubi */
+.page-actions { display: flex; flex-shrink: 0; gap: 8px; }
+.page-back.icon { display: grid; place-items: center; width: 38px; height: 38px; padding: 0; font-size: 16px; }
+.page-head { min-height: 38px; }
+.hero-stats { align-items: end; }
+.hero-stat-value b, .hero-amount b { font-weight: inherit; }
+.hero-note { position: relative; z-index: 1; margin-top: 8px; color: rgba(255, 255, 255, .78); font-size: 13px; }
+.hero .hero-budget-track { position: relative; z-index: 1; margin-top: 16px; }
+.hero-title { position: relative; z-index: 1; color: #fff; font-size: 20px; font-weight: 800; line-height: 1.25; }
+.hero .status-chip:not(.pro-chip) { background: rgba(255, 255, 255, .14); color: #fff; }
+.hero-top { position: relative; z-index: 1; display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.hero-top.center { align-items: center; }
+.hero-stats.three { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 16px; }
+.hero-stat-value small { display: block; margin-top: 2px; color: rgba(255, 255, 255, .7); font-size: 12px; font-weight: 500; }
+.hero #profile-pro-until.pro-expired { color: #FFB3BC; }
+.hero .tx-meta { color: rgba(255, 255, 255, .72); }
+.hero-code { padding: 8px 12px; border: 1px solid rgba(255, 255, 255, .2); border-radius: 12px; background: rgba(255, 255, 255, .1); color: #fff; font: inherit; font-size: 13px; font-weight: 800; white-space: nowrap; cursor: pointer; }
+.status-chip { white-space: nowrap; }
+.status-chip.warn { background: var(--warning-soft); color: var(--warning); }
+.status-chip.bad { background: var(--danger-soft); color: var(--danger); }
+.status-chip.muted { background: var(--surface-3); color: var(--text-2); }
+.list-row { display: flex; align-items: center; gap: 12px; width: 100%; padding: 12px 0; border: 0; border-bottom: 1px solid var(--border); background: none; color: var(--text); font: inherit; text-align: left; }
+button.list-row { cursor: pointer; }
+.list-row:last-child { border-bottom: 0; }
+.card .list-row:last-child { padding-bottom: 2px; }
+.list-main { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.list-main b { font-size: 14px; }
+.list-avatar { display: grid; flex: 0 0 38px; place-items: center; width: 38px; height: 38px; border-radius: 12px; background: var(--primary-soft); color: var(--primary); font-size: 14px; font-weight: 800; }
+.promo-row { display: flex; align-items: center; gap: 14px; width: 100%; color: var(--text); font: inherit; text-align: left; cursor: pointer; }
+.promo-row .settings-link-ic { width: 44px; height: 44px; border-radius: 14px; background: var(--primary-soft); }
+.promo-row svg { width: 22px; height: 22px; }
+.receipt-upload-icon svg { width: 24px; height: 24px; stroke: currentColor; stroke-width: 2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.toast { width: max-content; max-width: min(420px, calc(100% - 32px)); border-radius: 16px; text-align: center; }
+body.dark .toast.error { background: #7E2130; }
+.faq summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; list-style: none; cursor: pointer; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "›"; flex-shrink: 0; color: var(--text-2); font-size: 22px; line-height: 1; transition: transform .15s ease; }
+.faq[open] > summary::after { transform: rotate(90deg); }
+.faq > :not(summary) { margin-top: 10px; }
+#ai-messages { height: calc(100vh - 306px); height: calc(100dvh - 306px); min-height: 220px; max-height: none; padding: 14px; border-radius: 20px; background: linear-gradient(180deg, rgba(20, 64, 47, .55), var(--card)); }
+body:not(.dark) #ai-messages { background: var(--card); }
+.ai-bubble.ai { background: var(--surface-2); }
+.ai-starters { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; margin-top: auto; }
+.ai-starters button { padding: 9px 14px; border: 1px solid var(--border-2); border-radius: 14px; background: none; color: var(--primary); font: inherit; font-size: 14px; font-weight: 600; text-align: left; cursor: pointer; }
+.admin-tabs { position: sticky; top: 8px; z-index: 20; margin-bottom: 14px; border: 1px solid var(--border); box-shadow: var(--shadow-md); }
+.admin-tabs.segment button { flex: 1 1 auto; min-width: 0; padding: 11px 4px; font-size: 13px; }
+.admin-tabs button.active, #btn-tab-create.active, #btn-tab-join.active { background: var(--primary); color: #042017; }
+.hero .segment button { color: rgba(255, 255, 255, .8); }
+body:not(.dark) .admin-tabs button.active, body:not(.dark) .hero .segment button.active { color: #fff; }
+.admin-alert { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; border-color: var(--warning); color: var(--text); font: inherit; font-weight: 700; text-align: left; cursor: pointer; }
+.admin-alert span:last-child { color: var(--warning); }
+.admin-plan-row { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr) auto; gap: 8px; align-items: end; padding: 14px 0; border-bottom: 1px solid var(--border); }
+.admin-plan-row:last-child { border-bottom: 0; padding-bottom: 2px; }
+.admin-plan-row > b { grid-column: 1 / -1; font-size: 14px; }
+.admin-plan-row .input { padding: 11px 12px; }
+.admin-plan-row .btn { width: auto; padding: 12px 14px; font-size: 14px; }
+.switch-row { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-bottom: 14px; font-size: 14px; font-weight: 600; cursor: pointer; }
+.switch-row input { appearance: none; -webkit-appearance: none; position: relative; flex: 0 0 46px; width: 46px; height: 28px; border-radius: 14px; background: var(--surface-3); cursor: pointer; transition: background-color .15s ease; }
+.switch-row input::before { content: ""; position: absolute; top: 3px; left: 3px; width: 22px; height: 22px; border-radius: 50%; background: #fff; transition: transform .15s ease; }
+.switch-row input:checked { background: var(--primary); }
+.switch-row input:checked::before { transform: translateX(18px); }
+#header-admin-btn { display: flex; align-items: center; min-height: 40px; padding: 6px 12px; border: 1px solid rgba(45, 210, 141, .4); border-radius: 14px; background: var(--primary-soft); color: var(--primary); font-size: 12px; font-weight: 700; }
+button:focus-visible, summary:focus-visible, a:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
 @keyframes page-in { from { opacity: .65; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
 .pill { color: var(--text-2); background: var(--surface-2); border-color: var(--border); }
 .pill.active { color: #042017; background: var(--primary); border-color: var(--primary); }
@@ -281,7 +344,7 @@ body:not(.dark) .ai-bubble.user { color: #fff; }
 .skeleton-block { height: 72px; margin-bottom: 12px; border-radius: 14px; }
 @keyframes skeleton-move { from { background-position: 200% 0; } to { background-position: 0 0; } }
 .syncing #balans, .syncing .hero-stat-value { color: transparent; border-radius: 8px; background: rgba(255, 255, 255, .14); }
-.syncing #dashboard-monthly b, .syncing #umumiy-stat .value { min-width: 56px; color: transparent !important; border-radius: 6px; background: var(--surface-3); }
+.syncing #dashboard-monthly .hero-amount b { color: transparent; border-radius: 8px; background: rgba(255, 255, 255, .14); }
 @media (prefers-reduced-motion: reduce) { .skeleton { animation: none !important; } }
 .syncing #balans { display: inline-block; min-width: 150px; }
 .syncing .hero-stat-value { width: 84px; }
@@ -297,7 +360,7 @@ body .day-list .tx-row + .tx-row { border-top: 1px solid var(--border); }
 .fab:active { transform: scale(.96); }
 .fab svg { width: 24px; height: 24px; stroke: currentColor; stroke-width: 2.6; fill: none; stroke-linecap: round; }
 .sheet { position: fixed; inset: 0; z-index: 150; display: flex; align-items: flex-end; justify-content: center; background: rgba(2, 6, 12, .62); }
-.sheet-panel { width: 100%; max-width: 520px; max-height: 92vh; max-height: 92dvh; overflow-y: auto; overscroll-behavior: contain; padding: 0 18px calc(20px + env(safe-area-inset-bottom)); border-radius: 28px 28px 0 0; border-top: 1px solid var(--border-2); background: #0E1A28; animation: sheet-up .28s cubic-bezier(.2, .8, .2, 1); }
+.sheet-panel { width: 100%; max-width: 520px; max-height: 92vh; max-height: 92dvh; overflow-y: auto; overscroll-behavior: contain; padding: 0 18px calc(20px + env(safe-area-inset-bottom)); border-radius: 28px 28px 0 0; border-top: 1px solid var(--border-2); background: #0B2019; animation: sheet-up .28s cubic-bezier(.2, .8, .2, 1); }
 .sheet-panel:focus { outline: none; }
 body:not(.dark) .sheet-panel { background: #fff; }
 body.sheet-open { overflow: hidden; }
@@ -347,7 +410,6 @@ body.sheet-open .toast { bottom: auto; top: calc(16px + env(safe-area-inset-top)
   .card { padding: 15px; }
   .admin-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .admin-kpi b { font-size: 17px; }
-  .admin-toolbar, .payment-actions { flex-direction: column; }
   .nav-btn { font-size: 9px; }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -390,7 +452,7 @@ body.sheet-open .toast { bottom: auto; top: calc(16px + env(safe-area-inset-top)
 }
 .lang-item-btn:hover, .lang-item-btn.active {
   border-color: var(--primary);
-  background: rgba(99,102,241,0.08);
+  background: var(--primary-soft);
 }
 /* Ochilish ekrani: X logo bo‘laklardan yig‘iladi, bayramda qalpoq va qor qo‘shiladi */
 .app-splash {
@@ -557,7 +619,7 @@ if (isWinterSeason(new Date())) document.body.classList.add("winter");
     </div>
     <div class="header-actions">
       <button class="pill" id="header-lang-btn" style="background:var(--card);color:var(--text);border:1px solid var(--border);font-weight:700;font-size:11px;padding:6px 10px;cursor:pointer;border-radius:14px;display:flex;align-items:center;gap:4px" onclick="openLangModal()">🌐 <span id="current-lang-code">UZ</span></button>
-      <button class="pill hidden" id="header-admin-btn" style="background:linear-gradient(135deg,#e11d48,#be123c);color:#fff;border:none;font-weight:700;font-size:12px;padding:6px 12px;cursor:pointer;border-radius:20px;box-shadow:0 2px 8px rgba(225,29,72,0.3)" onclick="sahifa('admin')">⚙️ Admin</button>
+      <button class="pill hidden" id="header-admin-btn" onclick="sahifa('admin')">Admin</button>
       <button class="icon-btn" onclick="toggleTheme()" id="theme-btn">
         <svg viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
       </button>
@@ -617,7 +679,7 @@ if (isWinterSeason(new Date())) document.body.classList.add("winter");
     <div id="receipt-scanner-content" class="hidden">
     <input type="file" id="chek-rasm" accept="image/jpeg,image/png,image/webp" capture="environment" style="display:none" onchange="rasmTanlash(event)">
     <label for="chek-rasm" class="receipt-upload" onclick="requestReceiptImagePicker(event)">
-      <span class="receipt-upload-icon">▧</span>
+      <span class="receipt-upload-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></span>
       <span style="font-weight:750">Chekni rasmga oling yoki yuklang</span>
       <span class="tx-meta">JPG, PNG yoki WebP · 5 MB gacha</span>
     </label>
@@ -644,40 +706,33 @@ if (isWinterSeason(new Date())) document.body.classList.add("winter");
 <!-- BUDJET -->
 <div id="page-budjet" class="page hidden">
   <div class="container" style="padding-top:16px">
-    <h1 style="font-size:22px;font-weight:800;margin-bottom:16px">Oylik budjet</h1>
+    <div class="page-head"><h1>Oylik budjet</h1></div>
+    <section class="hero" id="budget-summary" data-account-data></section>
     <div class="card">
       <div class="form-group"><label class="form-label" for="budget-limit">Oy uchun xarajat limiti · so‘m</label><input id="budget-limit" class="input num" type="number" min="0" inputmode="numeric" placeholder="Masalan: 2 000 000"></div>
       <button class="btn" onclick="saveBudget()">Budjetni saqlash</button>
     </div>
-    <div class="card"><div class="section-title">Joriy oy holati</div><div id="budget-summary" style="margin-top:10px"></div></div>
-    <div class="card" style="margin-top:14px;background:var(--primary-soft);border-color:var(--border-2)">
-      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px">
-        <div>
-          <div style="font-size:15px;font-weight:700">👨‍👩‍👧‍👦 Oilaviy hamyon</div>
-          <div class="tx-meta" style="margin-top:2px">Oila a’zolari bilan birgalikda byudjet yuritish va tejash musobaqasi</div>
-        </div>
-        <button class="btn" style="width:auto;padding:8px 14px;font-size:13px;flex-shrink:0" onclick="sahifa('family')">Ochish →</button>
-      </div>
-    </div>
+    <button class="card promo-row" type="button" onclick="sahifa('family')">
+      <span class="settings-link-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.9"/><path d="M16 3.1a4 4 0 0 1 0 7.8"/></svg></span>
+      <span class="list-main"><b>Oilaviy hamyon</b><span class="tx-meta" style="display:block">Oila a’zolari bilan birgalikda byudjet yuritish va tejash musobaqasi</span></span>
+      <span class="settings-link-chev">›</span>
+    </button>
   </div>
 </div>
  <!-- STATS -->
 <div id="page-stats" class="page hidden">
   <div class="container" style="padding-top:16px">
-    <h1 style="font-size:22px;font-weight:800;margin-bottom:16px">Hisobot</h1>
+    <div class="page-head"><h1>Hisobot</h1></div>
+    <section class="hero" id="dashboard-monthly" data-account-data></section>
     <section class="dashboard-grid" data-account-data>
       <article class="card dashboard-card dashboard-wide">
         <div class="section-header"><div><div class="section-title">Moliyaviy ko‘rinish</div><div class="tx-meta">Daromad va xarajatlar · oxirgi 6 oy</div></div></div>
         <div class="mini-chart" id="dashboard-trend" role="img" aria-label="Oxirgi olti oy kirim va xarajat grafigi"></div>
         <div class="tx-meta" style="display:flex;gap:14px;margin-top:8px"><span><span style="color:var(--primary)">●</span> Kirim</span><span><span style="color:#E5C36F">●</span> Xarajat</span></div>
       </article>
-      <article class="card dashboard-card">
-        <div class="section-title">Xarajat toifalari</div>
+      <article class="card dashboard-card dashboard-wide">
+        <div class="section-title" id="dash-cat-title">Xarajat toifalari</div>
         <div id="dashboard-categories" class="tx-meta" style="margin-top:12px"></div>
-      </article>
-      <article class="card dashboard-card">
-        <div class="section-title">Oylik sarhisob</div>
-        <div id="dashboard-monthly" style="margin-top:8px"></div>
       </article>
     </section>
     <div class="card" id="stats-basic" data-account-data></div>
@@ -688,11 +743,11 @@ if (isWinterSeason(new Date())) document.body.classList.add("winter");
         </select>
       </div>
       <div id="report-summary"></div>
-      <div id="report-chart" class="admin-list"></div>
+      <div id="report-chart" style="margin:14px 0"></div>
       <div id="report-advice" class="pro-status"></div>
       <button class="btn" style="margin-top:8px" onclick="generateAiAdvice()">AI tavsiyasi olish</button>
       <p class="pro-muted" style="margin:8px 0 12px">Tugma bosilganda faqat tanlangan davrning jami moliyaviy raqamlari AI xizmatiga yuboriladi.</p>
-      <button class="btn" onclick="exportExcel()">Excel uchun CSV yuklab olish</button>
+      <button class="btn btn-ghost" onclick="exportExcel()">Excel uchun CSV yuklab olish</button>
       <button class="btn btn-ghost" style="margin-top:8px" onclick="exportPdf()">PDF sifatida chop etish</button>
     </div>
   </div>
@@ -701,11 +756,10 @@ if (isWinterSeason(new Date())) document.body.classList.add("winter");
 <!-- AI -->
 <div id="page-ai" class="page hidden">
   <div class="container" style="padding-top:16px">
-    <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:16px">
-      <h1 style="font-size:22px;font-weight:800">AI yordamchi</h1>
-      <div style="display:flex;gap:6px">
-        <button class="btn btn-ghost" id="ai-voice-toggle" type="button" title="Ovozli javob" style="width:auto;padding:8px 10px;font-size:15px" onclick="aiToggleVoice()">🔊</button>
-        <button class="btn btn-ghost" id="ai-new-chat" type="button" style="width:auto;padding:8px 12px;font-size:13px" onclick="aiNewChat()">＋ Yangi suhbat</button>
+    <div class="page-head"><h1>AI yordamchi</h1>
+      <div class="page-actions">
+        <button class="page-back icon" id="ai-voice-toggle" type="button" title="Ovozli javob" onclick="aiToggleVoice()">🔊</button>
+        <button class="page-back" id="ai-new-chat" type="button" onclick="aiNewChat()">＋ Yangi suhbat</button>
       </div>
     </div>
     <section id="ai-pro-lock" class="receipt-pro-lock hidden" aria-labelledby="ai-pro-lock-title">
@@ -728,22 +782,30 @@ if (isWinterSeason(new Date())) document.body.classList.add("winter");
 <!-- SETTINGS -->
 <div id="page-settings" class="page hidden">
   <div class="container" style="padding-top:16px">
-    <h1 style="font-size:22px;font-weight:800;margin-bottom:16px">Profil va sozlamalar</h1>
-    <div class="card profile-card" data-account-data>
-      <div class="profile-avatar" id="profile-avatar">XA</div>
-      <div style="min-width:0;flex:1"><div class="section-title" id="profile-name">Abdurashid</div><div class="tx-meta" id="profile-id">Telegram profilingiz</div><div class="tx-meta hidden" id="profile-pro-until"></div></div>
-      <span class="status-chip" id="profile-plan">FREE</span>
-    </div>
-    <div class="card" data-account-data><div class="section-title" style="margin-bottom:8px">Umumiy hisob</div><div id="umumiy-stat"></div></div>
+    <div class="page-head"><h1>Profil va sozlamalar</h1></div>
+    <section class="hero" data-account-data>
+      <div class="hero-top center">
+        <div class="profile-avatar" id="profile-avatar">XA</div>
+        <div style="min-width:0;flex:1"><div class="hero-title" id="profile-name">Abdurashid</div><div class="tx-meta" id="profile-id">Telegram profilingiz</div><div class="tx-meta hidden" id="profile-pro-until"></div></div>
+        <span class="status-chip" id="profile-plan">FREE</span>
+      </div>
+      <div class="hero-stats" id="umumiy-stat"></div>
+    </section>
     <div class="card settings-actions">
       <div class="section-title">Ilova</div>
-      <button class="settings-link settings-link-pro" id="btn-settings-pro" onclick="sahifa('pro')"><span class="settings-link-ic"><svg viewBox="0 0 24 24"><path d="m12 2 2.5 6.5L21 11l-6.5 2.5L12 20l-2.5-6.5L3 11l6.5-2.5L12 2Z"/></svg></span><span class="settings-link-label">PRO obuna</span><span class="settings-link-chev">›</span></button>
       <button class="settings-link" id="btn-settings-lang" onclick="openLangModal()"><span class="settings-link-ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15 15 0 0 1 0 20a15 15 0 0 1 0-20z"/></svg></span><span class="settings-link-label">Til</span><span class="settings-link-value" id="settings-lang-name">O‘zbekcha</span><span class="settings-link-chev">›</span></button>
       <button class="settings-link" id="btn-settings-theme" onclick="toggleTheme()"><span class="settings-link-ic"><svg viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></span><span class="settings-link-label">Mavzuni o‘zgartirish</span><span class="settings-link-chev">›</span></button>
       <button class="settings-link" id="btn-settings-cat" onclick="manageCategories()"><span class="settings-link-ic"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span><span class="settings-link-label">Kategoriyalarni boshqarish</span><span class="settings-link-chev">›</span></button>
-      <button class="settings-link" id="btn-settings-fam" onclick="sahifa('family')"><span class="settings-link-ic"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.9"/><path d="M16 3.1a4 4 0 0 1 0 7.8"/></svg></span><span class="settings-link-label">Oilaviy hamyon va musobaqa</span><span class="settings-link-chev">›</span></button>
-      <button class="settings-link" id="btn-settings-debts" onclick="sahifa('debts')"><span class="settings-link-ic"><svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><path d="M9 7h7M9 11h5"/></svg></span><span class="settings-link-label">Qarzlar va kreditlar daftari</span><span class="settings-link-chev">›</span></button>
       <button class="settings-link" id="btn-settings-rates" onclick="openConverterModal()"><span class="settings-link-ic"><svg viewBox="0 0 24 24"><path d="M17 3l4 4-4 4M21 7H7M7 21l-4-4 4-4M3 17h14"/></svg></span><span class="settings-link-label">Valyuta kurslari</span><span class="settings-link-chev">›</span></button>
+    </div>
+    <div class="card settings-actions">
+      <div class="section-title">Bo‘limlar</div>
+      <button class="settings-link settings-link-pro" id="btn-settings-pro" onclick="sahifa('pro')"><span class="settings-link-ic"><svg viewBox="0 0 24 24"><path d="m12 2 2.5 6.5L21 11l-6.5 2.5L12 20l-2.5-6.5L3 11l6.5-2.5L12 2Z"/></svg></span><span class="settings-link-label">PRO obuna</span><span class="settings-link-chev">›</span></button>
+      <button class="settings-link" id="btn-settings-debts" onclick="sahifa('debts')"><span class="settings-link-ic"><svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><path d="M9 7h7M9 11h5"/></svg></span><span class="settings-link-label">Qarzlar va kreditlar daftari</span><span class="settings-link-chev">›</span></button>
+      <button class="settings-link" id="btn-settings-fam" onclick="sahifa('family')"><span class="settings-link-ic"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.9"/><path d="M16 3.1a4 4 0 0 1 0 7.8"/></svg></span><span class="settings-link-label">Oilaviy hamyon va musobaqa</span><span class="settings-link-chev">›</span></button>
+    </div>
+    <div class="card settings-actions">
+      <div class="section-title">Yordam</div>
       <button class="settings-link" id="btn-settings-notif" onclick="sahifa('notifications')"><span class="settings-link-ic"><svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg></span><span class="settings-link-label">Bildirishnomalar va to‘lovlar</span><span class="settings-link-chev">›</span></button>
       <button class="settings-link" id="btn-settings-help" onclick="sahifa('help')"><span class="settings-link-ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg></span><span class="settings-link-label">Yordam va qo‘llab-quvvatlash</span><span class="settings-link-chev">›</span></button>
       <button class="settings-link hidden" id="open-admin" onclick="sahifa('admin')"><span class="settings-link-ic"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span><span class="settings-link-label">Administrator paneli</span><span class="settings-link-chev">›</span></button>
@@ -754,17 +816,16 @@ if (isWinterSeason(new Date())) document.body.classList.add("winter");
 <div id="page-notifications" class="page hidden">
   <div class="container" style="padding-top:16px">
     <div class="page-head"><h1>Bildirishnomalar</h1><button class="page-back" type="button" onclick="sahifa('settings')">← Ortga</button></div>
-    <div class="card"><div class="section-header" style="padding:0"><div class="section-title">PRO to‘lovlari</div><button class="section-action" onclick="loadNotifications()">Yangilash</button></div><div id="user-payments" class="admin-list"><div class="admin-list-item">Yuklanmoqda…</div></div></div>
-    <div class="card"><div class="section-title">Xarajat AI yangiliklari</div><div class="empty"><div class="empty-icon">✦</div><div class="empty-title">Siz hammasidan xabardorsiz</div><div class="empty-desc">Muhim obuna va to‘lov holatlari shu yerda ko‘rinadi.</div></div></div>
+    <div class="card"><div class="section-header" style="padding:0"><div class="section-title">PRO to‘lovlari</div><button class="section-action" onclick="loadNotifications()">Yangilash</button></div><div id="user-payments"><div class="tx-meta">Yuklanmoqda…</div></div></div>
   </div>
 </div>
 
 <div id="page-help" class="page hidden">
   <div class="container" style="padding-top:16px">
     <div class="page-head"><h1>Yordam markazi</h1><button class="page-back" type="button" onclick="sahifa('settings')">← Ortga</button></div>
-    <article class="card"><div class="section-title">Daromad yoki xarajatni qanday yozaman?</div><p class="tx-meta" style="margin-top:8px">«＋ Qo‘shish» tugmasini bosing, summa va nomini yozing, toifani tanlang va saqlang. Hammasi Telegram hisobingizda saqlanadi.</p></article>
-    <article class="card"><div class="section-title">PRO to‘lovi qanday tasdiqlanadi?</div><p class="tx-meta" style="margin-top:8px">Tarifni tanlang, administrator ko‘rsatgan rekvizitga to‘lang va to‘lov chekini yuboring. Obuna faqat administrator tekshirib tasdiqlagandan keyin faollashadi.</p></article>
-    <article class="card"><div class="section-title">Hisob va ma’lumotlar</div><p class="tx-meta" style="margin-top:8px" id="help-message">Operatsiyalar Telegram hisobingiz bilan bog‘lanadi. Yordam uchun botga murojaat qilib, Telegram ID’ingizni yuboring.</p><div class="status-chip" id="help-telegram-id" style="margin-top:10px">Telegram ID aniqlanmoqda…</div><a class="btn btn-ghost hidden" id="help-support-link" style="margin-top:10px;text-decoration:none" target="_blank" rel="noopener noreferrer">Administrator bilan bog‘lanish</a></article>
+    <details class="card faq" open><summary class="section-title">Daromad yoki xarajatni qanday yozaman?</summary><p class="tx-meta">«＋ Qo‘shish» tugmasini bosing, summa va nomini yozing, toifani tanlang va saqlang. Hammasi Telegram hisobingizda saqlanadi.</p></details>
+    <details class="card faq" ><summary class="section-title">PRO to‘lovi qanday tasdiqlanadi?</summary><p class="tx-meta">Tarifni tanlang, administrator ko‘rsatgan rekvizitga to‘lang va to‘lov chekini yuboring. Obuna faqat administrator tekshirib tasdiqlagandan keyin faollashadi.</p></details>
+    <details class="card faq" open><summary class="section-title">Hisob va ma’lumotlar</summary><p class="tx-meta" id="help-message">Operatsiyalar Telegram hisobingiz bilan bog‘lanadi. Yordam uchun botga murojaat qilib, Telegram ID’ingizni yuboring.</p><div class="status-chip" id="help-telegram-id" style="margin-top:10px">Telegram ID aniqlanmoqda…</div><a class="btn btn-ghost hidden" id="help-support-link" style="margin-top:10px;text-decoration:none" target="_blank" rel="noopener noreferrer">Administrator bilan bog‘lanish</a></details>
   </div>
 </div>
 
@@ -810,70 +871,100 @@ if (isWinterSeason(new Date())) document.body.classList.add("winter");
 
 <div id="page-admin" class="page hidden">
   <div class="container" style="padding-top:16px">
-    <div class="section-header"><div><div class="pro-kicker">XARAJAT AI · MANAGEMENT</div><h1 style="font-size:26px;font-weight:800">Boshqaruv markazi</h1></div><button class="section-action" onclick="loadAdminPanel()">Yangilash</button></div>
-    <div class="card admin-wide">
-      <div class="admin-toolbar">
-        <button class="pill" onclick="adminScroll('admin-overview')">Umumiy</button>
-        <button class="pill" onclick="adminScroll('admin-payments-section')">To‘lovlar</button>
-        <button class="pill" onclick="adminScroll('admin-subscriptions-section')">Obunalar</button>
-        <button class="pill" onclick="adminScroll('admin-settings-section')">Sozlamalar</button>
-      </div>
-      <div class="admin-kpis" id="admin-overview" style="margin-top:14px">
-        <div class="admin-kpi"><span>Foydalanuvchilar</span><b id="admin-user-count">—</b></div>
-        <div class="admin-kpi"><span>Faol · 30 kun</span><b id="admin-active-count">—</b></div>
-        <div class="admin-kpi"><span>Faol PRO</span><b id="admin-pro-count">—</b></div>
-        <div class="admin-kpi"><span>Tekshiruvda</span><b id="admin-review-count">—</b></div>
-        <div class="admin-kpi"><span>Kutilayotgan to‘lovlar</span><b id="admin-pending-count">—</b></div>
-        <div class="admin-kpi"><span>Rad etilgan</span><b id="admin-rejected-count">—</b></div>
-        <div class="admin-kpi"><span>Tasdiqlangan</span><b id="admin-approved-count">—</b></div>
-        <div class="admin-kpi"><span>Daromad</span><b id="admin-revenue">—</b><span>UZS</span></div>
+    <div class="page-head"><h1>Boshqaruv markazi</h1>
+      <div class="page-actions">
+        <button class="page-back icon" type="button" title="Yangilash" aria-label="Yangilash" onclick="loadAdminPanel()">↻</button>
+        <button class="page-back" type="button" onclick="sahifa('settings')">← Ortga</button>
       </div>
     </div>
-    <div class="admin-layout">
-      <section class="card admin-wide" id="admin-payments-section">
-        <div class="section-header"><div><div class="section-title">To‘lovlarni ko‘rib chiqish</div><div class="tx-meta">Chekni tekshirib, tasdiqlang yoki rad eting</div></div><span class="status-chip" id="admin-review-badge">0 ta</span></div>
-        <div class="admin-list" id="admin-payments"><div class="admin-list-item">Yuklanmoqda…</div></div>
+    <div class="segment admin-tabs" role="tablist">
+      <button type="button" class="active" id="admin-tab-overview" onclick="adminTab('overview')" role="tab" aria-selected="true">Umumiy</button>
+      <button type="button" id="admin-tab-payments" onclick="adminTab('payments')" role="tab" aria-selected="false">To‘lovlar</button>
+      <button type="button" id="admin-tab-subs" onclick="adminTab('subs')" role="tab" aria-selected="false">Obunalar</button>
+      <button type="button" id="admin-tab-settings" onclick="adminTab('settings')" role="tab" aria-selected="false">Sozlamalar</button>
+    </div>
+
+    <div data-admin-tab="overview">
+      <section class="hero">
+        <div class="hero-label">Jami daromad</div>
+        <div class="hero-amount"><span id="admin-revenue">—</span><span class="currency">so‘m</span></div>
+        <div class="hero-stats three">
+          <div><div class="hero-stat-label">Odamlar</div><div class="hero-stat-value" id="admin-user-count">—</div></div>
+          <div><div class="hero-stat-label">Faol, 30 kun</div><div class="hero-stat-value" id="admin-active-count">—</div></div>
+          <div><div class="hero-stat-label">PRO</div><div class="hero-stat-value" id="admin-pro-count">—</div></div>
+        </div>
       </section>
-      <section class="card" id="admin-subscriptions-section">
-        <div class="section-title">Obunani boshqarish</div>
-        <div class="form-group" style="margin-top:12px"><label class="form-label" for="admin-telegram-id">Telegram ID</label><input id="admin-telegram-id" class="input" type="number" inputmode="numeric" placeholder="123456789"></div>
-        <div class="form-group"><label class="form-label" for="admin-months">Muddat</label><select id="admin-months" class="select"><option value="1">1 oy</option><option value="3">3 oy</option><option value="6">6 oy</option><option value="12">12 oy</option></select></div>
-        <div class="admin-toolbar"><button class="btn" onclick="adminSubscription('grant')">PRO berish</button><button class="btn btn-ghost" onclick="adminSubscription('promo')">Promo</button></div>
-        <div class="admin-toolbar" style="margin-top:8px"><button class="btn btn-ghost" onclick="adminSubscription('extend')">Muddatni uzaytirish</button><button class="btn btn-ghost" onclick="adminSubscription('revoke')">Bekor qilish</button></div>
-        <div class="form-label" style="margin-top:16px">Faol PRO foydalanuvchilar</div><div id="admin-users" class="admin-list"></div>
-      </section>
-      <section class="card">
-        <div class="section-title">Tariflar va narxlar</div>
-        <div id="admin-plans" class="admin-list"></div>
-      </section>
+      <button class="card admin-alert hidden" id="admin-review-alert" type="button" onclick="adminTab('payments')"><span>Tekshirilmagan to‘lovlar: <span id="admin-review-badge">0</span></span><span>Ko‘rish ›</span></button>
       <section class="card">
         <div class="section-title">Yangi foydalanuvchilar</div>
-        <div id="admin-recent-users" class="admin-list"></div>
+        <div id="admin-recent-users"></div>
       </section>
-      <section class="card admin-wide" id="admin-settings-section">
-        <div class="section-header"><div><div class="section-title">To‘lov rekvizitlari</div><div class="tx-meta">Foydalanuvchilarga ko‘rsatiladigan qo‘lda to‘lov tafsilotlari</div></div></div>
+    </div>
+
+    <div class="hidden" data-admin-tab="payments">
+      <div class="admin-kpis" style="grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:12px">
+        <div class="admin-kpi"><span>Tekshiruvda</span><b id="admin-review-count" style="color:var(--warning)">—</b></div>
+        <div class="admin-kpi"><span>Chek kutilmoqda</span><b id="admin-pending-count">—</b></div>
+        <div class="admin-kpi"><span>Tasdiqlangan</span><b id="admin-approved-count" style="color:var(--success)">—</b></div>
+        <div class="admin-kpi"><span>Rad etilgan</span><b id="admin-rejected-count" style="color:var(--danger)">—</b></div>
+      </div>
+      <div id="admin-payments"><div class="card tx-meta">Yuklanmoqda…</div></div>
+    </div>
+
+    <div class="hidden" data-admin-tab="subs">
+      <div class="admin-layout">
+        <section class="card">
+          <div class="section-title">Obunani boshqarish</div>
+          <div class="form-group" style="margin-top:12px"><label class="form-label" for="admin-telegram-id">Telegram ID</label><input id="admin-telegram-id" class="input" type="number" inputmode="numeric" placeholder="123456789"></div>
+          <div class="form-group"><label class="form-label" for="admin-months">Muddat</label><select id="admin-months" class="select"><option value="1">1 oy</option><option value="3">3 oy</option><option value="6">6 oy</option><option value="12">12 oy</option></select></div>
+          <button class="btn" onclick="adminSubscription('grant')">PRO berish</button>
+          <div class="admin-toolbar" style="margin-top:8px"><button class="btn btn-ghost" onclick="adminSubscription('extend')">Uzaytirish</button><button class="btn btn-ghost" onclick="adminSubscription('promo')">Promo</button></div>
+          <button class="btn btn-ghost" style="margin-top:8px;color:var(--danger)" onclick="adminSubscription('revoke')">Obunani bekor qilish</button>
+        </section>
+        <section class="card">
+          <div class="section-title">Faol PRO foydalanuvchilar</div>
+          <div id="admin-users"></div>
+        </section>
+        <section class="card admin-wide">
+          <div class="section-title">Tariflar va narxlar</div>
+          <div id="admin-plans"></div>
+        </section>
+      </div>
+    </div>
+
+    <div class="hidden" data-admin-tab="settings">
+      <details class="card faq" open>
+        <summary class="section-title">Foydalanuvchilarga xabar yuborish</summary>
+        <div class="form-group"><label class="form-label" for="admin-broadcast">Xabar matni</label><textarea id="admin-broadcast" class="input" rows="4" maxlength="4000" placeholder="Xabaringiz..."></textarea></div>
+        <button class="btn" onclick="sendBroadcast()">Barchaga yuborish</button>
+      </details>
+      <details class="card faq">
+        <summary class="section-title">To‘lov rekvizitlari</summary>
         <div class="form-group"><label class="form-label" for="manual-bank">Bank yoki to‘lov ilovasi</label><input id="manual-bank" class="input" maxlength="100" placeholder="Masalan: Uzcard / Humo"></div>
         <div class="form-group"><label class="form-label" for="manual-account">Karta raqami yoki hamyon</label><input id="manual-account" class="input" maxlength="100" autocomplete="off"></div>
         <div class="form-group"><label class="form-label" for="manual-account-name">Hisob egasi</label><input id="manual-account-name" class="input" maxlength="100"></div>
         <div class="form-group"><label class="form-label" for="manual-instructions">To‘lov yo‘riqnomasi</label><textarea id="manual-instructions" class="input" rows="3" maxlength="1000"></textarea></div>
         <button class="btn" onclick="savePaymentDetails()">Rekvizitlarni saqlash</button>
-        <div class="section-title" style="margin-top:22px">Foydalanuvchilarga xabar yuborish</div>
-        <div class="form-group" style="margin-top:10px"><label class="form-label" for="admin-broadcast">Xabar matni</label><textarea id="admin-broadcast" class="input" rows="4" maxlength="4000" placeholder="Xabaringiz..."></textarea></div>
-        <button class="btn btn-ghost" onclick="sendBroadcast()">Barchaga yuborish</button>
-        <div class="section-title" style="margin-top:22px">AI yordamchi sozlamalari</div>
-        <label class="form-label" style="display:flex;align-items:center;gap:8px;margin-top:10px"><input id="admin-ai-enabled" type="checkbox"> AI xizmatini yoqish</label>
-        <div class="form-group"><label class="form-label" for="admin-ai-prompt">AI tizim ko‘rsatmasi</label><textarea id="admin-ai-prompt" class="input" rows="4" maxlength="2000"></textarea><div class="tx-meta" id="admin-ai-provider-state"></div></div>
-        <button class="btn btn-ghost" onclick="saveAiSettings()">AI sozlamalarini saqlash</button>
-        <div class="section-title" style="margin-top:22px">Bildirishnomalar va yordam markazi</div>
-        <label class="form-label" style="display:flex;align-items:center;gap:8px;margin-top:10px"><input id="admin-notifications-enabled" type="checkbox"> To‘lov holati haqida Telegram xabarlari</label>
-        <div class="form-group"><label class="form-label" for="admin-support-url">Yordam havolasi · HTTPS</label><input id="admin-support-url" class="input" maxlength="300" placeholder="https://t.me/..."></div>
+      </details>
+      <details class="card faq">
+        <summary class="section-title">AI yordamchi</summary>
+        <label class="switch-row"><span>AI xizmatini yoqish</span><input id="admin-ai-enabled" type="checkbox"></label>
+        <div class="form-group"><label class="form-label" for="admin-ai-prompt">AI uchun ko‘rsatma</label><textarea id="admin-ai-prompt" class="input" rows="4" maxlength="2000"></textarea><div class="tx-meta" id="admin-ai-provider-state"></div></div>
+        <button class="btn" onclick="saveAiSettings()">AI sozlamalarini saqlash</button>
+      </details>
+      <details class="card faq">
+        <summary class="section-title">Bildirishnomalar va yordam</summary>
+        <label class="switch-row"><span>Telegram xabarlarini yuborish</span><input id="admin-notifications-enabled" type="checkbox"></label>
+        <div class="form-group"><label class="form-label" for="admin-support-url">Yordam havolasi (https)</label><input id="admin-support-url" class="input" maxlength="300" placeholder="https://t.me/..."></div>
         <div class="form-group"><label class="form-label" for="admin-support-message">Foydalanuvchiga yordam matni</label><textarea id="admin-support-message" class="input" rows="3" maxlength="2000"></textarea></div>
-        <button class="btn btn-ghost" onclick="saveSystemSettings()">Tizim sozlamalarini saqlash</button>
-        <div class="section-title" style="margin-top:22px">Kategoriya boshqaruvi</div>
-        <div class="form-group"><label class="form-label" for="admin-expense-categories">Xarajat kategoriyalari · har qatorda bittasi</label><textarea id="admin-expense-categories" class="input" rows="4"></textarea></div>
-        <div class="form-group"><label class="form-label" for="admin-income-categories">Kirim kategoriyalari · har qatorda bittasi</label><textarea id="admin-income-categories" class="input" rows="4"></textarea></div>
-        <button class="btn btn-ghost" onclick="saveAdminCategories()">Kategoriyalarni saqlash</button>
-      </section>
+        <button class="btn" onclick="saveSystemSettings()">Tizim sozlamalarini saqlash</button>
+      </details>
+      <details class="card faq">
+        <summary class="section-title">Kategoriyalar</summary>
+        <div class="form-group"><label class="form-label" for="admin-expense-categories">Xarajat, har qatorda bittasi</label><textarea id="admin-expense-categories" class="input" rows="8"></textarea></div>
+        <div class="form-group"><label class="form-label" for="admin-income-categories">Kirim, har qatorda bittasi</label><textarea id="admin-income-categories" class="input" rows="6"></textarea></div>
+        <button class="btn" onclick="saveAdminCategories()">Kategoriyalarni saqlash</button>
+      </details>
     </div>
   </div>
 </div>
@@ -900,19 +991,24 @@ if (isWinterSeason(new Date())) document.body.classList.add("winter");
         <div class="skeleton skeleton-line" style="width:45%" aria-hidden="true"></div>
       </div>
 
+      <div id="family-error" class="card empty hidden">
+        <div class="empty-title">Oilaviy hamyon yuklanmadi</div>
+        <div class="empty-desc">Internetni tekshirib, qayta urinib ko‘ring.</div>
+        <button class="btn" style="margin-top:10px" type="button" onclick="loadFamilyPage()">Qayta urinish</button>
+      </div>
+
       <!-- No Family Group yet (Create or Join) -->
       <div id="family-no-group" class="hidden">
-        <div class="card" style="background:var(--primary-soft);border-color:var(--border-2)">
-          <div style="font-size:36px;margin-bottom:8px">✨</div>
-          <div style="font-size:18px;font-weight:800;margin-bottom:6px">Oila bilan birga tejang!</div>
-          <p class="pro-muted" style="margin-bottom:16px;line-height:1.5">
+        <section class="hero">
+          <div class="hero-title">Oila bilan birga tejang!</div>
+          <p class="hero-note" style="margin-bottom:18px">
             Barcha oila a’zolari xarajatlarini bitta hamyonda jamlang, oylik byudjet limitini belgilang va kim eng ko‘p tejaganini aniqlang!
           </p>
-          <div style="display:flex;gap:10px">
-            <button class="btn" onclick="toggleFamilyAction('create')" id="btn-tab-create">+ Oila yaratish</button>
-            <button class="btn btn-ghost" onclick="toggleFamilyAction('join')" id="btn-tab-join" style="width:auto">Qo‘shilish</button>
+          <div class="segment" style="position:relative;z-index:1;background:rgba(0,0,0,.25)">
+            <button type="button" class="active" onclick="toggleFamilyAction('create')" id="btn-tab-create">+ Oila yaratish</button>
+            <button type="button" onclick="toggleFamilyAction('join')" id="btn-tab-join">Qo‘shilish</button>
           </div>
-        </div>
+        </section>
 
         <!-- Create Form -->
         <div id="family-create-box" class="card" style="margin-top:14px">
@@ -943,41 +1039,26 @@ if (isWinterSeason(new Date())) document.body.classList.add("winter");
       <!-- Family Dashboard -->
       <div id="family-dashboard" class="hidden">
         <!-- Family Header Card -->
-        <div class="card" style="background:var(--primary-soft);border-color:var(--border-2)">
-          <div style="display:flex;justify-content:space-between;align-items:flex-start">
-            <div>
-              <div style="font-size:20px;font-weight:800;color:var(--text)" id="fam-title">Bizning Oila</div>
-              <div class="tx-meta" id="fam-members-count">0 ta a’zo</div>
-            </div>
-            <div style="text-align:right">
-              <div class="status-chip" style="background:var(--primary-soft);color:var(--primary);font-weight:800;cursor:pointer" id="fam-code-badge" onclick="copyFamilyCode()">
-                <span id="fam-code">OILA-0000</span> 📋
-              </div>
-            </div>
+        <section class="hero">
+          <div class="hero-top">
+            <div style="min-width:0"><div class="hero-title user-text" id="fam-title">Bizning Oila</div><div class="tx-meta" id="fam-members-count">0 ta a’zo</div></div>
+            <button type="button" class="hero-code" id="fam-code-badge" onclick="copyFamilyCode()"><span id="fam-code">OILA-0000</span> 📋</button>
           </div>
-
-          <!-- Progress Bar & Budget Overview -->
-          <div style="margin-top:18px">
-            <div style="display:flex;justify-content:space-between;font-size:13px;font-weight:700;margin-bottom:6px">
-              <span>Sarflandi: <b id="fam-spent">0 so‘m</b></span>
-              <span id="fam-percent">0%</span>
-            </div>
-            <div style="height:10px;background:var(--surface-3);border-radius:99px;overflow:hidden">
-              <div id="fam-bar" style="height:100%;width:0%;background:var(--primary);border-radius:99px;transition:width 0.4s ease"></div>
-            </div>
-            <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--text-2);margin-top:6px">
-              <span>Limit: <b id="fam-budget">0 so‘m</b></span>
-              <span>Qoldi: <b id="fam-remaining" style="color:var(--success)">0 so‘m</b></span>
-            </div>
+          <div class="hero-stats three">
+            <div><div class="hero-stat-label">Sarflandi</div><div class="hero-stat-value" id="fam-spent">0</div></div>
+            <div><div class="hero-stat-label">Qoldi</div><div class="hero-stat-value" id="fam-remaining">0</div></div>
+            <div><div class="hero-stat-label">Limit</div><div class="hero-stat-value" id="fam-budget">0</div></div>
           </div>
-        </div>
+          <div class="hero-budget-track"><span id="fam-bar" style="width:0;transition:width .4s ease"></span></div>
+          <div class="hero-note" id="fam-percent">0%</div>
+        </section>
 
         <!-- Champion / Incentive Badge -->
-        <div id="fam-champion-card" class="card hidden" style="background:linear-gradient(135deg,rgba(245,158,11,0.15),rgba(234,179,8,0.08));border-color:rgba(245,158,11,0.3)">
+        <div id="fam-champion-card" class="card hidden" style="border-color:var(--warning)">
           <div style="display:flex;align-items:center;gap:12px">
             <div style="font-size:32px">🏆</div>
             <div>
-              <div style="font-size:14px;font-weight:800;color:#d97706">OILA CHEMPIONI (ENG TEJAMKOR)</div>
+              <div style="font-size:14px;font-weight:800;color:var(--warning)">OILA CHEMPIONI (ENG TEJAMKOR)</div>
               <div style="font-size:13px;color:var(--text);margin-top:2px" id="fam-champion-text"></div>
             </div>
           </div>
@@ -992,7 +1073,7 @@ if (isWinterSeason(new Date())) document.body.classList.add("winter");
             </div>
             <button class="section-action" onclick="shareFamilyInvite()">+ A’zo taklif qilish</button>
           </div>
-          <div id="fam-members-list" class="admin-list"></div>
+          <div id="fam-members-list" class="day-list"></div>
         </div>
 
         <!-- Recent Family Transactions -->
@@ -1003,7 +1084,7 @@ if (isWinterSeason(new Date())) document.body.classList.add("winter");
               <div class="tx-meta">Oila a’zolarining so‘nggi operatsiyalari</div>
             </div>
           </div>
-          <div id="fam-tx-list"></div>
+          <div id="fam-tx-list" class="day-list"></div>
         </div>
 
         <!-- Actions Card -->
@@ -1031,23 +1112,14 @@ if (isWinterSeason(new Date())) document.body.classList.add("winter");
     <div class="page-head"><h1 id="debts-main-title">Qarzlar va kreditlar</h1><button class="page-back" type="button" onclick="sahifa('settings')">← Ortga</button></div>
 
     <!-- KPI DASHBOARD -->
-    <div class="dashboard-grid" style="grid-template-columns:repeat(2,1fr);margin-bottom:12px">
-      <div class="card" style="padding:14px;border-left:4px solid var(--success)">
-        <div style="font-size:11px;font-weight:600;color:var(--text-2)" id="debts-kpi-lent-title">Menga berishlari kerak</div>
-        <div style="font-size:18px;font-weight:800;color:var(--success);margin-top:4px" id="debts-kpi-lent">0 so‘m</div>
-        <div style="font-size:11px;color:var(--text-2);margin-top:2px" id="debts-kpi-lent-count">0 ta faol</div>
+    <section class="hero">
+      <div class="hero-label" id="debts-kpi-net-title">Sof qarz balansi</div>
+      <div class="hero-amount" id="debts-kpi-net">0 so‘m</div>
+      <div class="hero-stats">
+        <div><div class="hero-stat-label"><span class="dot" style="background:#34D399"></span><span id="debts-kpi-lent-title">Menga berishlari kerak</span></div><div class="hero-stat-value" id="debts-kpi-lent">0 so‘m</div><div class="tx-meta" id="debts-kpi-lent-count">0 ta faol</div></div>
+        <div><div class="hero-stat-label"><span class="dot" style="background:#FB7185"></span><span id="debts-kpi-borrowed-title">Men to‘lashim kerak</span></div><div class="hero-stat-value" id="debts-kpi-borrowed">0 so‘m</div><div class="tx-meta" id="debts-kpi-borrowed-count">0 ta faol</div></div>
       </div>
-      <div class="card" style="padding:14px;border-left:4px solid var(--danger)">
-        <div style="font-size:11px;font-weight:600;color:var(--text-2)" id="debts-kpi-borrowed-title">Men to‘lashim kerak</div>
-        <div style="font-size:18px;font-weight:800;color:var(--danger);margin-top:4px" id="debts-kpi-borrowed">0 so‘m</div>
-        <div style="font-size:11px;color:var(--text-2);margin-top:2px" id="debts-kpi-borrowed-count">0 ta faol</div>
-      </div>
-    </div>
-
-    <div class="card" style="margin-bottom:14px;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;background:var(--surface-2)">
-      <span style="font-weight:700;font-size:13px" id="debts-kpi-net-title">Sof qarz balansi:</span>
-      <b style="font-size:16px;font-weight:800" id="debts-kpi-net">0 so‘m</b>
-    </div>
+    </section>
 
     <!-- ACTION BUTTON -->
     <button class="btn" style="margin-bottom:16px" onclick="openAddDebtModal()" id="btn-add-debt-main">
@@ -1658,6 +1730,20 @@ var I18N = {
 /* phrases:start */
 // Uzbek text as written in the page -> [Russian, English]. Apostrophes are plain here.
 var PHRASES = {
+  "Shu oy natijasi": ["Итог этого месяца", "This month's net"],
+  "Kuniga sarflash mumkin": ["Можно тратить в день", "You can spend per day"],
+  "Limitdan oshdi": ["Сверх лимита", "Over the limit"],
+  "Bo'limlar": ["Разделы", "Sections"],
+  "Yordam": ["Помощь", "Help"],
+  "Qayta urinish": ["Повторить", "Try again"],
+  "Oilaviy hamyon yuklanmadi": ["Семейный кошелёк не загрузился", "The family wallet did not load"],
+  "Internetni tekshirib, qayta urinib ko'ring.": ["Проверьте интернет и попробуйте ещё раз.", "Check your connection and try again."],
+  "Bugun qancha sarfladim?": ["Сколько я потратил сегодня?", "How much did I spend today?"],
+  "Bu oy pulim nimaga ketdi?": ["На что ушли деньги в этом месяце?", "Where did my money go this month?"],
+  "Qanday tejasam bo'ladi?": ["Как мне сэкономить?", "How can I save money?"],
+  "Sarflandi": ["Потрачено", "Spent"],
+  "Limit": ["Лимит", "Limit"],
+  "Qoldi": ["Осталось", "Left"],
   "Mahsulot nomi": ["Название товара", "Item name"],
   "Narxi": ["Цена", "Price"],
   "Mahsulotni o'chirish": ["Удалить товар", "Remove item"],
@@ -2055,11 +2141,7 @@ function applyLanguage(lang) {
   if (dashSecHeader) dashSecHeader.textContent = t.dashOverviewTitle;
   var dashSecMeta = document.querySelector(".dashboard-wide .section-header .tx-meta");
   if (dashSecMeta) dashSecMeta.textContent = t.dashOverviewMeta;
-  var dashCardTitles = document.querySelectorAll(".dashboard-card .section-title");
-  if (dashCardTitles.length >= 3) {
-    dashCardTitles[1].textContent = t.dashCatTitle;
-    dashCardTitles[2].textContent = t.dashMonthlyTitle;
-  }
+  $("dash-cat-title").textContent = t.dashCatTitle;
 
   $("fab-add-label").textContent = t.addButton;
   $("sheet-scan-label").textContent = t.scanReceipt;
@@ -2107,8 +2189,6 @@ function applyLanguage(lang) {
   if (budjetLimitInput) budjetLimitInput.placeholder = t.budgetLimitPlaceholder;
   var budjetSaveBtn = document.querySelector("#page-budjet .btn");
   if (budjetSaveBtn) budjetSaveBtn.textContent = t.saveBudgetBtn;
-  var budjetStatusTitle = document.querySelector("#page-budjet .card:nth-of-type(2) .section-title");
-  if (budjetStatusTitle) budjetStatusTitle.textContent = t.budgetStatusTitle;
 
   var statsHeading = document.querySelector("#page-stats h1");
   if (statsHeading) statsHeading.textContent = t.statsTitle;
@@ -2181,7 +2261,7 @@ function applyLanguage(lang) {
   var debtsBorrowedTitle = $("debts-kpi-borrowed-title");
   if (debtsBorrowedTitle) debtsBorrowedTitle.textContent = t.debtsBorrowedKpi;
   var debtsNetTitle = $("debts-kpi-net-title");
-  if (debtsNetTitle) debtsNetTitle.textContent = t.debtsNetKpi;
+  if (debtsNetTitle) debtsNetTitle.textContent = t.debtsNetKpi.replace(/:$/, "");
   var btnAddDebtMain = $("btn-add-debt-main");
   if (btnAddDebtMain) btnAddDebtMain.textContent = t.debtsAddBtn;
   var dFilterAll = $("debt-filter-all");
@@ -3404,6 +3484,16 @@ function renderChat() {
     hello.className = "ai-bubble ai";
     hello.textContent = tr("Salom! Men Xarajat AI yordamchingizman. Menga yozing yoki gapiring: \u00abRed Bull oldim 68 ming\u00bb, \u00abbugun qancha sarfladim?\u00bb, \u00aboxirgisini o\u2018chir\u00bb.");
     box.appendChild(hello);
+    var starters = document.createElement("div");
+    starters.className = "ai-starters";
+    ["Bugun qancha sarfladim?", "Bu oy pulim nimaga ketdi?", "Qanday tejasam bo‘ladi?"].forEach(function(question) {
+      var button = document.createElement("button");
+      button.type = "button";
+      button.textContent = tr(question);
+      button.onclick = function() { $("ai-input").value = tr(question); void aiSend(); };
+      starters.appendChild(button);
+    });
+    box.appendChild(starters);
   }
   aiChat.forEach(function(item, index) {
     var bubble = document.createElement("div");
@@ -3819,10 +3909,10 @@ function renderDashboardInsights(list) {
     return '<div class="category-line"><span>' + categoryHtml(key) + '</span><b>' + fmt(categoryTotals[key]) + '</b>' +
       '<div class="category-track"><span style="width:' + Math.max(3, Math.round(categoryTotals[key] / categoryMax * 100)) + '%"></span></div></div>';
   }).join("") : accountDataPending ? skeletonLines(3) : '<div class="empty" style="padding:18px 8px"><div class="empty-title">Hozircha xarajat yo‘q</div><div class="empty-desc">Yozuvlar qo‘shilgach tahlil ko‘rinadi.</div></div>';
-  $("dashboard-monthly").innerHTML =
-    '<div class="settings-row"><span>Kirim</span><b style="color:var(--success)">+' + fmt(monthIncome) + '</b></div>' +
-    '<div class="settings-row"><span>Xarajat</span><b style="color:var(--warning)">−' + fmt(monthExpense) + '</b></div>' +
-    '<div class="settings-row"><span>Natija</span><b>' + fmt(monthIncome - monthExpense) + '</b></div>';
+  var net = monthIncome - monthExpense;
+  $("dashboard-monthly").innerHTML = '<div class="hero-label">Shu oy natijasi</div>' +
+    '<div class="hero-amount"><b>' + (net < 0 ? '−' : '') + fmt(Math.abs(net)) + '</b><span class="currency">' + currencyLabel() + '</span></div>' +
+    '<div class="hero-stats">' + heroStat("Kirim", '+' + fmt(monthIncome), "#34D399") + heroStat("Xarajat", '−' + fmt(monthExpense), "#FB7185") + '</div>';
 }
 
 /* day-groups:start */
@@ -3878,6 +3968,27 @@ function emptyOpsHtml(t) {
   return '<div class="empty"><div class="empty-icon">📭</div><div class="empty-title">' + (t ? t.emptyTitle : "Hali yo'q") + '</div><div class="empty-desc">' + (t ? t.emptyDesc : "Birinchi operatsiyani qo'shing") + '</div></div>';
 }
 
+/* page-helpers:start */
+function paymentTone(status) {
+  return status === "paid" ? "ok" : status === "review" ? "warn" : status === "rejected" ? "bad" : "muted";
+}
+// Bugun ham sarflash mumkin bo‘lgan kun, shuning uchun u ham qolgan kunlarga kiradi.
+function budgetState(spent, limit, now) {
+  var daysLeft = new Date(now.getFullYear(), now.getMonth() + 1, 0).getDate() - now.getDate() + 1;
+  var left = limit - spent;
+  return { left: left, percent: Math.round(spent / limit * 100), over: left < 0, perDay: left > 0 ? Math.floor(left / daysLeft) : 0 };
+}
+function reviewFirst(list) {
+  var waiting = function(item) { return item.status === "review"; };
+  return list.filter(waiting).concat(list.filter(function(item) { return !waiting(item); }));
+}
+/* page-helpers:end */
+
+function heroStat(label, value, color) {
+  return '<div><div class="hero-stat-label">' + (color ? '<span class="dot" style="background:' + color + '"></span>' : '') + label +
+    '</div><div class="hero-stat-value"><b>' + value + '</b></div></div>';
+}
+
 function renderHeroBudget(spent, limit) {
   var t = I18N[currentLang] || I18N.uz;
   $("hero-budget-value").textContent = limit ? fmt(spent) + " / " + fmt(limit) : t.budgetSet;
@@ -3901,16 +4012,16 @@ function renderBudgetSummary(list) {
   var summary = $("budget-summary");
   var t = (typeof I18N !== "undefined" && I18N[currentLang]) ? I18N[currentLang] : (typeof I18N !== "undefined" ? I18N.uz : null);
   if (!limit) {
-    summary.innerHTML = '<div class="empty" style="padding:18px"><div class="empty-title">' + (t ? t.budgetNoneTitle : "Budjet belgilanmagan") + '</div><div class="empty-desc">' + (t ? t.budgetNoneDesc : "Xarajatlaringizni kuzatish uchun oylik limit kiriting.") + '</div></div>';
+    summary.innerHTML = '<div class="hero-title">' + (t ? t.budgetNoneTitle : "Budjet belgilanmagan") + '</div><div class="hero-note">' + (t ? t.budgetNoneDesc : "Xarajatlaringizni kuzatish uchun oylik limit kiriting.") + '</div>';
     return;
   }
-  var percent = Math.min(100, Math.round(spent / limit * 100));
+  var state = budgetState(spent, limit, month);
   var curr = currencyLabel();
-  summary.innerHTML = '<div class="settings-row"><span>' + (t ? t.budgetSpent : "Sarflangan") + '</span><b>' + money(spent) + '</b></div>' +
-    '<div class="settings-row"><span>' + (t ? t.budgetRemaining : "Qolgan") + '</span><b>' + money(Math.max(0, limit - spent)) + '</b></div>' +
-    '<div class="category-track" style="height:9px;margin-top:12px"><span style="width:' + percent + '%;background:' +
-    (percent >= 100 ? 'var(--danger)' : 'linear-gradient(90deg,#44D698,#148253)') + '"></span></div>' +
-    '<div class="tx-meta" style="margin-top:7px">' + percent + (t ? t.budgetUsed : '% ishlatildi · Limit ') + fmt(limit) + ' ' + curr + '</div>';
+  summary.innerHTML = '<div class="hero-label">' + (state.over ? tr("Limitdan oshdi") : t ? t.budgetRemaining : "Qolgan") + '</div>' +
+    '<div class="hero-amount">' + fmt(Math.abs(state.left)) + '<span class="currency">' + curr + '</span></div>' +
+    '<span class="hero-budget-track"><span class="' + (state.percent >= 100 ? 'over' : '') + '" style="width:' + Math.min(100, state.percent) + '%"></span></span>' +
+    '<div class="hero-note">' + state.percent + (t ? t.budgetUsed : '% ishlatildi · Limit ') + fmt(limit) + ' ' + curr + '</div>' +
+    '<div class="hero-stats">' + heroStat(t ? t.budgetSpent : "Sarflangan", fmt(spent)) + heroStat(tr("Kuniga sarflash mumkin"), fmt(state.perDay)) + '</div>';
 }
 
 function saveBudget() {
@@ -4033,10 +4144,8 @@ function renderUmumiy(list) {
   }
   var t = (typeof I18N !== "undefined" && I18N[currentLang]) ? I18N[currentLang] : (typeof I18N !== "undefined" ? I18N.uz : null);
   var curr = currencyLabel();
-  el.innerHTML = '<div class="settings-row"><span class="label">' + (t ? t.totalIncome : "Jami kirim") + '</span><span class="value" style="color:var(--success)">+' + fmt(inc) + ' ' + curr + '</span></div>' +
-    '<div class="settings-row"><span class="label">' + (t ? t.totalExpense : "Jami xarajat") + '</span><span class="value">−' + fmt(exp) + ' ' + curr + '</span></div>' +
-    '<div class="settings-row"><span class="label"><b>' + (t ? t.totalBalance : "Balans") + '</b></span><span class="value" style="color:var(--primary)">' + fmt(inc - exp) + ' ' + curr + '</span></div>' +
-    '<div class="settings-row"><span class="label">' + (t ? t.totalOps : "Operatsiyalar") + '</span><span class="value">' + list.length + '</span></div>';
+  el.innerHTML = heroStat(t ? t.totalBalance : "Balans", (inc < exp ? '−' : '') + fmt(Math.abs(inc - exp)) + ' ' + curr) +
+    heroStat(t ? t.totalOps : "Operatsiyalar", list.length);
 }
 
 function reportRows() {
@@ -4088,11 +4197,10 @@ function renderStats() {
   var max = Math.max.apply(null, Object.keys(categories).map(function(key) { return categories[key]; }).concat([1]));
   var keys = Object.keys(categories).sort(function(a, b) { return categories[b] - categories[a]; });
   $("report-chart").innerHTML = keys.length ? keys.map(function(key) {
-    var percent = Math.max(4, Math.round(categories[key] / max * 100));
-    return '<div class="admin-list-item"><div style="display:flex;justify-content:space-between"><span>' +
-      categoryHtml(key) + '</span><b>' + money(categories[key]) + '</b></div><div style="height:6px;border-radius:6px;background:var(--surface-3);margin-top:7px"><div style="width:' +
-      percent + '%;height:100%;border-radius:6px;background:linear-gradient(90deg,#D8B65D,#A97922)"></div></div></div>';
-  }).join("") : '<div class="admin-list-item">Tanlangan davrda xarajatlar yo‘q.</div>';
+    var percent = Math.max(3, Math.round(categories[key] / max * 100));
+    return '<div class="category-line"><span>' + categoryHtml(key) + '</span><b>' + money(categories[key]) + '</b>' +
+      '<div class="category-track"><span style="width:' + percent + '%"></span></div></div>';
+  }).join("") : '<div class="tx-meta">Tanlangan davrda xarajatlar yo‘q.</div>';
 
   var advice = expense > income
     ? "Tanlangan davrda xarajatlar kirimdan yuqori. Xarajat toifalarini ko‘rib chiqing."
@@ -4425,16 +4533,9 @@ async function submitReceipt() {
 
 function selectAdminUser(telegramId) {
   if (!telegramId) return;
-  var input = $("admin-telegram-id");
-  if (input) {
-    input.value = telegramId;
-    input.focus();
-    toast("Foydalanuvchi " + telegramId + " tanlandi. Muddatni tanlab, 'PRO berish' tugmasini bosing.", "info");
-    var sec = $("admin-subscriptions-section");
-    if (sec && typeof sec.scrollIntoView === "function") {
-      sec.scrollIntoView({ behavior: "smooth" });
-    }
-  }
+  adminTab("subs");
+  $("admin-telegram-id").value = telegramId;
+  toast("Foydalanuvchi " + telegramId + " tanlandi. Muddatni tanlab, 'PRO berish' tugmasini bosing.", "info");
 }
 
 async function adminSubscription(action) {
@@ -4505,7 +4606,8 @@ async function loadAdminPanel() {
     $("admin-rejected-count").textContent = fmt(stats.rejectedPayments);
     $("admin-approved-count").textContent = fmt(stats.approvedPayments);
     $("admin-revenue").textContent = fmt(stats.totalRevenueUzs);
-    $("admin-review-badge").textContent = fmt(stats.reviewPayments) + " ta";
+    $("admin-review-badge").textContent = fmt(stats.reviewPayments);
+    $("admin-review-alert").classList.toggle("hidden", !Number(stats.reviewPayments));
     $("manual-bank").value = details.bank || "";
     $("manual-account").value = details.account || "";
     $("manual-account-name").value = details.accountName || "";
@@ -4524,49 +4626,43 @@ async function loadAdminPanel() {
     var planHtml = "";
     for (var i = 0; i < plans.length; i++) {
       var plan = plans[i];
-      planHtml += '<div class="admin-list-item"><b>' + escape(plan.name) + '</b><div class="tx-meta">Narx va obuna muddati</div>' +
-        '<input class="input" type="number" id="admin-price-' + escape(plan.id) +
-        '" value="' + Number(plan.price_uzs) + '" min="1000" aria-label="Narx">' +
-        '<input class="input" type="number" id="admin-duration-' + escape(plan.id) +
-        '" value="' + Number(plan.duration_months) + '" min="1" max="36" aria-label="Muddat (oy)">' +
-        '<button class="btn" onclick="adminUpdatePlan(\'' + escape(plan.id) +
-        '\')">Tarifni saqlash</button></div>';
+      var planId = escape(plan.id);
+      planHtml += '<div class="admin-plan-row"><b>' + escape(plan.name) + '</b>' +
+        '<div><label class="form-label" for="admin-price-' + planId + '">Narx, so‘m</label><input class="input" type="number" inputmode="numeric" id="admin-price-' + planId +
+        '" value="' + Number(plan.price_uzs) + '" min="1000"></div>' +
+        '<div><label class="form-label" for="admin-duration-' + planId + '">Oy</label><input class="input" type="number" inputmode="numeric" id="admin-duration-' + planId +
+        '" value="' + Number(plan.duration_months) + '" min="1" max="36"></div>' +
+        '<button class="btn" onclick="adminUpdatePlan(\'' + planId + '\')">Saqlash</button></div>';
     }
-    $("admin-plans").innerHTML = planHtml || '<div class="admin-list-item">Faol tarif yo‘q</div>';
+    $("admin-plans").innerHTML = planHtml || '<div class="list-row">Faol tarif yo‘q</div>';
 
+    var userRow = function(telegramId, name, meta, chip) {
+      return '<button class="list-row" type="button" onclick="selectAdminUser(' + telegramId + ')"><span class="list-avatar">' + escape(String(name).charAt(0).toUpperCase()) +
+        '</span><span class="list-main"><b>' + escape(name) + '</b><span class="tx-meta" style="display:block">' + meta + '</span></span>' + chip + '<span class="settings-link-chev">›</span></button>';
+    };
     $("admin-users").innerHTML = users.length ? users.map(function(item) {
-      var user = item.user || {};
       var tid = Number(item.user_telegram_id);
-      return '<div class="admin-list-item" style="cursor:pointer;display:flex;justify-content:space-between;align-items:center" onclick="selectAdminUser(' + tid + ')"><div><b>' + escape(user.first_name || "Foydalanuvchi") +
-        '</b><div class="tx-meta">ID <b>' + tid + '</b> · ' + formatDate(item.expires_at) +
-        ' gacha</div></div><button class="pill" type="button" style="padding:4px 8px;font-size:12px">Tanlash ➔</button></div>';
-    }).join("") : '<div class="admin-list-item">Faol PRO obunalar yo‘q</div>';
+      return userRow(tid, item.user && item.user.first_name || "Foydalanuvchi", 'ID ' + tid + ' · ' + formatDate(item.expires_at) + ' gacha', '');
+    }).join("") : '<div class="list-row">Faol PRO obunalar yo‘q</div>';
     $("admin-recent-users").innerHTML = stats.users.length ? stats.users.map(function(user) {
       var tid = Number(user.telegram_id);
-      return '<div class="admin-list-item" style="cursor:pointer;display:flex;justify-content:space-between;align-items:center" onclick="selectAdminUser(' + tid + ')"><div><b>' + escape(user.first_name || "Foydalanuvchi") +
-        '</b><div class="tx-meta">ID <b>' + tid + '</b> · ' + (user.username ? '@' + escape(user.username) + ' · ' : '') + 'So‘nggi faollik ' +
-        formatDate(user.last_active_at) + ' · <span style="font-weight:600;' + (user.is_pro ? 'color:var(--accent,#8b5cf6)' : 'color:var(--muted,#94a3b8)') + '">' + (user.is_pro ? "PRO" : "FREE") + '</span></div></div><button class="pill" type="button" style="padding:4px 8px;font-size:12px">Tanlash ➔</button></div>';
-    }).join("") : '<div class="admin-list-item">Foydalanuvchilar hali yo‘q</div>';
+      return userRow(tid, user.first_name || "Foydalanuvchi", (user.username ? '@' + escape(user.username) : 'ID ' + tid) + ' · ' + formatDate(user.last_active_at),
+        '<span class="status-chip ' + (user.is_pro ? 'pro-chip' : 'muted') + '">' + (user.is_pro ? 'PRO' : 'FREE') + '</span>');
+    }).join("") : '<div class="list-row">Foydalanuvchilar hali yo‘q</div>';
 
-    $("admin-payments").innerHTML = payments.length ? payments.map(function(item) {
+    $("admin-payments").innerHTML = payments.length ? reviewFirst(payments).map(function(item) {
       var statusText = item.status === "review" ? "Tekshiruvda" :
         item.status === "paid" ? "Tasdiqlangan" :
           item.status === "rejected" ? "Rad etilgan" :
             item.status === "pending" ? "Chek kutilmoqda" : escape(item.status);
-      var reviewControls = item.status === "review"
-        ? '<div class="payment-actions"><button class="btn" onclick="reviewPayment(\'' + item.id + '\',\'approve\')">Tasdiqlash</button><button class="btn btn-ghost" onclick="reviewPayment(\'' + item.id + '\',\'reject\')">Rad etish</button></div>'
-        : "";
-      var receipt = item.receiptUrl
-        ? '<a href="' + escape(item.receiptUrl) + '" target="_blank" rel="noopener noreferrer">Chek rasmini ko‘rish</a>'
-        : "";
-      return '<article class="admin-list-item"><div style="display:flex;justify-content:space-between;gap:8px"><b>' +
-        money(item.amount_uzs) + ' · ' + Number(item.duration_months) + ' oy</b><span class="status-chip">' +
-        statusText + '</span></div><div class="tx-meta">ID ' + Number(item.user_telegram_id) + ' · ' +
-        formatDate(item.created_at) + ' · ' + escape(item.provider.toUpperCase()) + '</div>' +
-        (item.receipt_reference ? '<div class="tx-meta">To‘lov raqami: ' + escape(item.receipt_reference) + '</div>' : '') +
-        receipt + (item.receiptUrl ? '<img class="receipt-image" src="' + escape(item.receiptUrl) + '" alt="Foydalanuvchi yuborgan chek rasmi" loading="lazy">' : '') +
-        reviewControls + '</article>';
-    }).join("") : '<div class="empty"><div class="empty-icon">◷</div><div class="empty-title">To‘lovlar topilmadi</div></div>';
+      var paymentId = escape(String(item.id));
+      return '<article class="card"><div class="hero-top"><div class="list-main"><b style="font-size:17px">' + money(item.amount_uzs) + '</b><div class="tx-meta">' +
+        Number(item.duration_months) + ' oy · ID ' + Number(item.user_telegram_id) + ' · ' + formatDate(item.created_at) + ' · ' +
+        (item.provider === "manual" ? "karta orqali" : escape(String(item.provider || ""))) + '</div></div><span class="status-chip ' + paymentTone(item.status) + '">' + statusText + '</span></div>' +
+        (item.receipt_reference ? '<div class="tx-meta" style="margin-top:8px">To‘lov raqami: <b>' + escape(item.receipt_reference) + '</b></div>' : '') +
+        (item.receiptUrl ? '<a href="' + escape(item.receiptUrl) + '" target="_blank" rel="noopener noreferrer"><img class="receipt-image" src="' + escape(item.receiptUrl) + '" alt="Foydalanuvchi yuborgan chek rasmi" loading="lazy"></a>' : '') +
+        (item.status === "review" ? '<div class="payment-actions" style="margin-top:12px"><button class="btn btn-ghost" style="color:var(--danger)" onclick="reviewPayment(\'' + paymentId + '\',\'reject\')">Rad etish</button><button class="btn" onclick="reviewPayment(\'' + paymentId + '\',\'approve\')">Tasdiqlash</button></div>' : '') + '</article>';
+    }).join("") : '<div class="card empty"><div class="empty-title">To‘lovlar topilmadi</div></div>';
   } catch (error) {
     toast(error.message, "error");
   }
@@ -4680,28 +4776,34 @@ async function sendBroadcast() {
   }
 }
 
-function adminScroll(id) {
-  var target = $(id);
-  if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+function adminTab(name) {
+  document.querySelectorAll("[data-admin-tab]").forEach(function(section) {
+    section.classList.toggle("hidden", section.getAttribute("data-admin-tab") !== name);
+  });
+  document.querySelectorAll(".admin-tabs button").forEach(function(button) {
+    var active = button.id === "admin-tab-" + name;
+    button.classList.toggle("active", active);
+    button.setAttribute("aria-selected", String(active));
+  });
+  window.scrollTo(0, 0);
 }
 
 async function loadNotifications() {
   var container = $("user-payments");
   if (!container) return;
   if (!telegramInitData()) {
-    container.innerHTML = '<div class="admin-list-item">To‘lov tarixini ko‘rish uchun Telegram ilovasida oching.</div>';
+    container.innerHTML = '<div class="tx-meta">To‘lov tarixini ko‘rish uchun Telegram ilovasida oching.</div>';
     return;
   }
   try {
     userPaymentHistory = await apiRequest("/api/payments/history");
      container.innerHTML = userPaymentHistory.length ? userPaymentHistory.map(function(item) {
       var state = item.status === "review" ? "Administrator tekshirmoqda" :
-        item.status === "paid" ? "Tasdiqlangan · PRO faollashtirilgan" :
+        item.status === "paid" ? "Tasdiqlangan" :
           item.status === "rejected" ? "Rad etilgan" :
             item.status === "pending" ? "To‘lov cheki yuborilmagan" : item.status;
-      return '<div class="admin-list-item"><div style="display:flex;justify-content:space-between;gap:8px"><b>' +
-        money(item.amount_uzs) + ' · ' + Number(item.duration_months) + ' oy</b><span class="status-chip">' +
-        escape(state) + '</span></div><div class="tx-meta">' + formatDate(item.created_at) + '</div></div>';
+      return '<div class="list-row"><div class="list-main"><b>' + money(item.amount_uzs) + ' · ' + Number(item.duration_months) +
+        ' oy</b><div class="tx-meta">' + formatDate(item.created_at) + '</div></div><span class="status-chip ' + paymentTone(item.status) + '">' + escape(state) + '</span></div>';
     }).join("") : '<div class="empty"><div class="empty-title">Hozircha to‘lovlar yo‘q</div><div class="empty-desc">PRO xarid so‘rovlari shu yerda ko‘rinadi.</div></div>';
   } catch (error) {
     container.innerHTML = '<div class="empty"><div class="empty-title">To‘lov tarixi vaqtincha yuklanmadi</div><div class="empty-desc">Birozdan so‘ng qayta urinib ko‘ring.</div></div>';
@@ -4721,8 +4823,8 @@ function toggleFamilyAction(mode) {
   var btnCreate = $("btn-tab-create");
   var btnJoin = $("btn-tab-join");
   if (btnCreate && btnJoin) {
-    btnCreate.className = isCreate ? "btn" : "btn btn-ghost";
-    btnJoin.className = isCreate ? "btn btn-ghost" : "btn";
+    btnCreate.className = isCreate ? "active" : "";
+    btnJoin.className = isCreate ? "" : "active";
   }
 }
 
@@ -4737,6 +4839,7 @@ async function loadFamilyPage() {
   $("family-loading").classList.remove("hidden");
   $("family-no-group").classList.add("hidden");
   $("family-dashboard").classList.add("hidden");
+  $("family-error").classList.add("hidden");
 
   try {
     var res = await apiRequest("/api/family/my");
@@ -4753,7 +4856,8 @@ async function loadFamilyPage() {
     }
   } catch (error) {
     $("family-loading").classList.add("hidden");
-    toast("Oilaviy hamyonni yuklab bo‘lmadi: " + friendlyErrorMessage(error), "error");
+    $("family-error").classList.remove("hidden");
+    console.warn("Oilaviy hamyon yuklanmadi:", error);
   }
 }
 
@@ -4767,16 +4871,16 @@ function renderFamilyDashboard(wallet) {
   var remaining = Number(wallet.budgetRemaining) || 0;
   var percent = Number(wallet.spentPercent) || 0;
 
-  $("fam-spent").textContent = money(spent);
-  $("fam-budget").textContent = money(budget);
-  $("fam-remaining").textContent = money(remaining);
+  $("fam-spent").textContent = fmt(spent);
+  $("fam-budget").textContent = fmt(budget);
+  $("fam-remaining").textContent = fmt(remaining);
   $("fam-percent").textContent = percent + "%";
 
   var bar = $("fam-bar");
   bar.style.width = Math.min(100, Math.max(0, percent)) + "%";
   if (percent >= 90) bar.style.background = "var(--danger)";
   else if (percent >= 75) bar.style.background = "var(--warning)";
-  else bar.style.background = "var(--primary)";
+  else bar.style.background = "";
 
   var champion = (wallet.members || []).find(function(m) { return m.isChampion; });
   var champCard = $("fam-champion-card");
@@ -4792,7 +4896,7 @@ function renderFamilyDashboard(wallet) {
     var m = wallet.members[i];
     var isOwner = m.role === "owner";
     var initials = (m.name || "OA").split(/\s+/).slice(0, 2).map(function(p) { return p.charAt(0).toUpperCase(); }).join("") || "OA";
-    membersHtml += '<div class="admin-list-item" style="display:flex;align-items:center;justify-content:space-between;gap:12px">';
+    membersHtml += '<div class="list-row" style="justify-content:space-between">';
     membersHtml += '<div style="display:flex;align-items:center;gap:10px;min-width:0">';
     membersHtml += '<div class="profile-avatar" style="width:38px;height:38px;font-size:14px;background:var(--primary-soft);color:var(--primary);flex-shrink:0">' + escape(initials) + '</div>';
     membersHtml += '<div style="min-width:0">';
@@ -4804,7 +4908,7 @@ function renderFamilyDashboard(wallet) {
     membersHtml += '<div class="tx-meta">' + currencyLabel() + '</div>';
     membersHtml += '</div></div>';
   }
-  $("fam-members-list").innerHTML = membersHtml || '<div class="admin-list-item">A’zolar yo‘q</div>';
+  $("fam-members-list").innerHTML = membersHtml || '<div class="list-row">A’zolar yo‘q</div>';
 
   var txHtml = "";
   var recent = wallet.recentTransactions || [];
@@ -5110,7 +5214,6 @@ function renderDebts() {
   var net = totalLent - totalBorrowed;
   if ($("debts-kpi-net")) {
     $("debts-kpi-net").textContent = (net >= 0 ? "+" : "−") + money(Math.abs(net));
-    $("debts-kpi-net").style.color = net >= 0 ? "var(--success)" : "var(--danger)";
   }
 
   var filtered = list.filter(function(d) {
